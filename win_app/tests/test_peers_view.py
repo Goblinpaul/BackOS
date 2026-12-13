@@ -42,6 +42,24 @@ class DescribeTest(unittest.TestCase):
         self.assertEqual((found.word, found.tone), ("Input here", "signal"))
         self.assertIn("Studio Mac", found.detail)
 
+    def test_a_locked_mac_under_this_pcs_input_says_to_unlock_it_at_the_mac(self):
+        found = state(up=True, input_there=True, locked=True)
+        self.assertEqual((found.word, found.tone), ("Locked", "amber"))
+        self.assertEqual(found.detail, "Studio Mac is locked — unlock it at the Mac")
+
+    def test_a_windows_peer_keeps_its_row_whatever_the_locked_flag_says(self):
+        peer = entry(platform="windows", name="Desk PC")
+        plain = state(peer, up=True, input_there=True)
+        self.assertEqual(state(peer, up=True, input_there=True, locked=True), plain)
+        self.assertEqual(plain.word, "Input here")
+
+    def test_locked_changes_nothing_while_this_pcs_input_is_not_there(self):
+        self.assertEqual(state(up=True, locked=True), state(up=True))
+        self.assertEqual(state(up=True, driving=True, locked=True), state(up=True, driving=True))
+
+    def test_a_mac_not_locked_keeps_input_here(self):
+        self.assertEqual(state(up=True, input_there=True, locked=False).word, "Input here")
+
     def test_a_live_link_is_linked(self):
         self.assertEqual(state(up=True).word, "Linked")
 
@@ -77,7 +95,7 @@ class DescribeTest(unittest.TestCase):
             with self.subTest(peer=peer):
                 found = state(peer, up=peer.get("from_1_4") is True)
                 self.assertEqual((found.word, found.tone), ("Pair again", "amber"))
-                self.assertEqual(found.detail, "Studio Mac was paired on Beamer 1.4. Pair the two again to link them on 1.5.0.")
+                self.assertEqual(found.detail, "Studio Mac was paired on BackOS 1.4. Pair the two again to link them on 1.5.0.")
 
     def test_sending_off_with_no_link_waits_for_the_other_end(self):
         found = state(entry(send=False))

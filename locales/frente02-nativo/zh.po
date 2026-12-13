@@ -1,0 +1,458 @@
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-BackOS-Status: fragment, win_app/nativo strings only (front 02)\n"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "关于 BackOS"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "退出 BackOS"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#. pt: Um teclado e um mouse para todos os seus Macs e PCs.
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "一套键盘和鼠标,畅用所有 Mac 和 PC。"
+
+#. pt: Compartilhar teclado e mouse
+#: win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "共享键盘和鼠标"
+
+#. pt: Use um teclado, um mouse e uma área de transferência entre este PC e seus Macs. Leve o ponteiro à borda da tela para ir ao outro computador.
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "在此 PC 和你的 Mac 之间使用同一套键盘、鼠标和剪贴板。将指针移到屏幕边缘即可切换到另一台电脑。"
+
+#. pt: O WindowsOS segue o modo do Windows em “Sistema”.
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "BackOS 跟随“系统”中的 Windows 模式。"
+
+#. pt: Idioma do app
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "App 语言"
+
+#. pt: Computadores
+#: win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "电脑"
+
+#. pt: Digitar Código…
+#: win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "输入代码…"
+
+#. pt: Parear por Perto…
+#: win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "与附近设备配对…"
+
+#. pt: Renomear…
+#: win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "重命名…"
+
+#. pt: Nome
+#: win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "名称"
+
+#. pt: Janelas abertas e capturas recentes dos dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "两台电脑上已打开的窗口和最近的截图"
+
+#. pt: Janelas abertas e capturas recentes numa grade só
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "已打开的窗口和最近的截图集中显示在一个网格中"
+
+#. pt: Experimente agora
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "立即试用"
+
+#. pt: Mover a seleção
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "移动选择"
+
+#. pt: Próximo item
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "下一项"
+
+#. pt: Focar a janela ou abrir a captura
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "聚焦窗口或打开截图"
+
+#. pt: Visualização Rápida
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "快速查看"
+
+#. pt: Copiar a captura
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "拷贝截图"
+
+#. pt: Mover a captura para _desligado
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "将截图移到 _desligado"
+
+#. pt: Origens
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "来源"
+
+#. pt: Janelas neste PC
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "此 PC 上的窗口"
+
+#. pt: Capturas
+#: win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "截图"
+
+#. pt: Janelas no Mac
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Mac 上的窗口"
+
+#. pt: Aparece só quando o Mac compartilha a lista de janelas. As miniaturas pedem a permissão dele.
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "仅在 Mac 共享其窗口列表时显示。缩略图需要 Mac 的许可。"
+
+#. pt: Tela inteira, janela, seleção ou texto, depois marque
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "全屏、窗口、选区或文本,然后进行标记"
+
+#. pt: Cor da anotação
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "标注颜色"
+
+#. pt: Depois de capturar
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "截图后"
+
+#. pt: Copiar para a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "拷贝到剪贴板"
+
+#. pt: Mostrar a barra de Marcação
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "显示标记栏"
+
+#. pt: Atravessar pela borda da tela
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "在屏幕边缘切换"
+
+#. pt: Empurre o ponteiro além da borda para ir ao outro computador
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "将指针推过边缘即可切换到另一台电脑"
+
+#. pt: Ctrl e Cmd
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "Ctrl 和 Cmd"
+
+#. pt: No Mac, o Ctrl deste PC funciona como Command
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "在 Mac 上,此 PC 的 Ctrl 相当于 Command"
+
+#. pt: Bloquear os dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "锁定两台电脑"
+
+#. pt: Compartilhar a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "共享剪贴板"
+
+#. pt: Arquivos
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "文件"
+
+#. pt: Copie arquivos num computador e cole no outro
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "在一台电脑上拷贝文件,在另一台上粘贴"
+
+#. pt: Cor de destaque
+#: win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "强调色"
+
+#. pt: Muda na hora, sem reiniciar.
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "立即生效,无需重新启动。"
+
+#. pt: Formato de data e hora
+#: win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "日期与时间格式"
+
+#. pt: Área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "通知区域"
+
+#. pt: Mostrar ícone na área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "在通知区域显示图标"
+
+#. pt: Abrir ao entrar
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "登录时打开"
+
+#. pt: Estado
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "状态"
+
+#. pt: Criptografia
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "加密"
+
+#. pt: De ponta a ponta entre os computadores pareados
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "配对的电脑之间端到端加密"
+
+#. pt: Não ligado
+#: win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "未连接"
+
+#. pt: Nenhum computador pareado ainda
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "尚未配对任何电脑"
+
+#. pt: Ponteiro agora
+#: win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "当前指针"
+
+#. pt: Ligado a {name}
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "已连接到 {name}"
+
+#. pt: Indisponível
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "不可用"
+
+#. pt: Do Windows (Personalização > Cores)
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "来自 Windows(个性化 > 颜色)"
+
+#. pt: Igual ao sistema
+#: win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "与系统相同"
+
+#. pt: Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "窗口"
+
+#. pt: Janelas…
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "窗口…"
+
+#. pt: Mostrar Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "显示窗口"
+
+#. pt: Abertas
+#: win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "已打开"
+
+#. pt: Visão Geral
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "概览"
+
+#. pt: Captura
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "截图"
+
+#. pt: Travessia
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "切换"
+
+#. pt: Teclado
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "键盘"
+
+#. pt: Área de Transferência
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#. pt: Aparência e Idioma
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "外观与语言"
+
+#. pt: Conexão
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "连接"
+
+#. pt: Tudo
+#: win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "全部"
+
+#. pt: navegar
+#: win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "导航"
+
+#. pt: abrir
+#: win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "打开"
+
+#. pt: Espaço
+#: win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "空格"
+
+#. pt: visualizar
+#: win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "预览"
+
+#. pt: copiar
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "拷贝"
+
+#. pt: mover para _desligado
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "移到 _desligado"
+
+#. pt: fechar
+#: win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "关闭"
+
+#. pt: Janela protegida pelo Windows
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "受 Windows 保护"
+
+#. pt: Nenhuma captura ainda
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "尚无截图"
+
+#. pt: {n} neste PC
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "此 PC 上 {n} 个"
+
+#. pt: {n} no Mac
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "Mac 上 {n} 个"
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "不在网络中"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "上次在线 {time}"
+
+#: win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "今天"
+
+#: win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "昨天"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{name} 上 {n} 个"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "查找设置"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "最小化"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "最大化"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "开"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "关"

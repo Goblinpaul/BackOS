@@ -4,6 +4,11 @@ is no config field to disagree with it.
 The task uses the signed-in user's ordinary token unless that administrator explicitly opts in
 on this PC. The installer lowers old elevated tasks when that preference is absent.
 
+Three start modes share that one task and are read back from it, so no config field can disagree
+with the system: "windows" (arguments --hidden: open at sign-in), "mac" (arguments --vigia: a small
+watcher opens the app only when the Mac is on the network) and "manual" (task disabled, never
+deleted, so its arguments still say which mode to return to).
+
 Registered from XML, not `schtasks /create /sc onlogon`: that form cannot set a working directory
 and gives every task a 72-hour execution limit, which would stop Beamer three days after logon.
 """
@@ -23,12 +28,20 @@ import xml.etree.ElementTree as ET
 from core import windows_tools
 from core import portable_runtime
 
-TASK_PREFIX = "Beamer-"
+TASK_PREFIX = "WindowsOS-"
 CREATE_NO_WINDOW = 0x08000000
 NAME_SAM_COMPATIBLE = 2
 WTS_CURRENT_SESSION = 0xFFFFFFFF
 WTS_USER_NAME = 5
 WTS_DOMAIN_NAME = 7
+
+MODE_WINDOWS = "windows"
+MODE_MAC = "mac"
+MODE_MANUAL = "manual"
+MODES = (MODE_WINDOWS, MODE_MAC, MODE_MANUAL)
+DEFAULT_MODE = MODE_MAC
+MODE_ARGUMENTS = {MODE_WINDOWS: "--hidden", MODE_MAC: "--vigia"}
+_NS = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
 
 Runner = Callable[[list], "subprocess.CompletedProcess"]
 
@@ -183,7 +196,10 @@ def _replacement_ready(root, exe: str, arguments: str) -> bool:
 
 
 def migrate_legacy_task(run: Runner = _run, user: Optional[str] = None) -> None:
-    """Keep the old starter until its owner's replacement has been registered successfully."""
+    """Keep the old starter until its owner's replacement has been registered successfully.
+
+    WindowsOS: the legacy `Beamer` task is only ever disabled, never deleted (nothing the user did
+    not ask to remove goes away). A legacy task that is already disabled is left as it is."""
     if portable_runtime.enabled():
         return
     user = user or current_user()
@@ -205,12 +221,12 @@ def migrate_legacy_task(run: Runner = _run, user: Optional[str] = None) -> None:
     command = root.findtext("t:Actions/t:Exec/t:Command", "", ns).strip('"')
     if exe is None or ntpath.normcase(command) != ntpath.normcase(exe):
         return
+    if root.findtext("t:Settings/t:Enabled", "true", ns).lower() != "true":
+        return
     name = task_name(user)
     arguments = root.findtext("t:Actions/t:Exec/t:Arguments", "", ns)
     if _replacement_ready(_task_root(name, run), exe, arguments):
-        remove_legacy_task(run, disable_first=True)
-    elif root.findtext("t:Settings/t:Enabled", "true", ns).lower() != "true":
-        remove_legacy_task(run)
+        disable_legacy_task(run)
     else:
         set_enabled(True, exe, user, run, arguments=arguments)
 
@@ -227,8 +243,9 @@ def _user_sid(user: str) -> str:
 
 
 def set_enabled(enabled: bool, exe: str, user: Optional[str] = None, run: Runner = _run,
-                *, arguments: str = "--hidden") -> None:
-    """Raises OSError with schtasks' own words when Windows refuses."""
+                *, arguments: str = "--hidden", legacy: bool = True) -> None:
+    """Raises OSError with schtasks' own words when Windows refuses. `legacy=False` never
+    touches the old `Beamer` task (the mode paths; only migrate_legacy_task may)."""
     if portable_runtime.enabled():
         raise OSError("Portable Beamer cannot change start at sign-in")
     user = user or current_user()
@@ -238,10 +255,11 @@ def set_enabled(enabled: bool, exe: str, user: Optional[str] = None, run: Runner
         if not admin_mode._is_elevated():
             if enabled and _replacement_ready(_task_root(name, run), exe, arguments):
                 return
-            admin_mode.change_startup(enabled)
+            admin_mode.change_startup("mac" if enabled and arguments == MODE_ARGUMENTS[MODE_MAC] else enabled)
             return
     if not enabled:
-        remove_legacy_task(run)
+        if legacy:
+            disable_legacy_task(run)
         if run(["schtasks", "/query", "/tn", name]).returncode != 0:
             return
         result = run(["schtasks", "/delete", "/tn", name, "/f"])
@@ -249,7 +267,8 @@ def set_enabled(enabled: bool, exe: str, user: Optional[str] = None, run: Runner
         if not can_run_for_current_user():
             raise OSError("Start at sign-in needs Beamer to run as the signed-in account")
         if _replacement_ready(_task_root(name, run), exe, arguments):
-            remove_legacy_task(run, disable_first=True)
+            if legacy:
+                disable_legacy_task(run)
             return
         fd, path = tempfile.mkstemp(suffix=".xml")
         try:
@@ -260,8 +279,8 @@ def set_enabled(enabled: bool, exe: str, user: Optional[str] = None, run: Runner
             os.unlink(path)
     if result.returncode != 0:
         raise OSError((result.stderr or result.stdout or "schtasks failed").strip())
-    if enabled:
-        remove_legacy_task(run, disable_first=True)
+    if enabled and legacy:
+        disable_legacy_task(run)
 
 
 def remove_legacy_task(run: Runner = _run, *, disable_first: bool = False) -> None:
@@ -275,3 +294,98 @@ def remove_legacy_task(run: Runner = _run, *, disable_first: bool = False) -> No
         result = run(["schtasks", "/delete", "/tn", "Beamer", "/f"])
         if result.returncode != 0:
             raise OSError((result.stderr or result.stdout or "schtasks failed").strip())
+
+
+def disable_legacy_task(run: Runner = _run) -> None:
+    """Stop the old `Beamer` task from starting the app, without deleting it (the elevated
+    startup change must not remove what the user did not ask to remove)."""
+    if portable_runtime.enabled():
+        return
+    if run(["schtasks", "/query", "/tn", "Beamer"]).returncode == 0:
+        result = run(["schtasks", "/change", "/tn", "Beamer", "/disable"])
+        if result.returncode != 0:
+            raise OSError((result.stderr or result.stdout or "schtasks failed").strip())
+
+
+def _mode_from_arguments(arguments: str) -> str:
+    return MODE_MAC if arguments.strip() == MODE_ARGUMENTS[MODE_MAC] else MODE_WINDOWS
+
+
+def start_mode(run: Runner = _run, user: Optional[str] = None) -> str:
+    """The mode the sign-in task says: manual when there is no task or it is disabled."""
+    if portable_runtime.enabled():
+        return MODE_MANUAL
+    user = user or current_user()
+    migrate_legacy_task(run, user)
+    return task_mode(run, user)
+
+
+def task_mode(run: Runner = _run, user: Optional[str] = None) -> str:
+    """Like start_mode but read-only: it never migrates or touches the legacy task."""
+    if portable_runtime.enabled():
+        return MODE_MANUAL
+    root = _task_root(task_name(user or current_user()), run)
+    if root is None or not _task_enabled_root(root):
+        return MODE_MANUAL
+    return _mode_from_arguments(root.findtext("t:Actions/t:Exec/t:Arguments", "", _NS))
+
+
+def remembered_mode(run: Runner = _run, user: Optional[str] = None) -> str:
+    """The mode the task's arguments name even while it is disabled (what Manual returns to);
+    the default when there is no task."""
+    if portable_runtime.enabled():
+        return DEFAULT_MODE
+    user = user or current_user()
+    root = _task_root(task_name(user), run)
+    if root is None:
+        return DEFAULT_MODE
+    return _mode_from_arguments(root.findtext("t:Actions/t:Exec/t:Arguments", "", _NS))
+
+
+def _task_enabled_root(root) -> bool:
+    return (root.findtext("t:Settings/t:Enabled", "true", _NS).lower() == "true"
+            and any(trigger.findtext("t:Enabled", "true", _NS).lower() == "true"
+                    for trigger in root.findall("t:Triggers/t:LogonTrigger", _NS)))
+
+
+def set_mode(mode: str, exe: str, user: Optional[str] = None, run: Runner = _run) -> None:
+    """Idempotent: a task already in `mode` is left alone. Manual disables the task and never
+    deletes it. Raises OSError with schtasks' own words when Windows refuses."""
+    if mode not in MODES:
+        raise ValueError("unknown start mode")
+    if portable_runtime.enabled():
+        raise OSError("Portable Beamer cannot change start at sign-in")
+    user = user or current_user()
+    if mode != MODE_MANUAL:
+        set_enabled(True, exe, user, run, arguments=MODE_ARGUMENTS[mode], legacy=False)
+        return
+    name = task_name(user)
+    root = _task_root(name, run)
+    if root is None or not _task_enabled_root(root):
+        return
+    if preferred_run_level() == "HighestAvailable":
+        import admin_mode
+        if not admin_mode._is_elevated():
+            admin_mode.change_startup("manual")
+            return
+    result = run(["schtasks", "/change", "/tn", name, "/disable"])
+    if result.returncode != 0:
+        raise OSError((result.stderr or result.stdout or "schtasks failed").strip())
+
+
+def restore_mode(exe: str, user: Optional[str] = None, run: Runner = _run) -> str:
+    """Leave Manual for the mode it was in before; returns that mode."""
+    mode = remembered_mode(run, user)
+    set_mode(mode, exe, user, run)
+    return mode
+
+
+def setup_mode(exe: str, user: Optional[str] = None, run: Runner = _run) -> str:
+    """What the installer's ticked "start at sign-in" does: an enabled task keeps its mode, and
+    otherwise the mode the task last had, or the default (Mac mode) when there never was one."""
+    user = user or current_user()
+    mode = start_mode(run, user)
+    if mode == MODE_MANUAL:
+        mode = remembered_mode(run, user)
+    set_mode(mode, exe, user, run)
+    return mode

@@ -77,7 +77,7 @@ class ScreenNumber(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setWindowTitle(tr("Beamer — Identify screens"))
+        self.setWindowTitle(tr("BackOS — Identify screens"))
         self.setScreen(screen)
         self.setGeometry(geometry or screen.geometry())
         if QGuiApplication.platformName() == "xcb":

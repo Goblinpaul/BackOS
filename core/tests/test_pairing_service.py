@@ -142,7 +142,14 @@ class BothEndsTests(unittest.TestCase):
     def test_each_hears_the_other_and_either_can_host(self):
         self.assertTrue(wait_until(lambda: self.mac.service.machines() and self.pc.service.machines()))
         heard = self.mac.service.machines()[0]
-        self.assertEqual((heard["name"], heard["platform"], heard["pairing"], heard["port"], heard["id"]), ("Loop PC", "windows", 3, 24820, None))
+        self.assertEqual((heard["name"], heard["platform"], heard["pairing"], heard["port"], heard["id"]),
+                         ("Loop PC", "windows", 3, 24820, pairing._b64(PC_ID)))
+        # The beacon always carries the machine id (a paired machine finds this one by it). It is not
+        # a shown code (`pair_id` is the criterion) and not a nearby window (so never eligible).
+        self.assertIsNone(heard["pair_id"])
+        self.assertIsNone(heard["nearby"])
+        from core import easy_pair
+        self.assertFalse(easy_pair.eligible(heard))
         self.assertEqual(self.pc.service.machines()[0]["name"], "Loop Mac", "a machine does not list itself")
         self.assertEqual(len(self.pc.service.machines()), 1)
 
@@ -198,21 +205,23 @@ class BeaconTests(unittest.TestCase):
             if message and message.get("type") == "beacon":
                 return message
 
-    def test_id_and_pair_only_while_a_code_is_up(self):
+    def test_id_always_and_pair_only_while_a_code_is_up(self):
+        # Changed in volta 16: the beacon carries the machine id even idle, so a paired machine
+        # finds this one again by id at any address. `pair` (the shown code) is still code-only.
         idle = self._next_beacon()
         self.assertEqual(idle, {"beamy": 1, "type": "beacon", "name": "Beacon PC", "port": 24820, "pairing": 3,
-                               "pair_port": self.pc.service.bind_port,
+                                "pair_port": self.pc.service.bind_port, "id": pairing._b64(PC_ID),
                                 "platform": "windows", "pair_modes": ["cpace_v3", "sas_v1"]})
         self.pc.service.begin_pairing()
         live = self._next_beacon()
-        while "id" not in live:
+        while "pair" not in live:
             live = self._next_beacon()
         self.assertEqual(live["id"], pairing._b64(PC_ID))
         self.pc.service.cancel_pairing()
         after = self._next_beacon()
-        while "id" in after:
+        while "pair" in after:
             after = self._next_beacon()
-        self.assertNotIn("pair", after)
+        self.assertEqual(after["id"], pairing._b64(PC_ID))
 
     def test_a_pairing_2_beacon_is_reported_older_and_sent_nothing(self):
         mac = Machine(self, "Mac", MAC_ID, "macos")

@@ -89,7 +89,7 @@ class SwitchTests(unittest.TestCase):
         self.assertIn("Access is denied", str(caught.exception))
 
     def test_task_name_is_scoped_to_the_signed_in_user(self):
-        self.assertEqual(autostart_win.task_name("STUDIO-PC\\alex"), "Beamer-STUDIO-PC-alex")
+        self.assertEqual(autostart_win.task_name("STUDIO-PC\\alex"), "WindowsOS-STUDIO-PC-alex")
 
     def test_refuses_silent_elevation_for_another_users_session(self):
         fake = FakeSchtasks()
@@ -112,32 +112,62 @@ class SwitchTests(unittest.TestCase):
         fake = FakeSchtasks(exists=True)
         with patch.object(autostart_win, "installed_exe", return_value=EXE), patch.object(autostart_win, "can_run_for_current_user", return_value=True):
             self.assertTrue(autostart_win.is_enabled(fake, "STUDIO-PC\\alex"))
-        self.assertNotIn("Beamer", fake.tasks)
-        self.assertLess(fake.calls.index("/create"), fake.calls.index("/delete"))
+        self.assertIn("Beamer", fake.tasks)
+        self.assertNotIn("/delete", fake.calls)
+        self.assertLess(fake.calls.index("/create"), fake.calls.index("/change"))
 
     def test_enabling_startup_replaces_the_legacy_task_instead_of_adding_a_second(self):
         fake = FakeSchtasks(exists=True)
         with patch.object(autostart_win, "can_run_for_current_user", return_value=True):
             autostart_win.set_enabled(True, EXE, user="STUDIO-PC\\alex", run=fake)
-        self.assertEqual(fake.tasks, {autostart_win.task_name("STUDIO-PC\\alex")})
+        self.assertEqual(fake.tasks, {"Beamer", autostart_win.task_name("STUDIO-PC\\alex")})
+        self.assertIn("/change", fake.calls)
+        self.assertNotIn("/delete", fake.calls)
 
 
 class InstallerTests(unittest.TestCase):
     def test_inno_setup_keeps_app_operations_unelevated(self):
         setup = (Path(__file__).parents[1] / "Beamer-Setup.iss").read_text(encoding="utf-8")
         self.assertIn("PrivilegesRequired=lowest", setup)
+        self.assertIn("AppMutex=WindowsOS.Receiver,WindowsOS.Vigia", setup)
         self.assertIn('Flags: unchecked', setup[setup.index('[Tasks]') : setup.index('[Files]')])
         code = setup[setup.index("[Code]") :]
-        self.assertIn("Exec(ExpandConstant('{app}\\Beamer.exe'), '--enable-autostart'", code)
+        self.assertIn("Exec(ExpandConstant('{app}\\BackOS.exe'), '--enable-autostart'", code)
         self.assertIn("Invoke-InstallMaintenance.ps1", code)
         self.assertNotIn("ShellExec('runas'", code)
         self.assertIn("ewWaitUntilTerminated", code)
         self.assertIn("ResultCode <> 0", code)
         self.assertIn("RaiseException", code)
+        self.assertIn("only when the Mac turns on", setup[setup.index("[Tasks]") : setup.index("[Files]")])
         self.assertNotIn("same administrator account", code)
         self.assertNotIn("<Task version=", code)
         self.assertNotIn('/Create /TN', code)
         self.assertNotIn('/delete /tn "Beamer" /f', code)
+
+    def test_an_update_that_removes_the_windowsos_start_puts_backos_in_its_place(self):
+        # The update took the WindowsOS Run entry away and wrote nothing, so the PC stopped
+        # starting BackOS at sign-in (23-11-2026).
+        setup = (Path(__file__).parents[1] / "Beamer-Setup.iss").read_text(encoding="utf-8")
+        registry = setup[setup.index("[Registry]") : setup.index("[UninstallRun]")]
+        run_key = 'Root: HKCU; Subkey: "Software\\Microsoft\\Windows\\CurrentVersion\\Run"; '
+        self.assertIn(run_key + 'ValueName: "WindowsOS"; Flags: deletevalue', registry)
+        entry = run_key + ('ValueType: string; ValueName: "BackOS"; ValueData: """{app}\\BackOS.exe"" --hidden"; '
+                           'Flags: uninsdeletevalue; Check: KeepSignInStart')
+        self.assertIn(entry, registry)
+        self.assertLess(registry.index('ValueName: "WindowsOS"'), registry.index('ValueName: "BackOS"'))
+        code = setup[setup.index("[Code]") :]
+        initialize = code[code.index("function InitializeSetup: Boolean;") :]
+        # Read first, before the identity check and before anything is taken away.
+        self.assertIn("begin\n  HadSignInStart := HasSignInStart;", initialize.replace("\r\n", "\n"))
+        for starter in ("'WindowsOS')", "'BackOS')", "{userstartup}\\WindowsOS.lnk"):
+            self.assertIn(starter, code[code.index("function HasSignInStart") : code.index("function KeepSignInStart")])
+        keep = code[code.index("function KeepSignInStart") : code.index("function InitializeSetup")]
+        self.assertIn("HadSignInStart and not WizardIsTaskSelected('autostart')", keep)
+
+    def test_inno_setup_source_folder_can_point_at_a_test_build(self):
+        setup = (Path(__file__).parents[1] / "Beamer-Setup.iss").read_text(encoding="utf-8")
+        self.assertIn('#ifndef SourceDir\n  #define SourceDir "dist"\n#endif', setup)
+        self.assertIn('Source: "{#SourceDir}\\BackOS.exe"; DestDir: "{app}"', setup)
 
 
 if __name__ == "__main__":

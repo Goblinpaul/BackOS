@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Beamer.app (arm64 and x86_64 in one bundle) and Beamer.dmg.
+# Builds BackOS.app (arm64 and x86_64 in one bundle) and BackOS.dmg.
 #
 #   ./build_dmg.sh            local build in mac_app/dist, signed with the same Developer ID identity
 #   ./build_dmg.sh --release  Developer ID, notarised and stapled, written to
@@ -13,8 +13,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-APP="$SCRIPT_DIR/dist/Beamer.app"
-DMG="$SCRIPT_DIR/dist/Beamer.dmg"
+APP="$SCRIPT_DIR/dist/BackOS.app"
+DMG="$SCRIPT_DIR/dist/BackOS.dmg"
 RELEASE=0
 case "${1:-}" in
     "") ;;
@@ -22,7 +22,7 @@ case "${1:-}" in
     *) echo "usage: $0 [--release]" >&2; exit 2 ;;
 esac
 
-STAGING_DIR="$(mktemp -d "${TMPDIR:-/private/tmp}/Beamer.build.XXXXXX")"
+STAGING_DIR="$(mktemp -d "${TMPDIR:-/private/tmp}/BackOS.build.XXXXXX")"
 cleanup() {
     rm -rf "${STAGING_DIR:?}"
     # A release is copied out, so the staged app goes: Spotlight would offer it beside the installed one.
@@ -54,30 +54,75 @@ if [ "$RELEASE" -eq 1 ]; then
     [ -f "$KEY_DIR/private_keys/AuthKey_$KEY_ID.p8" ] && [ -s "$KEY_DIR/issuer_id" ] \
         || { echo "the pinned App Store Connect key is missing from $KEY_DIR" >&2; exit 1; }
     RELEASE_DIR="${BEAMER_RELEASE_DIR:-$(cd "$PROJECT_DIR/.." && pwd)/docs/beamer-releases/$VERSION}"
-    echo "Release build of Beamer $VERSION ($BEAMER_BUILD) from $(git -C "$PROJECT_DIR" rev-parse --short HEAD)"
+    echo "Release build of BackOS $VERSION ($BEAMER_BUILD) from $(git -C "$PROJECT_DIR" rev-parse --short HEAD)"
 else
     # The release identity too: macOS keys the privacy grants to it, so a local install over a
     # release keeps Accessibility and Input Monitoring instead of silently losing them.
     IDENTITY="${BEAMER_SIGN_IDENTITY:-Developer ID Application: Toby Kalkman (YNL35YT683)}"
-    echo "Local build of Beamer $VERSION ($BEAMER_BUILD); not for release distribution"
+    echo "Local build of BackOS $VERSION ($BEAMER_BUILD); not for release distribution"
+fi
+
+# WindowsOS: a self-signed identity in a keychain of its own (BEAMER_SIGN_KEYCHAIN, its password in
+# the file BEAMER_SIGN_KEYCHAIN_PASS_FILE). Its certificate is fixed, so the designated requirement
+# (identifier + certificate leaf) survives a rebuild and the privacy grants stay, which an ad-hoc
+# cdhash does not. The keychain is unlocked here, so it works over SSH. Never for a release.
+SIGN_KEYCHAIN=""
+if [ -n "${BEAMER_SIGN_KEYCHAIN:-}" ] && [ "$RELEASE" -eq 0 ]; then
+    SIGN_KEYCHAIN="$BEAMER_SIGN_KEYCHAIN"
+    # The password never goes on a command line (ps shows argv): bash's own `read` takes it from the
+    # file and `security -i` takes the unlock command from stdin. A bare `security unlock-keychain`
+    # reading stdin is no good, it prompts on the terminal whenever there is one.
+    IFS= read -r SIGN_KEYCHAIN_PASS < "${BEAMER_SIGN_KEYCHAIN_PASS_FILE:?BEAMER_SIGN_KEYCHAIN_PASS_FILE is not set}" || true
+    case "$SIGN_KEYCHAIN_PASS$SIGN_KEYCHAIN" in
+        *[[:space:]\"\'\\]*) echo "the keychain password or path has a space, quote or backslash; security -i cannot take it" >&2; exit 1 ;;
+    esac
+    printf 'unlock-keychain -p "%s" "%s"\n' "$SIGN_KEYCHAIN_PASS" "$SIGN_KEYCHAIN" | security -i
+    unset SIGN_KEYCHAIN_PASS
 fi
 
 PIN_CHECK="$PROJECT_DIR/tools/mac_runtime.py"
+# WindowsOS: the local build runs on the python.org 3.14 framework (5047161), not upstream's pinned
+# 3.12.10. A local build defaults BEAMER_PYTHON to 3.14; the pin check runs only when the python is
+# the pinned 3.12.10, and always on a release (where a mismatch still stops the build).
+if [ "$RELEASE" -eq 0 ]; then
+    BEAMER_PYTHON="${BEAMER_PYTHON:-/Library/Frameworks/Python.framework/Versions/3.14/bin/python3}"
+fi
 BEAMER_PYTHON="${BEAMER_PYTHON:-/Library/Frameworks/Python.framework/Versions/3.12/bin/python3}"
 [ -x "$BEAMER_PYTHON" ] || { echo 'Install the pinned Python.org 3.12.10 universal2 framework, or set BEAMER_PYTHON to it' >&2; exit 1; }
-"$BEAMER_PYTHON" -B "$PIN_CHECK" --builder
+pin_check() {  # pin_check PYTHON ARGS...: upstream's runtime pin, skipped on a local non-3.12.10 build
+    local py="$1"; shift
+    if [ "$RELEASE" -eq 1 ] || [ "$("$py" -c 'import sys; print(sys.version_info[:3] == (3, 12, 10))')" = True ]; then
+        "$py" -B "$PIN_CHECK" "$@"
+    else
+        echo "WindowsOS: pin check of Python.org 3.12.10 skipped ($("$py" -c 'import sys; print(sys.version.split()[0])'), local build)"
+    fi
+}
+pin_check "$BEAMER_PYTHON" --builder
 if [ ! -x ".venv/bin/python3" ]; then
     "$BEAMER_PYTHON" -B -m venv .venv
 fi
 # A reused venv must have the same provenance as a fresh one.
-.venv/bin/python3 -B "$PIN_CHECK" --builder
+pin_check .venv/bin/python3 --builder
 .venv/bin/python3 -m pip install -q -r requirements-mac.txt
 
 rm -rf "$SCRIPT_DIR/build" "$SCRIPT_DIR/dist"
+# BackOS: o .icns completo (16/32 em 1x inclusive) sai do iconset pelo iconutil; o do Pillow
+# (tools/backos_icone.py) fica como reserva quando o iconutil falta.
+if command -v iconutil >/dev/null 2>&1; then
+    iconutil -c icns "$SCRIPT_DIR/assets/backos/BackOS.iconset" -o "$SCRIPT_DIR/assets/backos/BackOS.icns"
+fi
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python3 -B setup.py py2app
 
 PY2APP_DIR="$(.venv/bin/python3 -c 'from pathlib import Path; import py2app; print(Path(py2app.__file__).parent)')"
-clang -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 "$PY2APP_DIR/apptemplate/src/main.c" -framework Cocoa -o "$APP/Contents/MacOS/Beamer"
+clang -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=13.0 "$PY2APP_DIR/apptemplate/src/main.c" -framework Cocoa -o "$APP/Contents/MacOS/BackOS"
+
+# The OCR window's translator (Apple's Translation framework, macOS 26 and later; Swift only).
+# capture_mac.py runs it from beside the python binary and offers no translation without it.
+for arch in arm64 x86_64; do
+    swiftc -O -target "$arch-apple-macos26.0" "$SCRIPT_DIR/translate_helper.swift" -o "$STAGING_DIR/windowsos-traduz-$arch"
+done
+lipo -create "$STAGING_DIR/windowsos-traduz-arm64" "$STAGING_DIR/windowsos-traduz-x86_64" \
+    -output "$APP/Contents/MacOS/windowsos-traduz"
 
 # cffi ships no universal2 wheel, so the extension pip installed for this Mac is single-architecture.
 # The other half comes from cffi's own wheel for the other architecture, and lipo fuses the two.
@@ -105,22 +150,29 @@ done
 
 # py2app can retain a relocated builder's loader-relative paths after moving its launcher.
 # Canonicalise only the pinned runtime links; the content/closure check below rejects drift.
+# WindowsOS: the framework version comes from the venv (3.14 here, 3.12 upstream), and the OpenSSL
+# links move only when the bundle carries those dylibs, so a 3.14 build is never pointed at a
+# 3.12 framework or at a libssl that is not there. Paths that do not exist are skipped.
+PY_MM="$(.venv/bin/python3 -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')"
 for binary in "$APP/Contents/MacOS/python" \
-    "$APP/Contents/Frameworks/Python.framework/Versions/3.12/Python" \
-    "$APP"/Contents/Resources/lib/python3.12/lib-dynload/_ssl*.so \
-    "$APP"/Contents/Resources/lib/python3.12/lib-dynload/_hashlib*.so \
+    "$APP/Contents/Frameworks/Python.framework/Versions/$PY_MM/Python" \
+    "$APP"/Contents/Resources/lib/python$PY_MM/lib-dynload/_ssl*.so \
+    "$APP"/Contents/Resources/lib/python$PY_MM/lib-dynload/_hashlib*.so \
     "$APP/Contents/Frameworks/libssl.3.dylib" "$APP/Contents/Frameworks/libcrypto.3.dylib"; do
+    [ -e "$binary" ] || continue
     while IFS= read -r dependency; do
         case "${dependency##*/}" in
-            Python) target='@executable_path/../Frameworks/Python.framework/Versions/3.12/Python' ;;
-            libssl.3.dylib|libcrypto.3.dylib) target="@executable_path/../Frameworks/${dependency##*/}" ;;
+            Python) target="@executable_path/../Frameworks/Python.framework/Versions/$PY_MM/Python" ;;
+            libssl.3.dylib|libcrypto.3.dylib)
+                [ -e "$APP/Contents/Frameworks/${dependency##*/}" ] || continue
+                target="@executable_path/../Frameworks/${dependency##*/}" ;;
             *) continue ;;
         esac
         install_name_tool -change "$dependency" "$target" "$binary"
     done < <(otool -L "$binary" | awk '/^\t/ {print $1}' | LC_ALL=C sort -u)
 done
 
-.venv/bin/python3 -B "$PIN_CHECK" --bundle "$APP"
+pin_check .venv/bin/python3 --bundle "$APP"
 
 xattr -cr "$APP"
 
@@ -141,7 +193,9 @@ for archive in "$APP"/Contents/Resources/lib/python3*.zip; do
     zip -q -d "$archive" '*/__pycache__/*' || [ $? -eq 12 ]
 done
 for packages in "$APP"/Contents/Resources/lib/python3.*/; do
-    .venv/bin/python3 -m compileall -q -d "lib/$(basename "$packages")" "$packages" >/dev/null
+    # No trailing slash: Python 3.14's compileall rejects "dir/" as a strip prefix, ignores -d and
+    # bakes the absolute path into every code object.
+    .venv/bin/python3 -m compileall -q -d "lib/$(basename "$packages")" "${packages%/}" >/dev/null
 done
 /usr/libexec/PlistBuddy -c 'Delete :PythonInfoDict:PythonExecutable' "$APP/Contents/Info.plist"
 # Every Mach-O in the bundle must carry both architectures, or an Intel Mac (or an Apple silicon one
@@ -182,29 +236,36 @@ if [ "$RELEASE" -eq 1 ]; then TIMESTAMP="--timestamp"; else TIMESTAMP="--timesta
 # Inside-out rather than --deep: every nested Mach-O (the Python framework, the extension modules,
 # PyNaCl's _sodium, the helper python) is signed on its own, then the framework, then the bundle,
 # whose signature seals the lot. --identifier pins the bundle id, which must never change - the
-# privacy grants are keyed to it.
+# privacy grants are keyed to it. It is read from the bundle's own Info.plist (setup.py's
+# CFBundleIdentifier), so the signing id and the bundle id cannot drift apart: a signature under
+# another id fails the grant's requirement and macOS drops every posted event without a word.
 sign_app() {
-    local identity="$1" app="${2:-$APP}" bundle_id="${3:-uk.co.kalkman.beamer}" binary
-    local entitlements="$SCRIPT_DIR/entitlements.plist"
+    local identity="$1" app="${2:-$APP}" bundle_id="${3:-}" binary
+    if [ -z "$bundle_id" ]; then
+        bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" || return 1
+    fi
+    local entitlements="$SCRIPT_DIR/entitlements.plist" kc=()
     # Library validation admits only code with the process's own Team ID, and ad-hoc code has none,
     # so an ad-hoc python under the hardened runtime cannot load its own Python.framework. A local
     # ad-hoc build turns it off; a Developer ID build, and so every release, keeps it on.
-    if [ "$identity" = - ]; then
+    # A self-signed identity has no Team ID either, so it is treated the same way.
+    if [ "$identity" = - ] || [ -n "$SIGN_KEYCHAIN" ]; then
         entitlements="$STAGING_DIR/entitlements-adhoc.plist"
         cp "$SCRIPT_DIR/entitlements.plist" "$entitlements"
         /usr/libexec/PlistBuddy -c "Add :com.apple.security.cs.disable-library-validation bool true" "$entitlements"
-        echo "ad-hoc signature: library validation is off in this build, which has no Team ID"
+        echo "signature without a Team ID: library validation is off in this build"
     fi
-    find "$app/Contents" -type f ! -path "$app/Contents/MacOS/Beamer" -print0 \
+    if [ "$identity" != - ] && [ -n "$SIGN_KEYCHAIN" ]; then kc=(--keychain "$SIGN_KEYCHAIN"); fi
+    find "$app/Contents" -type f ! -path "$app/Contents/MacOS/BackOS" -print0 \
         | xargs -0 file | grep 'Mach-O' | grep -v '(for architecture' | cut -d: -f1 > "$STAGING_DIR/nested.txt"
     while IFS= read -r binary; do
         local entitle=()
         [ "$binary" = "$app/Contents/MacOS/python" ] && entitle=(--entitlements "$entitlements")
-        codesign --force --sign "$identity" --options runtime $TIMESTAMP ${entitle[@]+"${entitle[@]}"} "$binary" || return 1
+        codesign --force --sign "$identity" ${kc[@]+"${kc[@]}"} --options runtime $TIMESTAMP ${entitle[@]+"${entitle[@]}"} "$binary" || return 1
     done < "$STAGING_DIR/nested.txt"
-    codesign --force --sign "$identity" --options runtime $TIMESTAMP \
+    codesign --force --sign "$identity" ${kc[@]+"${kc[@]}"} --options runtime $TIMESTAMP \
         "$app/Contents/Frameworks/Python.framework/Versions/"[0-9]* || return 1
-    codesign --force --sign "$identity" --options runtime $TIMESTAMP \
+    codesign --force --sign "$identity" ${kc[@]+"${kc[@]}"} --options runtime $TIMESTAMP \
         --entitlements "$entitlements" --identifier "$bundle_id" "$app" || return 1
 }
 
@@ -215,7 +276,12 @@ sign_app() {
 # A release never falls back.
 # Not grep -q anywhere here: it exits at the first match, and pipefail then reads the writer's SIGPIPE
 # as failure.
-if ! security find-identity -v -p codesigning 2>/dev/null | grep -F "$IDENTITY" >/dev/null; then
+# The self-signed identity is untrusted by design, so find-identity -v (valid only) never lists it;
+# it is looked up in its own keychain instead. With that keychain, a failure stops the build: an
+# ad-hoc fallback would silently drop the grants this signature exists to keep.
+if [ -n "$SIGN_KEYCHAIN" ]; then FIND_ARGS=(-p codesigning "$SIGN_KEYCHAIN"); else FIND_ARGS=(-v -p codesigning); fi
+if ! security find-identity "${FIND_ARGS[@]}" 2>/dev/null | grep -F "$IDENTITY" >/dev/null; then
+    [ -n "$SIGN_KEYCHAIN" ] && { echo "$IDENTITY is not in $SIGN_KEYCHAIN" >&2; exit 1; }
     [ "$RELEASE" -eq 1 ] && { echo "$IDENTITY is not in the keychain" >&2; exit 1; }
     echo "$IDENTITY is not in the keychain - signing ad-hoc instead"
     TIMESTAMP="--timestamp=none"
@@ -224,7 +290,7 @@ if ! security find-identity -v -p codesigning 2>/dev/null | grep -F "$IDENTITY" 
 elif sign_app "$IDENTITY" 2>"$STAGING_DIR/sign.log"; then
     SIGNED_WITH="$IDENTITY"
 else
-    [ "$RELEASE" -eq 1 ] && { cat "$STAGING_DIR/sign.log" >&2; exit 1; }
+    [ "$RELEASE" -eq 1 ] || [ -n "$SIGN_KEYCHAIN" ] && { cat "$STAGING_DIR/sign.log" >&2; exit 1; }
     echo "the login keychain would not release $IDENTITY - signing ad-hoc instead"
     TIMESTAMP="--timestamp=none"
     SIGNED_WITH=-
@@ -238,8 +304,15 @@ codesign -dvv "$APP" 2>&1 | grep -E '^(Identifier|Signature|Authority|Timestamp|
 PROBE="$PROJECT_DIR/tools/runtime_probe.py"
 LINK_PROBE="$PROJECT_DIR/tools/mac_link_probe.py"
 [ -f "$PROBE" ] && [ -f "$LINK_PROBE" ] || { echo 'Required Mac release probes missing' >&2; exit 1; }
-/usr/bin/arch -x86_64 /usr/bin/true || { echo 'Rosetta is required to qualify Intel Mac builds' >&2; exit 1; }
-.venv/bin/python3 -B "$PIN_CHECK" --bundle "$APP"
+# WindowsOS: the local build Mac is arm64 without Rosetta. A local build without it skips only the
+# x86_64 probes (and says so); a release still stops here.
+HAS_ROSETTA=1
+/usr/bin/arch -x86_64 /usr/bin/true 2>/dev/null || HAS_ROSETTA=0
+if [ "$HAS_ROSETTA" -eq 0 ]; then
+    [ "$RELEASE" -eq 1 ] && { echo 'Rosetta is required to qualify Intel Mac builds' >&2; exit 1; }
+    echo 'WindowsOS: Rosetta absent, x86_64 probes skipped (local build)'
+fi
+pin_check .venv/bin/python3 --bundle "$APP"
 
 # dyld aborts a python whose Python.framework library validation refuses before Python starts,
 # which leaves a crash report and its dialog on the desktop of whoever is at this Mac (two on
@@ -287,6 +360,9 @@ snapshot_reports() {
 
 run_probe "$APP" "$PROBE" arm64
 run_probe "$APP" "$LINK_PROBE" arm64
+if [ "$HAS_ROSETTA" -eq 0 ]; then
+echo 'Mac local link gate: PASS (arm64 only, Rosetta absent)'
+else
 # Use a different bundle identifier so Rosetta never marks the user's Beamer as Intel-only.
 PROBE_APP="$STAGING_DIR/Beamer Rosetta Probe.app"
 PROBE_ID=uk.co.kalkman.beamer.rosetta-probe
@@ -303,6 +379,7 @@ fi
 rm -rf "${PROBE_APP:?}"
 [ "$PROBE_FAILED" -eq 0 ] || exit 1
 echo 'Mac release link gate: PASS (arm64 and x86_64, 600 seconds each)'
+fi
 
 notarise() {
     local result="$STAGING_DIR/notary.json" id status
@@ -321,18 +398,23 @@ notarise() {
 # The app is notarised and stapled before it goes into the image, so the copy a user drags out
 # carries its own ticket; the image then gets a submission of its own.
 if [ "$RELEASE" -eq 1 ]; then
-    ditto -c -k --keepParent "$APP" "$STAGING_DIR/Beamer.zip"
-    notarise "$STAGING_DIR/Beamer.zip"
+    ditto -c -k --keepParent "$APP" "$STAGING_DIR/BackOS.zip"
+    notarise "$STAGING_DIR/BackOS.zip"
     xcrun stapler staple "$APP"
     mkdir -p "$RELEASE_DIR"
-    ditto -c -k --keepParent "$APP" "$RELEASE_DIR/Beamer-$VERSION-mac.zip"
+    ditto -c -k --keepParent "$APP" "$RELEASE_DIR/BackOS-$VERSION-mac.zip"
 fi
 
 # The window a downloader sees: Beamer, an arrow and Applications on a background that says what to
 # do, laid out by dmgbuild so no Finder scripting (and no Automation prompt) is involved.
 rm -f "$DMG"
+# BackOS: fundo da marca (tools/backos_icone.py); dmgbuild acha o @2x pelo nome, ao lado.
+BG_DIR="$STAGING_DIR/dmg-bg"
+mkdir -p "$BG_DIR"
+cp "$SCRIPT_DIR/assets/backos/dmg-background-660x400.png" "$BG_DIR/background.png"
+cp "$SCRIPT_DIR/assets/backos/dmg-background-1320x800.png" "$BG_DIR/background@2x.png"
 .venv/bin/python3 -m dmgbuild -s "$SCRIPT_DIR/dmg/settings.py" -D app="$APP" \
-    -D background="$SCRIPT_DIR/dmg/background.png" "Beamer" "$DMG"
+    -D background="$BG_DIR/background.png" "BackOS" "$DMG"
 
 if [ "$RELEASE" -eq 1 ]; then
     codesign --force --sign "$IDENTITY" --timestamp "$DMG"
@@ -343,8 +425,8 @@ if [ "$RELEASE" -eq 1 ]; then
     spctl -a -vv "$APP"
     spctl -a -vv -t install "$DMG"
     mkdir -p "$RELEASE_DIR"
-    cp "$DMG" "$RELEASE_DIR/Beamer-$VERSION.dmg"
-    echo "Released Beamer $VERSION ($BEAMER_BUILD) at $RELEASE_DIR/Beamer-$VERSION.dmg"
+    cp "$DMG" "$RELEASE_DIR/BackOS-$VERSION.dmg"
+    echo "Released BackOS $VERSION ($BEAMER_BUILD) at $RELEASE_DIR/BackOS-$VERSION.dmg"
 else
-    echo "Built Beamer $VERSION ($BEAMER_BUILD) at $DMG"
+    echo "Built BackOS $VERSION ($BEAMER_BUILD) at $DMG"
 fi

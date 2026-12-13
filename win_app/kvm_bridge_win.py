@@ -2,6 +2,13 @@ import time
 
 PROCESS_STARTED = time.perf_counter()
 
+import sys
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--vigia"]:
+    # The sign-in watcher: before Qt is imported, so it stays small and quiet.
+    import vigia_win
+    sys.exit(vigia_win.run())
+
 import argparse
 import ctypes
 import copy
@@ -51,6 +58,7 @@ from PySide6.QtWidgets import (
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 import app_config
+import app_dir
 from app_config import (
     Config,
     ConfigError,
@@ -87,8 +95,11 @@ import machines_win
 import linux_desktop
 import pages_win
 import hardware_win
+import mark_web_win
+import official_beamer
 import peers_view
 import platform_parts
+import power_watch
 import qr_code
 import quit_signals as quit_signals_module
 import global_shortcut_portal
@@ -97,12 +108,18 @@ from core import protocol
 from core import settings_sync
 from core import i18n
 from core.i18n import matches_translation, N_, joined, tr, trc
+from core import clipboard_history
+from core import file_transfer
+from core import file_bridge
+import remote_windows_pc
 from core import receiver
 from core.receiver import LinkResponder, ServerState
 from core import return_edge
 from core import settings_sync
 from core import ways, crossing_state, profiles
 from core.identify_screens import display_numbers
+from core import home_key, lock_all
+import windowsos_win
 from sender import OWN_PLATFORM, LinkSender
 from shake_stroke import shake_stroke
 import theme
@@ -126,7 +143,7 @@ except OSError:
     VERSION = "dev"
 
 HOME_PAGE = "https://kalkmancode.co.uk/beamer"
-HOME_PAGE_TEXT = N_("Beamer's website")
+HOME_PAGE_TEXT = N_("BackOS's website")
 
 STATUS_TITLES = {
     ServerState.STOPPED: N_("Receiver stopped"),
@@ -194,7 +211,7 @@ def xwayland_effects_available() -> bool:
     return xwayland_available(platform_parts.WAYLAND, os.environ)
 
 
-ICON_PATH = asset_path("Beamer.ico")
+ICON_PATH = asset_path("assets/backos/BackOS.ico")
 
 # The OS parts keep their Windows names so the code and its tests read as before; on Linux they are
 # the X11 or the portal back ends (platform_parts).
@@ -219,7 +236,7 @@ def configure_logging() -> Optional[Path]:
     global LOG_PATH
     candidates = [default_config_path().parent]
     if not portable_runtime.enabled():
-        candidates.append(Path(tempfile.gettempdir()) / "Beamer")
+        candidates.append(Path(tempfile.gettempdir()) / app_dir.APP_DIR_NAME)
     for directory in candidates:
         try:
             directory.mkdir(parents=True, exist_ok=True)
@@ -303,6 +320,14 @@ class ColumnFit(QObject):
                 label.setMinimumHeight(label.heightForWidth(label.width()))
         layout = self.column.layout()
         if layout is not None:
+            # The column's box layout hands a Module its size hint, not its height for this width, so a
+            # Module whose wrapped notes grew would be squeezed and its labels would overlap.
+            for index in range(layout.count()):
+                child = layout.itemAt(index).widget()
+                if child is not None and child.hasHeightForWidth():
+                    child.setMinimumHeight(0)
+                    child.setMinimumHeight(child.heightForWidth(child.width()))
+            layout.invalidate()
             layout.activate()
             self.column.setMinimumHeight(layout.sizeHint().height())
             self.scroll.widget().updateGeometry()
@@ -342,6 +367,8 @@ class StatusBridge(QObject):
     # Either link, carrying a peer's Same on all machines state: (peer id, data).
     settings = Signal(str, object)
     identify = Signal(object)
+    # WindowsOS: this PC locked (from the lock-all poll thread); sent to the peers on the GUI thread.
+    locked = Signal()
     shook_home = Signal(object)
     alert = Signal(str, str)
     # (version, url) when a newer Beamer is out, else None.
@@ -356,8 +383,8 @@ def _instance_server_name() -> str:
         session = ctypes.c_ulong()
         if not kernel32.ProcessIdToSessionId(kernel32.GetCurrentProcessId(), ctypes.byref(session)):
             raise OSError("Beamer could not identify its Windows session")
-        return f"Beamer.Receiver.{session.value}{portable_runtime.instance_suffix()}"
-    suffix = f"Beamer.Receiver.{os.getuid()}"
+        return f"{app_dir.INSTANCE_NAME}.{session.value}{portable_runtime.instance_suffix()}"
+    suffix = f"{app_dir.INSTANCE_NAME}.{os.getuid()}"
     if sys.platform.startswith("linux"):
         runtime_location = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.RuntimeLocation)
         directory = Path(runtime_location) if runtime_location else Path(tempfile.gettempdir())
@@ -590,6 +617,7 @@ class WindowsApplication(QWidget):
         self.bridge.arrangement.connect(self._on_arrangement)
         self.bridge.settings.connect(self._on_settings)
         self.bridge.identify.connect(self._on_identify_screens)
+        self.bridge.locked.connect(self._broadcast_lock)
         self.identify_screens = IdentifyScreens(self)
         self.bridge.shook_home.connect(self._on_shake)
         self.bridge.update.connect(self._on_update)
@@ -627,6 +655,10 @@ class WindowsApplication(QWidget):
             lambda settings: app_config.write_settings(self.config_path, settings),
             app_config.SETTINGS_LOCK,
         )
+        # Fase 4: one FileLink per peer (core/file_bridge); idle unless this PC's `files` setting is on.
+        self.files = self._make_files()
+        # Front 09: the Mac's windows for Janelas (core/remote_windows); asked on link-up and while open.
+        self.remote_windows_hub = remote_windows_pc.make_hub(self)
         self.server = LinkResponder(
             self.book,
             self._identity,
@@ -642,12 +674,15 @@ class WindowsApplication(QWidget):
             ),
             settings_callback=lambda peer, data: self.bridge.settings.emit(protocol.id_text(peer), data),
             identify_callback=self._receive_identify_screens,
+            lock_callback=self._receive_lock,
+            file_callback=self._receive_files,
             paired_callback=self._store_paired,
-            link_callback=lambda peer, up: self.bridge.peers_changed.emit(),
+            link_callback=self._on_file_link,
+            windows_callback=lambda peer, message: remote_windows_pc.on_message(self, peer, message),
             announce=self._announce,
             away=lambda: self.sender.owner,
             zones=self._zones,
-            clipboard=platform_parts.clipboard,
+            clipboard=clipboard_history.ObservedClipboard(platform_parts.clipboard),
             unlock=None if portable_runtime.enabled() else platform_parts.unlock,
             listener=portable_runtime.listener if portable_runtime.enabled() else None,
             hardware=hardware_win.hardware_address_towards,
@@ -669,7 +704,7 @@ class WindowsApplication(QWidget):
                 "switch" if edge is None else "edge", edge or "", float(x), float(y)
             ),
             desktop=platform_parts.desktop,
-            clipboard=platform_parts.clipboard,
+            clipboard=clipboard_history.ObservedClipboard(platform_parts.clipboard),
             mouse_only_supported=not platform_parts.WAYLAND,
         )
         self._own_display_map = {}
@@ -679,6 +714,10 @@ class WindowsApplication(QWidget):
         app.screenAdded.connect(self._screen_added)
         app.screenRemoved.connect(self._displays_changed)
         self._refresh_own_displays()
+        # Back from sleep the links dial at once instead of waiting out their backoff (redesign 07).
+        self._power_filter = power_watch.make_filter(self._wake_links) if sys.platform == "win32" else None
+        if self._power_filter is not None:
+            app.installNativeEventFilter(self._power_filter)
         self.sender.driven = lambda: self.server.driven
         self.resistance_pressure_timer = QTimer(self)
         self.resistance_pressure_timer.setInterval(33)
@@ -688,11 +727,16 @@ class WindowsApplication(QWidget):
         # this PC's own arrangement the moment a link comes up.
         self.sender.settings_callback = lambda peer, data: self.bridge.settings.emit(protocol.id_text(peer), data)
         self.sender.identify_callback = self._receive_identify_screens
+        self.sender.lock_callback = self._receive_lock
+        self.sender.file_callback = self._receive_files
+        self.sender.files_offer = self.files.offer
+        self.server.file_offer = self.files.offer
         self.sender.arrangement_callback = lambda peer, read: self.bridge.arrangement.emit(
             protocol.id_text(peer), read["edge"], read["set_at"], protocol.id_text(read["by"]), read.get("way_back"),
             protocol.id_text(read["way_back_by"]) if read.get("way_back_by") else None
         )
-        self.sender.link_callback = lambda peer, up: self.bridge.peers_changed.emit()
+        self.sender.link_callback = self._on_file_link
+        self.sender.windows_callback = lambda peer, message: remote_windows_pc.on_message(self, peer, message)
         self.sender.paired_callback = self._store_paired
         self.sender.hw_learned = self._learn_peer_hardware
         self.sender.announce = self._announce
@@ -744,6 +788,10 @@ class WindowsApplication(QWidget):
             )
             self.permission_state.bind_requester("remote", platform_parts.injector.request_again)
         self._trigger = capture_win.Trigger()
+        # WindowsOS: Esc x3 brings input home; one lock locks every machine.
+        self._home_key = home_key.TripleTap()
+        self._lock_all = lock_all.LockAll(windowsos_win.is_locked, windowsos_win.lock_screen, self.bridge.locked.emit,
+                                         enabled=lambda: self._config is None or self._config.lock_all)
         self._sending_detail = "Not connected"
         self.update_checker = updates.Checker(
             VERSION, lambda: self._config is None or self._config.check_updates, self.bridge.update.emit,
@@ -791,7 +839,7 @@ class WindowsApplication(QWidget):
         appearance = self._config.appearance if self._config is not None else "system"
         theme.set_dark(theme.wants_dark(appearance, theme.system_dark()))
 
-        self.setWindowTitle(tr("Beamer"))
+        self.setWindowTitle(tr("BackOS"))
         self.resize(900, 640)
         self.setMinimumSize(320, 300)
         self.setWindowIcon(QIcon(str(ICON_PATH)))
@@ -805,6 +853,7 @@ class WindowsApplication(QWidget):
         self.refresh_timer = QTimer(self)
         self.refresh_timer.setInterval(250)
         self.refresh_timer.timeout.connect(self._check_input_controller)
+        self.refresh_timer.timeout.connect(self._refresh_tray_files)
         self.refresh_timer.timeout.connect(lambda: self._refresh_window(skip_hidden=True))
         self.refresh_timer.start()
         self.full_screen_timer = QTimer(self)
@@ -831,7 +880,7 @@ class WindowsApplication(QWidget):
         row_layout.setSpacing(0)
 
         self.sidebar = widgets.Sidebar(
-            pages_win.PAGES, self._select_page, foot=tr("Beamer {version}\n{link}").format(version=VERSION, link=tr(HOME_PAGE_TEXT)), on_foot=self.open_home_page,
+            pages_win.PAGES, self._select_page, foot=tr("BackOS {version}\n{link}").format(version=VERSION, link=tr(HOME_PAGE_TEXT)), on_foot=self.open_home_page,
             foot_tip=HOME_PAGE,
         )
         self.sidebar.setFixedWidth(theme.SIDEBAR_WIDTH)
@@ -873,7 +922,7 @@ class WindowsApplication(QWidget):
         self.footer_note = widgets.label(pages_win.footer("overview"), "note", wrap=True)
         footer_layout.addWidget(self.footer_note)
         footer_layout.addStretch(1)
-        self.quit_button = QPushButton(tr("Quit Beamer"))
+        self.quit_button = QPushButton(tr("Quit BackOS"))
         self.quit_button.clicked.connect(self.quit)
         footer_layout.addWidget(self.quit_button)
         outer.addWidget(footer)
@@ -1071,7 +1120,7 @@ class WindowsApplication(QWidget):
     def _permissions_module(self) -> QWidget:
         module = widgets.Module(tr("Linux permissions"))
         module.body.addWidget(widgets.label(
-            tr("Beamer requests keyboard and pointer access when each Wayland session starts."), "note", wrap=True,
+            tr("BackOS requests keyboard and pointer access when each Wayland session starts."), "note", wrap=True,
         ))
         self.permission_rows = {}
         titles = {"capture": N_("Send input — Input Capture"), "remote": N_("Receive input — Remote Desktop")}
@@ -1125,8 +1174,8 @@ class WindowsApplication(QWidget):
         self.tray_switch.toggled.connect(self._set_show_in_tray)
         module.body.addWidget(self.tray_switch)
         module.body.addWidget(widgets.label(
-            tr("With it off, closing the window quits Beamer. Open Beamer again to bring the window back.")
-            if self.tray_available else tr("This desktop has no system tray, so Beamer's window is all there is: closing it quits Beamer."),
+            tr("With it off, closing the window quits BackOS. Open BackOS again to bring the window back.")
+            if self.tray_available else tr("This desktop has no system tray, so BackOS's window is all there is: closing it quits BackOS."),
             "note", wrap=True))
         return module
 
@@ -1182,7 +1231,7 @@ class WindowsApplication(QWidget):
     def _on_update_check(self, state, found) -> None:
         self.check_updates_button.setEnabled(state != "checking")
         text = {"checking": tr("Checking for updates…"),
-                "current": tr("Beamer is up to date."),
+                "current": tr("BackOS is up to date."),
                 "available": tr("Update available."),
                 "failed": tr("Could not check for updates. Check your connection and try again.")}[state]
         self.update_status.setText(text)
@@ -1197,7 +1246,7 @@ class WindowsApplication(QWidget):
             found = None
         self._manual_update = manual
         self._update = found
-        self.update_status.setText(tr("Beamer {version} is available.").format(version=found[0]) if found else "")
+        self.update_status.setText(tr("BackOS {version} is available.").format(version=found[0]) if found else "")
         if found and portal.sandboxed():
             self.update_status.setText(self.update_status.text() + " " + tr(
                 "Update through your software store, or download the Flatpak from the release page and open it."))
@@ -1205,7 +1254,7 @@ class WindowsApplication(QWidget):
             self.update_status.setText(self.update_status.text() + " " + tr(
                 "No portable download is available for this release. See What's new."))
         self.update_page_notes.setVisible(found is not None)
-        self.update_button.setText(tr("Download Beamer {version}").format(version=found[0]) if found else tr("Download"))
+        self.update_button.setText(tr("Download BackOS {version}").format(version=found[0]) if found else tr("Download"))
         if portable_runtime.enabled() and found:
             self.update_button.setText(tr("Download portable zip"))
         can_download = found is not None and not portal.sandboxed() and (
@@ -1220,16 +1269,16 @@ class WindowsApplication(QWidget):
         except (ConfigError, OSError):
             LOGGER.exception("Update notice settings could not be read")
             self.update_notice.hide()
-            self.header_action.setText(tr("Beamer {version}").format(version=VERSION))
+            self.header_action.setText(tr("BackOS {version}").format(version=VERSION))
             self.header_action.setEnabled(False)
             return
         found = updates.visible_notice(self._update, self._config is not None and self._config.check_updates,
                                        settings.get("dismissed_update_version", ""),
                                        requested=getattr(self, "_manual_update", False))
-        self.header_action.setText(tr("Beamer {version} is available…").format(version=found[0]) if found else tr("Beamer {version}").format(version=VERSION))
+        self.header_action.setText(tr("BackOS {version} is available…").format(version=found[0]) if found else tr("BackOS {version}").format(version=VERSION))
         self.header_action.setEnabled(found is not None and not portal.sandboxed())
         if found:
-            text = tr("Beamer {version} is available.").format(version=found[0])
+            text = tr("BackOS {version} is available.").format(version=found[0])
             if portal.sandboxed():
                 text += " " + tr("Update through your software store, or download the Flatpak from the release page and open it.")
             elif portable_runtime.enabled() and not self.update_checker.download_url:
@@ -1350,13 +1399,41 @@ class WindowsApplication(QWidget):
         module.body.addWidget(pointer_note)
         wayland_pointer_note = widgets.label(
             tr("On Wayland your desktop controls pointer hiding while this PC drives another machine. "
-               "Beamer cannot hide the pointer after another machine stops driving this PC."), "note", wrap=True)
+               "BackOS cannot hide the pointer after another machine stops driving this PC."), "note", wrap=True)
         wayland_pointer_note.setVisible(platform_parts.WAYLAND)
         module.body.addWidget(wayland_pointer_note)
         self.wayland_crossing_note = widgets.label(
-            tr("On Wayland Beamer cannot see a full-screen app, or a mouse button held before the pointer reaches an "
+            tr("On Wayland BackOS cannot see a full-screen app, or a mouse button held before the pointer reaches an "
             "edge, so the edges are never held for one and a drag can cross."), "note", wrap=True)
         module.body.addWidget(self.wayland_crossing_note)
+        self.files_switch = widgets.Switch(tr("Copied files cross with the clipboard"))
+        self.files_switch.setFont(theme.font(theme.TYPE["body"]))
+        self.files_switch.setChecked(self._config.files if self._config else False)
+        self.files_switch.toggled.connect(self._set_files)
+        module.body.addWidget(self.files_switch)
+        module.body.addWidget(widgets.label(
+            tr("This PC's own choice, never shared with other machines. Off until you turn it on."), "note", wrap=True))
+        self.history_switch = widgets.Switch(tr("Keep clipboard history"))
+        self.history_switch.setFont(theme.font(theme.TYPE["body"]))
+        self.history_switch.setChecked(self._config.clipboard_history if self._config else True)
+        self.history_switch.toggled.connect(self._set_clipboard_history)
+        module.body.addWidget(self.history_switch)
+        module.body.addWidget(widgets.label(
+            tr("This PC's own choice, never shared with other machines. Turning it off forgets what was kept."), "note", wrap=True))
+        self.lock_all_switch = widgets.Switch(tr("Lock the other machines when this one locks"))
+        self.lock_all_switch.setFont(theme.font(theme.TYPE["body"]))
+        self.lock_all_switch.setChecked(self._config.lock_all if self._config else True)
+        self.lock_all_switch.toggled.connect(lambda on: self._set_own_flag("lock_all", on))
+        module.body.addWidget(self.lock_all_switch)
+        module.body.addWidget(widgets.label(
+            tr("Off, this PC also ignores a lock from another machine. Esc three times always works."), "note", wrap=True))
+        self.keep_awake_switch = widgets.Switch(tr("Keep this PC awake while another machine drives it"))
+        self.keep_awake_switch.setFont(theme.font(theme.TYPE["body"]))
+        self.keep_awake_switch.setChecked(self._config.keep_awake if self._config else True)
+        self.keep_awake_switch.toggled.connect(lambda on: self._set_own_flag("keep_awake", on))
+        module.body.addWidget(self.keep_awake_switch)
+        module.body.addWidget(widgets.label(
+            tr("This PC's own choice, never shared with other machines."), "note", wrap=True))
         if sys.platform == "win32":
             self._admin_control(module)
         for widget in (self.hold_switch, own_note, hold_note):
@@ -1385,13 +1462,13 @@ class WindowsApplication(QWidget):
             reason = admin_mode.unavailable_reason()
         except OSError:
             self._admin_mode_enabled = False
-            reason = tr("Beamer could not read this PC's administrator setting. Restart Beamer to try again.")
+            reason = tr("BackOS could not read this PC's administrator setting. Restart BackOS to try again.")
         self.admin_switch.blockSignals(True)
         self.admin_switch.setChecked(self._admin_mode_enabled)
         self.admin_switch.blockSignals(False)
         self.admin_switch.setEnabled(not reason)
         self.admin_note.setText(reason or tr(
-            "Beamer will run as administrator on this PC. Changing this restarts Beamer; Windows may ask for permission."))
+            "BackOS will run as administrator on this PC. Changing this restarts BackOS; Windows may ask for permission."))
 
     def _set_admin_mode(self, enabled: bool) -> None:
         import admin_mode
@@ -1534,7 +1611,7 @@ class WindowsApplication(QWidget):
             tr("Shares every group and can replace local values on this machine."), "note", wrap=True)
         module.body.addWidget(self.same_everything_note)
         self.same_old_note = widgets.label(
-            tr("Older Beamer versions share known Crossing and Design settings without group choices."), "note-amber", wrap=True)
+            tr("Older BackOS versions share known Crossing and Design settings without group choices."), "note-amber", wrap=True)
         module.body.addWidget(self.same_old_note)
         self.same_revert = QPushButton(tr("Revert"))
         self.same_revert.setProperty("vernier", "small")
@@ -1897,6 +1974,11 @@ class WindowsApplication(QWidget):
             caps.setdefault(peer, self.server.caps_of(peer) or frozenset())
         return {peer: known for peer, known in caps.items() if peer in desktops}
 
+    @property
+    def _remote_windows(self):
+        """Front 02's provider for Janelas: the Mac that answered `windows_ask`, else None."""
+        return remote_windows_pc.provider(self)
+
     def _send_to(self, peer: bytes, message: dict) -> bool:
         return self.sender.send_to(peer, message) or self.server.send(peer, message)
 
@@ -1908,6 +1990,49 @@ class WindowsApplication(QWidget):
         for peer, caps in self._peer_caps().items():
             if "identify_screens" in caps:
                 self._send_to(peer, protocol.identify_screens_msg(display_numbers(tiles.get(protocol.id_text(peer)))))
+
+    def _broadcast_lock(self) -> None:
+        """WindowsOS: this PC locked; every peer with the lock capability locks too."""
+        for peer, caps in self._peer_caps().items():
+            if lock_all.CAPABILITY in caps:
+                self._send_to(peer, protocol.lock_msg())
+
+    def _make_files(self) -> "file_bridge.FileLinks":
+        clipboard = platform_parts.clipboard
+
+        def caps_of(key):
+            peer = protocol.read_id(key)
+            if peer is None:
+                return frozenset()
+            return self.sender.links.caps(peer) or self.server.caps_of(peer) or frozenset()
+
+        mark = None
+        if sys.platform == "win32":
+            mark = mark_web_win.mark_downloaded
+        return file_bridge.FileLinks(
+            enabled=lambda: bool(self._config is not None and getattr(self._config, "files", False) is True),
+            caps_of=caps_of,
+            post=lambda key, message: self._send_to(protocol.read_id(key), message),
+            read_list=getattr(clipboard, "get_file_list", lambda: []),
+            publish=getattr(clipboard, "set_file_list", lambda paths: False),
+            mark=mark)
+
+    def _on_file_link(self, peer, up) -> None:
+        """A link came up or went down: a file transfer in flight with that peer is cancelled
+        (partials become `.falhou`), then the peers list is refreshed."""
+        if not up:
+            try:
+                self.files.forget(peer)
+            except Exception:
+                LOGGER.exception("File transfers of a lost link could not be cancelled")
+        remote_windows_pc.on_link(self, peer, up)
+        self.bridge.peers_changed.emit()
+
+    def _receive_files(self, peer, message) -> None:
+        self.files.on_message(peer, message)
+
+    def _receive_lock(self, peer=None) -> None:
+        self._lock_all.lock_requested(peer)
 
     def _receive_identify_screens(self, peer, labels) -> None:
         if isinstance(peer, bytes):
@@ -2028,8 +2153,9 @@ class WindowsApplication(QWidget):
             "platform": OWN_PLATFORM,
             "app": VERSION[:32] if VERSION.isascii() and VERSION.isprintable() else "dev",
             # A swipe has no shortcut every Linux desktop shares, so Linux does not offer gestures.
-            "caps": [cap for cap in ("clipboard", "clipboard_image", "gestures", "media_keys", "text", "settings", "design_sync", "layout", "profiles", "displays", "identify_screens", "ping_rtt", "motion_path")
-                     if not (cap == "gestures" and OWN_PLATFORM == "linux")],
+            "caps": [cap for cap in ("clipboard", "clipboard_image", protocol.CLIPBOARD_SENSITIVE_CAP, "gestures", "media_keys", "text", "settings", "design_sync", "layout", "profiles", "displays", "identify_screens", "ping_rtt", "motion_path", lock_all.CAPABILITY)
+                     if not (cap == "gestures" and OWN_PLATFORM == "linux")]
+            + ([file_transfer.CAPABILITY] if getattr(config, "files", False) is True else []),  # this PC's own `files` setting
             "port": self._settings_port,
         }
 
@@ -2204,8 +2330,12 @@ class WindowsApplication(QWidget):
 
     def _sign_in_module(self) -> QWidget:
         module = widgets.Module(tr("At sign-in"))
-        self.logon_switch = widgets.Switch(tr("Start Beamer when you sign in"))
-        self.logon_switch.setFont(theme.font(theme.TYPE["body"]))
+        three_modes = hasattr(autostart_win, "start_mode")
+        self.logon_switch = None
+        self.logon_choice = None
+        if not three_modes:
+            self.logon_switch = widgets.Switch(tr("Start BackOS when you sign in"))
+            self.logon_switch.setFont(theme.font(theme.TYPE["body"]))
         exe = autostart_win.installed_exe()
         account_known = True
         try:
@@ -2221,30 +2351,65 @@ class WindowsApplication(QWidget):
                 admin_on = admin_mode.enabled()
             except OSError:
                 pass
-        enabled = False
+        mode = "manual"
         try:
-            enabled = exe is not None and autostart_win.is_enabled()
+            if exe is not None:
+                mode = autostart_win.start_mode() if three_modes else (
+                    "windows" if autostart_win.is_enabled() else "manual")
         except OSError:
             LOGGER.exception("Could not read the logon task")
-        self.logon_switch.setChecked(enabled)
-        self.logon_switch.setEnabled(exe is not None and (can_start or enabled))
-        self.logon_switch.toggled.connect(self._set_start_at_logon)
-        module.body.addWidget(self.logon_switch)
+        enabled = mode != "manual"
+        usable = exe is not None and (can_start or enabled)
+        if three_modes:
+            self.logon_choice = widgets.Choice(
+                [("windows", tr("With Windows")), ("mac", tr("Only when the Mac turns on")),
+                 ("manual", tr("Manual"))],
+                3, mode, on_change=self._set_start_mode)
+            self.logon_choice.view.setEnabled(usable)
+            module.body.addWidget(self.logon_choice.view)
+        else:
+            self.logon_switch.setChecked(enabled)
+            self.logon_switch.setEnabled(usable)
+            self.logon_switch.toggled.connect(self._set_start_at_logon)
+            module.body.addWidget(self.logon_switch)
         if exe and not account_known:
             hint = tr("Windows could not identify the signed-in account, so start at sign-in is unavailable.")
         elif exe and not can_start:
-            hint = tr("Start at sign-in needs Beamer to run as the signed-in account.")
+            hint = tr("Start at sign-in needs BackOS to run as the signed-in account.")
+        elif mode == "mac":
+            hint = tr("BackOS waits for your Mac and opens in the tray when it turns on.")
         elif enabled:
             hint = (tr("Starts in the tray when you sign in, as administrator.") if admin_on
                     else tr("Starts in the tray when you sign in, without an administrator prompt."))
         elif exe:
-            hint = (tr("When enabled, Beamer starts in the tray as administrator.") if admin_on
-                    else tr("When enabled, Beamer starts in the tray with your normal permissions."))
+            hint = (tr("When enabled, BackOS starts in the tray as administrator.") if admin_on
+                    else tr("When enabled, BackOS starts in the tray with your normal permissions."))
         else:
             hint = tr("Only the installed app can start at sign-in.")
         self.logon_hint = widgets.label(hint, "note", wrap=True)
         module.body.addWidget(self.logon_hint)
         return module
+
+    def _set_start_mode(self, mode: str) -> None:
+        exe = autostart_win.installed_exe()
+        if exe is None:
+            return
+        try:
+            autostart_win.set_mode(mode, exe)
+        except OSError as exc:
+            LOGGER.warning("Could not change the logon task: %s", exc)
+            try:
+                previous = autostart_win.start_mode()
+            except OSError:
+                previous = "manual"
+            self.logon_choice.set_value(previous)
+            self.logon_hint.setText(tr("Windows refused: {error}").format(error=exc))
+            return
+        self.logon_hint.setText({
+            "windows": tr("In the tray, with no window."),
+            "mac": tr("BackOS waits for your Mac and opens in the tray when it turns on."),
+            "manual": tr("BackOS will not start by itself."),
+        }[mode])
 
     def _set_start_at_logon(self, enabled: bool) -> None:
         exe = autostart_win.installed_exe()
@@ -2488,7 +2653,7 @@ class WindowsApplication(QWidget):
         self.profile_archive_toggle.toggled.connect(self._profile_show_archive)
         self.profile_archive.hide()
         module.body.addWidget(self.profile_archive)
-        self.profile_load_note = widgets.label(tr("This machine kept the ways set while it ran an older Beamer."), "note-amber", wrap=True)
+        self.profile_load_note = widgets.label(tr("This machine kept the ways set while it ran an older BackOS."), "note-amber", wrap=True)
         self.profile_load_note.hide()
         module.body.addWidget(self.profile_load_note)
         return module
@@ -2933,12 +3098,18 @@ class WindowsApplication(QWidget):
                 return
             settings["shake_notices"] = count + 1
             app_config.write_settings(self.config_path, settings)
-        self._on_alert(tr("Beamer"), tr("Shook home from {name}. Turn this off in Crossing → Way home.").format(
+        self._on_alert(tr("BackOS"), tr("Shook home from {name}. Turn this off in Crossing → Way home.").format(
             name=self._label_of(peer)))
 
     def _displays_changed(self) -> None:
         self._refresh_own_displays()
         self._reconcile_displays()
+
+    def _wake_links(self) -> None:
+        """WM_POWERBROADCAST resume (power_watch): every outward link dials now, backoff at 2 s."""
+        links = getattr(self.sender, "links", None)
+        if links is not None and hasattr(links, "wake"):
+            links.wake()
 
     def _reconcile_displays(self) -> None:
         if self._config is None:
@@ -3551,7 +3722,7 @@ class WindowsApplication(QWidget):
             return
         entries = list(self._config.ignored_inputs)
         if kind == "key" and value == TRIGGER_VKS.get(self._config.trigger_key):
-            self._show_ignored(entries, tr("That key is the shortcut; it always stays with Beamer."))
+            self._show_ignored(entries, tr("That key is the shortcut; it always stays with BackOS."))
             return
         entry = ignored.key(value) if kind == "key" else ignored.button(value)
         if entry not in entries:
@@ -3982,10 +4153,10 @@ class WindowsApplication(QWidget):
             not os.environ.get("DISPLAY") or self._effects_failed
         )
         self.effect_note.setText(
-            tr("On Wayland the desktop does not let Beamer draw at the edges of the screen, so crossings show no "
+            tr("On Wayland the desktop does not let BackOS draw at the edges of the screen, so crossings show no "
             "effect on this machine. The other machines still show theirs.")
             if wayland_effects_unavailable
-            else tr("The effects stopped working and are off until Beamer restarts, so crossings show Glow in "
+            else tr("The effects stopped working and are off until BackOS restarts, so crossings show Glow in "
             "the same colours. The log says why.")
             if self._effects_failed
             else tr("{blurb} It plays around the pointer when the shortcut or a menu brings input to this PC.").format(blurb=tr(fx.blurb))
@@ -4166,6 +4337,7 @@ class WindowsApplication(QWidget):
                 input_there=peer is not None and peer == here,
                 kind=self.sender.links.kind(token), status=self.sender.links.status(token),
                 waking=peer is not None and self.sender.is_waking(peer),
+                locked=peer is not None and peer == here and self.sender.links.locked(token),
             )
             state = replace(state, detail=self._shown(state.detail))
             where = peers_view.platform_name(entry)
@@ -4509,7 +4681,7 @@ class WindowsApplication(QWidget):
                 remaining = bool(settings["peers"])
         except (ConfigError, OSError):
             LOGGER.exception("A machine could not be removed")
-            self._on_alert("Beamer", tr("Beamer could not save the removal. Try again in a moment."))
+            self._on_alert("BackOS", tr("BackOS could not save the removal. Try again in a moment."))
             return
         LOGGER.info("Removed %s from the paired machines",
                     peerlist.label_for([removed], token=token) or "a machine")
@@ -4661,7 +4833,10 @@ class WindowsApplication(QWidget):
             return
         self.sheet.set_nearby(service.nearby_status, self._shown)
         if self._pairing_open:
-            self.sheet.set_machines(service.machines(), self._shown)
+            # A dormant pairing needs setting up again, so it is listed as choosable, not paired.
+            saved = {protocol.read_id(entry.get("id")) for entry in self.book.peers()
+                     if isinstance(entry, dict) and peerlist.dormant_reason(entry) is None} - {None}
+            self.sheet.set_machines(service.machines(), self._shown, frozenset(saved), service.identity)
         code = service.code
         if code is not None:
             hide = self._hide_addresses()
@@ -4764,10 +4939,10 @@ class WindowsApplication(QWidget):
         )
         self.language_choice = language_choice
         language.body.addWidget(language_choice.view)
-        self.language_note = widgets.label(tr("Beamer changes language when it next opens."), "note", wrap=True)
+        self.language_note = widgets.label(tr("BackOS changes language when it next opens."), "note", wrap=True)
         self.language_note.setVisible(False)
         language.body.addWidget(self.language_note)
-        self.language_relaunch = QPushButton(tr("Relaunch Beamer"))
+        self.language_relaunch = QPushButton(tr("Relaunch BackOS"))
         self.language_relaunch.clicked.connect(self.relaunch)
         self.language_relaunch.setVisible(False)
         language.body.addWidget(self.language_relaunch, 0, Qt.AlignmentFlag.AlignLeft)
@@ -4876,6 +5051,7 @@ class WindowsApplication(QWidget):
     @_crossing_refresh
     def _apply_config(self, config: Config) -> None:
         self._config = config
+        clipboard_history.shared().enabled = config.clipboard_history
         set_divisor(effects.frame_divisor(config.frame_rate))
         self._settings_port = config.port
         self._same_seen = self._same_fields()
@@ -4916,7 +5092,7 @@ class WindowsApplication(QWidget):
     def _firewall_module(self, layout) -> None:
         if sys.platform.startswith("linux"):
             title = tr("Linux firewall")
-            checking = tr("Beamer's firewall check is not yet on Linux.")
+            checking = tr("BackOS's firewall check is not yet on Linux.")
         else:
             title = tr("Windows Firewall")
             checking = tr("Checking Windows Firewall…")
@@ -4936,7 +5112,7 @@ class WindowsApplication(QWidget):
 
     def _check_firewall(self) -> None:
         if portable_runtime.enabled():
-            self.firewall_note.setText(tr("Portable mode leaves Windows Firewall unchanged. Your network must already allow Beamer."))
+            self.firewall_note.setText(tr("Portable mode leaves Windows Firewall unchanged. Your network must already allow BackOS."))
             self.firewall_button.hide()
             return
         self._run_firewall(firewall_win.status, tr("Checking…"))
@@ -5044,7 +5220,7 @@ class WindowsApplication(QWidget):
         self.status_action.setEnabled(False)
         menu.addSeparator()
         # The version line; it becomes the way to a newer release when there is one.
-        self.header_action = menu.addAction(tr("Beamer {version}").format(version=VERSION))
+        self.header_action = menu.addAction(tr("BackOS {version}").format(version=VERSION))
         self.header_action.setEnabled(False)
         self.header_action.triggered.connect(self.open_update)
         menu.addSeparator()
@@ -5052,6 +5228,13 @@ class WindowsApplication(QWidget):
         self.redirect_action.triggered.connect(self.toggle_redirect)
         self.pause_action = menu.addAction(tr("Pause crossing"))
         self.pause_action.triggered.connect(self.toggle_pause)
+        # File transfers (Fase 4, peça 6): shown only while one is moving; the 250 ms refresh keeps it.
+        self.files_action = menu.addAction("")
+        self.files_action.setEnabled(False)
+        self.files_action.setVisible(False)
+        self.files_cancel_action = menu.addAction(tr("Cancel transfer"))
+        self.files_cancel_action.setVisible(False)
+        self.files_cancel_action.triggered.connect(lambda _checked=False: self.cancel_file_transfers())
         menu.addSeparator()
         self.tray_menu = menu
         # One tick per direction, each the same switch the Overview page shows, so either
@@ -5064,20 +5247,58 @@ class WindowsApplication(QWidget):
         self.drive_action.triggered.connect(lambda on: self._set_every_peer("allow_drive", on))
         self.profile_menu = menu.addMenu(tr("Profile"))
         self._refresh_tray_profiles()
+        self.clip_menu = menu.addMenu(tr("Clipboard history"))
+        self.clip_menu.aboutToShow.connect(self._refresh_clip_menu)
         menu.addSeparator()
         self.open_action = menu.addAction(tr("Settings…"))
         self.open_action.triggered.connect(lambda _checked=False: self.show_window())
         menu.addAction(tr("Reload configuration")).triggered.connect(self.reload_config)
         menu.addAction(tr("Open log folder")).triggered.connect(self.open_log_folder)
         menu.addSeparator()
-        menu.addAction(tr("About Beamer")).triggered.connect(self.show_about)
-        menu.addAction(tr("Quit Beamer")).triggered.connect(self.quit)
+        menu.addAction(tr("About BackOS")).triggered.connect(self.show_about)
+        menu.addAction(tr("Quit BackOS")).triggered.connect(self.quit)
+        if sys.platform == "win32":
+            from nativo import app_bridge
+            if app_bridge.wants_native():  # BEAMER_UI=nativo: same items, approved menu look
+                from nativo import timeline_app  # "Windows…" (section, pt "Janelas…") only when the shared model is there
+                from core.capture_history import MACHINES, CaptureHistory, default_root
+                # Integracao 22/11: o historico da frente 04 entra em Janelas (nao cria pasta ao abrir).
+                self._capture_history = CaptureHistory(default_root(), machine=MACHINES[0])
+                # Frente 09: ao abrir Janelas, pergunta ao Mac (com miniaturas) e repete enquanto aberta.
+                timeline_app.add_tray_entry(
+                    self, menu, before=self.open_action,
+                    opener=lambda: remote_windows_pc.open_janelas(self, timeline_app.open_timeline))
+                app_bridge.style_tray_menu(menu, self._config)
         self.tray.setContextMenu(menu)
         # Left click opens the window; right click is the
         # context menu Qt already gives QSystemTrayIcon for free.
         self.tray.activated.connect(self._on_tray_activated)
         self.tray.setVisible(self.tray_shown())
         self._refresh_tray_state()
+
+    def _refresh_tray_files(self) -> None:
+        """The progress line and Cancel transfer of the tray menu: visible only with a transfer going."""
+        if not hasattr(self, "files_action"):
+            return
+        files = getattr(self, "files", None)
+        try:
+            text = file_bridge.menu_text(files.progress()) if files is not None else None
+        except Exception:
+            LOGGER.exception("File progress could not be read")
+            text = None
+        if text is not None:
+            self.files_action.setText(self._shown(text[0]))
+            self.files_cancel_action.setText(text[1])
+        self.files_action.setVisible(text is not None)
+        self.files_cancel_action.setVisible(text is not None)
+
+    def cancel_file_transfers(self) -> None:
+        """Cancel transfer: tells the peer, keeps partials as `.falhou`, deletes nothing."""
+        try:
+            self.files.cancel()
+        except Exception:
+            LOGGER.exception("File transfers could not be cancelled")
+        self._refresh_tray_files()
 
     def _refresh_tray_profiles(self, settings=None) -> None:
         if not hasattr(self, "profile_menu"):
@@ -5103,6 +5324,60 @@ class WindowsApplication(QWidget):
             action.setChecked(entry["id"] == active)
             action.triggered.connect(lambda _checked=False, pid=entry["id"]: self._switch_tray_profile(pid))
 
+    def _set_files(self, enabled: bool) -> None:
+        if self._config is None:
+            return
+        self._config.files = bool(enabled)
+        self._persist()
+
+    def _set_own_flag(self, name: str, enabled: bool) -> None:
+        if self._config is None:
+            return
+        setattr(self._config, name, bool(enabled))
+        self._persist()
+        if name == "keep_awake" and not enabled:
+            windowsos_win.keep_awake(False)  # release a hold taken while driven
+
+    def _set_clipboard_history(self, enabled: bool) -> None:
+        if self._config is None:
+            return
+        self._config.clipboard_history = bool(enabled)
+        clipboard_history.shared().enabled = bool(enabled)  # off forgets what was kept
+        self._persist()
+        switch = getattr(self, "history_switch", None)
+        if switch is not None and switch.isChecked() != bool(enabled):
+            switch.blockSignals(True)
+            switch.setChecked(bool(enabled))
+            switch.blockSignals(False)
+
+    def _refresh_clip_menu(self) -> None:
+        self.clip_menu.clear()
+        keep = self.clip_menu.addAction(tr("Keep clipboard history"))
+        keep.setCheckable(True)
+        keep.setChecked(self._config.clipboard_history if self._config else True)
+        keep.toggled.connect(self._set_clipboard_history)
+        if not clipboard_history.shared().enabled:
+            return
+        self.clip_menu.addSeparator()
+        entries = clipboard_history.shared().entries()
+        if not entries:
+            self.clip_menu.addAction(tr("Nothing copied yet")).setEnabled(False)
+            return
+        for index, entry in enumerate(entries):
+            action = self.clip_menu.addAction(entry.preview().replace("&", "&&"))
+            action.triggered.connect(lambda _checked=False, i=index: self._pick_clip(i))
+        self.clip_menu.addSeparator()
+        self.clip_menu.addAction(tr("Clear history")).triggered.connect(clipboard_history.shared().clear)
+
+    def _pick_clip(self, index: int) -> None:
+        entry = clipboard_history.shared().pick(index)
+        if entry is None:
+            return
+        try:
+            platform_parts.clipboard.set_contents(entry.text, entry.data)
+        except Exception:
+            LOGGER.exception("Could not put the history entry back on the clipboard")
+
     def _switch_tray_profile(self, profile_id: str) -> None:
         if self._config is None:
             return
@@ -5121,7 +5396,7 @@ class WindowsApplication(QWidget):
             config = load_config(self.config_path, unpaired_ok=True)
         except (ConfigError, OSError) as exc:
             LOGGER.warning("Configuration not reloaded: %s", exc)
-            self._on_alert("Beamer", tr("Could not reload the configuration: {error}").format(error=exc))
+            self._on_alert("BackOS", tr("Could not reload the configuration: {error}").format(error=exc))
             return
         self._host = config.host
         self._paired = bool(self.book.peers())
@@ -5136,9 +5411,14 @@ class WindowsApplication(QWidget):
         set_divisor(effects.frame_divisor(config.frame_rate))
         for box in ( self.dragging_switch, self.hold_switch, self.glow_toggle,
                     self.landing_toggle, self.tray_switch, self.pointer_switch,
-                    self.resistance_slider, self.double_tap_slider):
+                    self.resistance_slider, self.double_tap_slider, self.files_switch, self.history_switch,
+                    self.lock_all_switch, self.keep_awake_switch):
             box.blockSignals(True)
         try:
+            self.lock_all_switch.setChecked(config.lock_all)
+            self.keep_awake_switch.setChecked(config.keep_awake)
+            self.files_switch.setChecked(config.files)
+            self.history_switch.setChecked(config.clipboard_history)
             self.tray_switch.setChecked(config.show_in_tray)
             self.tray.setVisible(self.tray_shown())
             self.pointer_switch.setChecked(config.hide_idle_pointer)
@@ -5152,7 +5432,8 @@ class WindowsApplication(QWidget):
         finally:
             for box in ( self.dragging_switch, self.hold_switch, self.glow_toggle,
                         self.landing_toggle, self.tray_switch, self.pointer_switch,
-                        self.resistance_slider, self.double_tap_slider):
+                        self.resistance_slider, self.double_tap_slider, self.files_switch, self.history_switch,
+                        self.lock_all_switch, self.keep_awake_switch):
                 box.blockSignals(False)
         self._crossing_text(self.resistance_readout, f"{config.crossing_resistance_px} px")
         self._update_resistance_hint(config.crossing_resistance_px)
@@ -5195,7 +5476,9 @@ class WindowsApplication(QWidget):
             self.show_window()
 
     def start(self) -> None:
+        _warn_official_beamer(self)
         self.update_checker.start()
+        self._lock_all.start()
         self._listen()
 
     def _listen(self) -> None:
@@ -5206,7 +5489,7 @@ class WindowsApplication(QWidget):
         if sys.platform == "win32" and self._input_controller_blocked:
             self._input_controller_release = _claim_input_controller()
             if self._input_controller_release is None:
-                self._set_status(ServerState.ERROR, tr("Another Beamer copy controls input on this PC. Quit it to use input in this copy."))
+                self._set_status(ServerState.ERROR, tr("Another BackOS copy controls input on this PC. Quit it to use input in this copy."))
                 QTimer.singleShot(1000, self._listen)
                 return
             self._input_controller_blocked = False
@@ -5295,6 +5578,9 @@ class WindowsApplication(QWidget):
             return self.sender.on_text(name.text, vk, down)
         if isinstance(name, DeadKey):
             return self.sender.on_dead_key(vk, down)
+        if self._home_key.handle(name == "esc", down, time.monotonic(), self.sender.redirecting,
+                                 lambda: self.sender.set_redirecting(False)):
+            return True
         if self.sender.handle_jump_key(name, down, vk):
             return True
         if not self.sender.shortcut_armed:
@@ -5346,6 +5632,7 @@ class WindowsApplication(QWidget):
         """A peer took input on this PC, or gave it back. Either way the outward edge follows:
         this PC's input is never here and elsewhere at once."""
         self.sender.set_receiving(bool(peer))
+        windowsos_win.keep_awake(bool(peer) and (getattr(self, "_config", None) is None or self._config.keep_awake))
         was_driven, self._driven = self._driven, bool(peer)
         if self._idle_pointer is not None:
             if self._driven:
@@ -5470,6 +5757,11 @@ class WindowsApplication(QWidget):
         )
         if use_activation_token:
             os.environ["XDG_ACTIVATION_TOKEN"] = activation_token
+        if sys.platform == "win32":
+            from nativo import app_bridge
+            if app_bridge.wants_native():  # BEAMER_UI=nativo: the approved window, off by default
+                app_bridge.show_native(self)
+                return
         self.showNormal()
         self.raise_()
         try:
@@ -5483,11 +5775,11 @@ class WindowsApplication(QWidget):
 
     def show_about(self) -> None:
         box = QMessageBox(self)
-        box.setWindowTitle(tr("About Beamer"))
+        box.setWindowTitle(tr("About BackOS"))
         box.setIconPixmap(QIcon(str(ICON_PATH)).pixmap(QSize(64, 64), 1.0))
         box.setTextFormat(Qt.TextFormat.RichText)
         box.setText(tr(
-            '<b>Beamer {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href="{url}" style="color: {colour};">{link}</a>'
+            '<b>BackOS {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href="{url}" style="color: {colour};">{link}</a>'
         ).format(version=VERSION, url=HOME_PAGE, colour=theme.colour("signal"), link=tr(HOME_PAGE_TEXT)))
         if portable_runtime.enabled():
             box.setInformativeText(tr("Portable — settings and pairing keys stay in this folder, protected by your passphrase. Administrator apps cannot be controlled."))
@@ -5529,6 +5821,8 @@ class WindowsApplication(QWidget):
         if self._closing:
             return
         self._closing = True
+        self._lock_all.stop()
+        windowsos_win.keep_awake(False)
         self.identify_screens.stop()
         self.refresh_timer.stop()
         self.update_checker.stop()
@@ -5829,7 +6123,7 @@ class WindowsApplication(QWidget):
 
     def _title(self) -> str:
         with self._status_lock:
-            return self._shown(tr("Beamer — {status}: {detail}").format(
+            return self._shown(tr("BackOS — {status}: {detail}").format(
                 status=tr(SIDEBAR_LINK_WORDS[self._status]), detail=self._status_detail))
 
 
@@ -5877,7 +6171,7 @@ def _claim_instance():
         # through windll can read an error ctypes' own marshalling set in between,
         # and 183 (already exists) is the whole single-instance check.
         kernel32 = _windows_kernel32()
-        mutex = kernel32.CreateMutexW(None, False, "Local\\Beamer.Receiver" + portable_runtime.instance_suffix())
+        mutex = kernel32.CreateMutexW(None, False, "Local\\" + app_dir.INSTANCE_NAME + portable_runtime.instance_suffix())
         error = ctypes.get_last_error()
         already_running = error == 183
         if not mutex:
@@ -5892,7 +6186,7 @@ def _claim_instance():
         return lambda: kernel32.CloseHandle(mutex)
     from PySide6.QtCore import QLockFile
 
-    lock = QLockFile(str(Path(tempfile.gettempdir()) / f"Beamer.Receiver.{os.getuid()}.lock"))
+    lock = QLockFile(str(Path(tempfile.gettempdir()) / f"{app_dir.INSTANCE_NAME}.{os.getuid()}.lock"))
     lock.setStaleLockTime(0)
     return lock.unlock if lock.tryLock(0) else None
 
@@ -5914,14 +6208,41 @@ def _claim_input_controller():
     return lambda: kernel32.CloseHandle(mutex)
 
 
+def _warn_official_beamer(app, detect=None) -> bool:
+    """The official Beamer listens on the same ports. Only tell: nothing is closed or changed."""
+    if sys.platform != "win32" or getattr(app, "_closing", False):
+        return False
+    try:
+        found = (detect or official_beamer.official_beamer_running)()
+    except Exception:
+        LOGGER.debug("Could not look for the official Beamer", exc_info=True)
+        return False
+    if not found:
+        return False
+    tcp = getattr(app, "_settings_port", None)
+    tcp = tcp if isinstance(tcp, int) else protocol.DEFAULT_PORT
+    udp = protocol.PAIRING_PORT
+    LOGGER.warning("The official Beamer is running and competes for TCP %s and UDP %s; "
+                   "close it (its tray icon, Quit) so the two do not fight over the ports", tcp, udp)
+    alert = getattr(app, "_on_alert", None)
+    if alert is not None:
+        alert(tr("BackOS"), tr("The official Beamer is open and competes for ports {tcp} and {udp}. "
+                               "Close it (its tray icon → Quit) so the connection works.").format(tcp=tcp, udp=udp))
+    return True
+
+
 def _installed_instance_running():
+    # Ours installed, or the official Beamer: either one owns this session's input.
     kernel32 = _windows_kernel32()
-    installed = kernel32.OpenMutexW(0x00100000, False, "Local\\Beamer.Receiver")
-    error = ctypes.get_last_error()
-    if installed:
-        kernel32.CloseHandle(installed)
-        return True
-    return error == 5
+    for name in (app_dir.INSTANCE_NAME, app_dir.LEGACY_INSTANCE_NAME):
+        installed = kernel32.OpenMutexW(0x00100000, False, "Local\\" + name)
+        error = ctypes.get_last_error()
+        if installed:
+            kernel32.CloseHandle(installed)
+            return True
+        if error == 5:
+            return True
+    return False
 
 
 # A relaunched Beamer starts while the one it replaces still holds the lock, and waits this long
@@ -5956,8 +6277,8 @@ def unlock_portable(parent=None) -> bool:
     vault = PortableStore(portable_runtime.settings_path())
     creating = not vault.exists
     while True:
-        title = tr("Protect Beamer Portable") if creating else tr("Unlock Beamer Portable")
-        prompt = (tr("Choose a passphrase of at least 12 characters. You need it each time Beamer starts. "
+        title = tr("Protect BackOS Portable") if creating else tr("Unlock BackOS Portable")
+        prompt = (tr("Choose a passphrase of at least 12 characters. You need it each time BackOS starts. "
                      "It protects pairing keys if this folder is lost. A forgotten passphrase cannot be recovered.")
                   if creating else tr("Enter the passphrase for this portable folder."))
         password, accepted = QInputDialog.getText(parent, title, prompt, QLineEdit.EchoMode.Password)
@@ -6005,6 +6326,11 @@ def main() -> None:
     except OSError:
         LOGGER.exception("Could not migrate the previous Windows sign-in task; keeping it for another attempt")
     release = _claim_instance()
+    if release is not None and not portable_runtime.enabled() and arguments.config == default_config_path():
+        # Under the single-instance lock, before anything reads the settings. Logged once logging exists.
+        settings_outcome = app_dir.migrate_legacy_settings(arguments.config)
+    else:
+        settings_outcome = None
     if release is None and arguments.relaunched:
         release = _claim_instance_waiting(RELAUNCH_WAIT_SECONDS, claim=_claim_instance)
     if release is None:
@@ -6026,6 +6352,8 @@ def main() -> None:
     if log_path is not None:
         crash_log.install(log_path.parent, LOGGER)
     LOGGER.info("Starting Beamer Windows receiver")
+    if settings_outcome is not None:
+        app_dir.log_migration(settings_outcome)
     if log_path is not None:
         LOGGER.info("Logging to %s", log_path)
     if sys.platform == "win32":
@@ -6042,7 +6370,8 @@ def main() -> None:
     instance_signal = quit_signals = application = controller_release = None
     try:
         app = QApplication(sys.argv)
-        app.setApplicationName("Beamer")
+        app.setApplicationName("BackOS")
+        app.setWindowIcon(QIcon(str(ICON_PATH)))  # BackOS: icone na barra de titulo e de tarefas de toda janela
         app.setDesktopFileName("uk.co.kalkman.beamer")
         app.setQuitOnLastWindowClosed(False)
         theme.init_fonts()
@@ -6112,7 +6441,7 @@ def register_autostart_for_setup() -> int:
         exe = autostart_win.installed_exe()
         if exe is None:
             raise OSError("Only the installed Beamer app can start at sign-in")
-        autostart_win.set_enabled(True, exe)
+        autostart_win.setup_mode(exe)
     except OSError as exc:
         LOGGER.warning("Could not enable start at sign-in from setup: %s", exc)
         return 1
@@ -6139,9 +6468,9 @@ def cleanup_for_uninstall() -> int:
         LOGGER.warning("Could not remove the legacy logon task: %s", exc)
         failed = True
     for rule in (
-        "Beamer Receiver (TCP-In)",
-        "Beamer Pairing (UDP-In)",
-        "Beamer Pairing (TCP-In)",
+        "WindowsOS Receiver (TCP-In)",
+        "WindowsOS Pairing (UDP-In)",
+        "WindowsOS Pairing (TCP-In)",
     ):
         try:
             result = autostart_win._run(

@@ -21,11 +21,18 @@ import desktop_mac
 import hardware_mac
 import input_injector_mac
 import no_unlock
+import timeline_mac
+import remote_windows_mac
+import window_list_mac
+import window_switcher_mac
+import window_thumbs_mac
+import windowsos_mac
 from core import protocol
 from core import peerlist
 from core import receiver
 from core import settings_sync
 from core.receiver import LinkResponder, ServerState
+from core.window_switcher import SwitcherInjector
 
 LOGGER = logging.getLogger("Beamer")
 
@@ -50,11 +57,42 @@ class WindowsInput:
         self.detail = "Not listening"
         self.settings_callback = None
         self.paired_callback = None
+        # Fase 2: the PC's Alt+Tab (Cmd+Tab on the wire) can open this Mac's window switcher. The
+        # proxy is transparent while cfg.window_switcher is off (the default); focusing a window
+        # runs on the main thread, the link thread only schedules it.
+        self._window_switcher_on = False
+        windows = window_list_mac.MacWindows()
+        # Piece 6: thumbnails only with cfg.window_switcher_thumbnails on (off by default) and the
+        # Screen Recording permission already given; it is never requested from here.
+        self._window_thumbnails_on = False
+        # The sidebar's Janelas item (click mode) counts as open too; the thumbnails switch and the
+        # permission still gate it.
+        thumbnails = window_thumbs_mac.WindowThumbnails(
+            self._logger,
+            enabled=lambda: (self._window_switcher_on or getattr(self._switcher_ui, "click_open", False))
+            and self._window_thumbnails_on,
+            schedule=window_switcher_mac.AppHelper.callAfter)
+        # BEAMER_NATIVO=1: the full-screen "Janelas" overlay; otherwise the old panel, unchanged.
+        switcher_ui = timeline_mac.switcher_class()(self._logger, thumbnails=thumbnails)
+        self._switcher_ui = switcher_ui
+        self._windows = windows
+        self.window_switcher = SwitcherInjector(
+            input_injector_mac, windows.list,
+            lambda window: window_switcher_mac.AppHelper.callAfter(windows.focus, window),
+            switcher_ui, enabled=lambda: self._window_switcher_on, logger=self._logger)
+        switcher_ui.on_choose = self.window_switcher.choose
+        # Front 09: the PC's Janelas asks for this Mac's windows. Thumbnails only with Screen
+        # Recording already granted (preflight, never requested); without it the list goes alone.
+        self._windows_answer = remote_windows_mac.MacWindowsAnswer(
+            windows.list,
+            window_thumbs_mac.WindowThumbnails(self._logger, enabled=lambda: True,
+                                               schedule=window_switcher_mac.AppHelper.callAfter),
+            schedule=window_switcher_mac.AppHelper.callAfter, logger=self._logger)
         self.server = LinkResponder(
             controller.book,
             controller.identity,
             status_callback=self._on_status,
-            injector=input_injector_mac,
+            injector=self.window_switcher,
             desktop=desktop_mac,
             clipboard=clipboard_mac,
             unlock=no_unlock,
@@ -72,14 +110,36 @@ class WindowsInput:
             settings_callback=self._on_settings,
             paired_callback=self._on_paired,
             identify_callback=controller.receive_identify_screens,
+            lock_callback=controller.receive_lock,
+            file_callback=controller.receive_files,
             link_callback=self._on_link,
+            windows_callback=self._on_windows_ask,
             announce=self._announce,
+            # 1b: the ack tells the PC the screen is locked; off with BEAMER_AVISO_TRANCADO=0.
+            **({"screen_locked": windowsos_mac.screen_locked} if windowsos_mac.aviso_trancado() else {}),
         )
         controller.responder = self.server
+        controller.windows_answer = self._windows_answer
+        self.server.file_offer = controller.files.offer
         controller.send_peer_home = self.server.send_home
         # Pause crossing and the full-screen hold are about this screen: a peer's pointer does not
         # go onward or home through a held edge either.
         self.server.edges_held = lambda: controller.crossing_paused or controller.full_screen_app is not None
+
+    def open_windows_screen(self) -> bool:
+        """The Nativo sidebar's Janelas item: this Mac's windows on the full-screen overlay, with no
+        key held (click mode). False with the old panel (no such screen)."""
+        ui = self._switcher_ui
+        if not hasattr(ui, "open_click"):
+            return False
+        windows = self._windows
+        try:
+            listed = windows.list()
+        except Exception:
+            self._logger.exception("could not list this Mac's windows")
+            listed = []
+        ui.open_click(listed, windows.focus)
+        return True
 
     @property
     def receiving(self) -> bool:
@@ -96,7 +156,9 @@ class WindowsInput:
 
     def sync(self, cfg) -> None:
         self._controller.crossing_displays_changed()
-        speeds = (cfg.pointer_speed, cfg.scroll_speed, cfg.reverse_scroll)
+        self._window_switcher_on = getattr(cfg, "window_switcher", False) is True
+        self._window_thumbnails_on = getattr(cfg, "window_switcher_thumbnails", False) is True
+        speeds =(cfg.pointer_speed, cfg.scroll_speed, cfg.reverse_scroll)
         if self.server.input_scale is None or speeds != self._speeds:
             self._speeds = speeds
             self.server.input_scale = receiver.InputScale(*speeds)
@@ -200,7 +262,15 @@ class WindowsInput:
                          for m in self._controller.announce() if m.get("type") == protocol.MSG_SETTINGS]
         return messages
 
+    def _on_windows_ask(self, peer, message):
+        """A link thread: the PC's `windows_ask` answered on the link it came on."""
+        reply = self._windows_answer.answer(message)
+        if reply is not None:
+            self.server.send(peer, reply)
+
     def _on_link(self, peer, up):
+        if not up:
+            self._controller.forget_files(peer)
         if up:
             self._controller.profiles_capable()
         if up or not self._outbound_up(peer):

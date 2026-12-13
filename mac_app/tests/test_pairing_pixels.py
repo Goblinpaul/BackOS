@@ -230,10 +230,16 @@ class PairingPixelsTests(unittest.TestCase):
         for item in (widgets.label("Overview"), widgets.label("Connection status"), widgets.label("Keyboard and pointer"),
                      self.panel.machines_module.view, self.panel.sheet.view):
             body.addArrangedSubview_(item)
-        owner = SimpleNamespace(_machines_first=None, overview_body=body, panel=self.panel)
+        # Old layout (BEAMER_NATIVO=antigo): the machines go right below the title. The native
+        # layout (now the default) has no old header, so _place_machines leaves the stack alone.
+        owner = SimpleNamespace(_machines_first=None, overview_body=body, panel=self.panel, nativo=False)
         for empty in (False, True, False):
             kvm_bridge_app.ControlWindow._place_machines(owner, empty)
             self.assertEqual(list(body.arrangedSubviews()).index(self.panel.machines_module.view), 1)
+        before = list(body.arrangedSubviews())
+        native = SimpleNamespace(_machines_first=None, overview_body=body, panel=self.panel, nativo=True)
+        kvm_bridge_app.ControlWindow._place_machines(native, True)
+        self.assertEqual(list(body.arrangedSubviews()), before)
 
     def test_shown_boxes_are_read_only_and_empty_boxes_draw_no_ink(self):
         boxes = self.panel.code_boxes

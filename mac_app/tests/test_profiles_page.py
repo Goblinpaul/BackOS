@@ -369,7 +369,7 @@ class ProfilePage(Page):
         click(window.saved_toggle)
         self.assertFalse(window.earlier_host.isHidden())
         self.assertEqual(window.saved_toggle.title(), "Earlier ways ▴")
-        self.assertIn("From an older Beamer", " ".join(self.texts(window.earlier_host)))
+        self.assertIn("From an older BackOS", " ".join(self.texts(window.earlier_host)))
         restore, _delete = window.earlier_buttons[saved_id]
         click(restore)
         self.assertTrue(self.store.current()["crossing_own"]["use_own"])
@@ -485,7 +485,7 @@ class ProfilePage(Page):
         self.assertIn("older_version", self.store.profile_load_notes)
         window._ways_module()
         self.assertEqual(window.older_ways_notice.text,
-                         "This machine kept the ways set while it ran an older Beamer.")
+                         "This machine kept the ways set while it ran an older BackOS.")
         self.assertFalse(window.older_ways_notice.view.isHidden())
         self.assertFalse(self.store.take_profile_load_note("older_version"))
         self.store.load_settings()

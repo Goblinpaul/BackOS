@@ -225,6 +225,43 @@ class FakeWin32:
         return handle
 
 
+class SequencedWin32(FakeWin32):
+    """FakeWin32 with Windows' clipboard sequence number: every change bumps it, and so does
+    CloseClipboard, by 3 for text (measured on Windows 11)."""
+    CLOSE_BUMP = 3
+
+    def __init__(self, mem32, formats=None):
+        super().__init__(mem32, formats)
+        self.sequence = 10
+        self.open_sequence = None
+        self.registered = {}
+
+    def GetClipboardSequenceNumber(self):
+        return self.sequence
+
+    def EmptyClipboard(self):
+        self.sequence += 1
+        return super().EmptyClipboard()
+
+    def SetClipboardData(self, clipboard_format, handle):
+        self.sequence += 1
+        return super().SetClipboardData(clipboard_format, handle)
+
+    def CloseClipboard(self):
+        self.open_sequence = self.sequence
+        self.sequence += self.CLOSE_BUMP
+        return 1
+
+    def RegisterClipboardFormatW(self, name):
+        return self.registered.setdefault(name, 0xC000 + len(self.registered))
+
+    def copy(self, text):
+        """Someone else copies `text`, the way an app does it."""
+        self.EmptyClipboard()
+        self.SetClipboardData(CF_UNICODETEXT, self.mem32.handle_for(text))
+        self.sequence += self.CLOSE_BUMP
+
+
 def fake_png_to_bgra(png):
     if not png.startswith(b"FAKEPNG"):
         return None
@@ -338,17 +375,44 @@ class ClipboardOrchestrationTests(unittest.TestCase):
         win32.GetClipboardData = read
         self.assertEqual(clipboard_win._get_contents(win32, self.mem32), ("copied", None))
 
+    def _peer_write(self, win32, write):
+        with mock.patch.multiple(clipboard_win, _IS_WINDOWS=True, user32=win32, kernel32=self.mem32,
+                                 _synced_sequence=None, _written_sequence=None):
+            self.assertTrue(write())
+            return clipboard_win.write_stamp(), clipboard_win._synced_sequence, clipboard_win.changed_contents()
+
+    def test_a_peer_write_is_stamped_with_the_number_left_after_close(self):
+        # Closing bumps the number again (Windows adds its synthesized formats then): the stamp
+        # must be the number a later read sees, or this machine takes its own peer write for a
+        # fresh copy, echoes it to the Mac and drops a send queued behind it.
+        win32 = SequencedWin32(self.mem32)
+        stamp, synced, changed = self._peer_write(win32, lambda: clipboard_win.set_contents("peer", None))
+        self.assertEqual(stamp, win32.sequence)
+        self.assertEqual(synced, win32.sequence)
+        self.assertEqual(changed, (None, None))
+
+    def test_a_file_list_peer_write_is_stamped_after_close_too(self):
+        win32 = SequencedWin32(self.mem32)
+        stamp, _, _ = self._peer_write(win32, lambda: clipboard_win.set_file_list(["C:\\pasta\\a.txt"]))
+        self.assertEqual(stamp, win32.sequence)
+
+    def test_the_stamp_read_while_open_would_miss_the_close(self):
+        # The model behind the two tests above: what was read before CloseClipboard is stale.
+        win32 = SequencedWin32(self.mem32)
+        seen = []
+        self.assertTrue(clipboard_win._set_contents(win32, self.mem32, "peer", None, written=seen.append))
+        self.assertEqual(seen, [win32.sequence])
+        self.assertEqual(win32.sequence - win32.open_sequence, SequencedWin32.CLOSE_BUMP)
+
     def test_copy_after_close_is_not_marked_as_written_from_peer(self):
-        win32 = FakeWin32(self.mem32)
-        win32.sequence = 10
-        win32.GetClipboardSequenceNumber = lambda: win32.sequence
-        def close():
-            win32.sequence += 1
-            return 1
-        win32.CloseClipboard = close
-        with mock.patch.multiple(clipboard_win, _IS_WINDOWS=True, user32=win32, kernel32=self.mem32, _synced_sequence=None):
+        win32 = SequencedWin32(self.mem32)
+        win32.SetClipboardData(CF_UNICODETEXT, self.mem32.handle_for("old"))
+        with mock.patch.multiple(clipboard_win, _IS_WINDOWS=True, user32=win32, kernel32=self.mem32,
+                                 _synced_sequence=None, _written_sequence=None):
             self.assertTrue(clipboard_win.set_contents("peer", None))
-            self.assertEqual(clipboard_win._synced_sequence, 10)
+            win32.copy("mine")
+            self.assertNotEqual(clipboard_win.write_stamp(), clipboard_win.change_stamp())
+            self.assertEqual(clipboard_win.changed_contents(), ("mine", None))
 
     def test_contention_releases_the_owner_window_and_the_next_attempt_succeeds(self):
         win32 = FakeWin32(self.mem32)

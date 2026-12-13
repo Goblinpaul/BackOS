@@ -22,6 +22,7 @@ import threading
 import time
 
 from core import peerlist
+from core.backoff import Backoff
 from core import protocol
 from core import receiver
 from core.i18n import tr
@@ -52,7 +53,7 @@ FOLLOW_AFTER_SECONDS = 10.0
 FOLLOW_EVERY_SECONDS = 30.0
 SEND_CHUNK = 65536
 _CAP_FOR = {protocol.MSG_GESTURE: "gestures", protocol.MSG_TEXT: "text", protocol.MSG_SETTINGS: "settings",
-            protocol.MSG_IDENTIFY_SCREENS: "identify_screens"}
+            protocol.MSG_IDENTIFY_SCREENS: "identify_screens", protocol.MSG_LOCK: "lock"}
 
 
 class LinkEnded(Exception):
@@ -71,7 +72,7 @@ def connection_ended(exc, name):
     if number in (51, 64, 65, errno.EHOSTUNREACH, errno.ENETUNREACH):
         return LinkEnded(tr("{name} is unreachable from this machine. Check that both can communicate on the local network.").format(name=name), "unreachable")
     if number in (61, errno.ECONNREFUSED):
-        return LinkEnded(tr("{name} is reachable, but Beamer is not listening on this port.").format(name=name), "refused")
+        return LinkEnded(tr("{name} is reachable, but BackOS is not listening on this port.").format(name=name), "refused")
     if isinstance(exc, (socket.timeout, TimeoutError)):
         return LinkEnded(tr("{name} did not answer before the connection timed out.").format(name=name), "timeout")
     return LinkEnded(tr("Connection failed: {error}").format(error=exc), "failed")
@@ -93,6 +94,7 @@ class OutboundLink:
         reconnect_seconds=RECONNECT_SECONDS,
         hardware=None,
         large=None,
+        rng=None,
     ):
         self.token = token
         self.key_id = protocol.key_id(token) if protocol.is_paired_token(token) else None
@@ -111,6 +113,9 @@ class OutboundLink:
         self._tunnel = tunnel
         self._clock = clock
         self._reconnect = reconnect_seconds
+        # Each failed dial waits longer: 2 s doubling to 30 s, up to 20 % jitter (core/backoff.py). A link
+        # that comes up, or is woken on purpose (`wake_now`), starts again from 2 s (redesign 07).
+        self._backoff = Backoff(reconnect_seconds, rng=rng)
         self._stop = threading.Event()
         self._thread = None
         self._lock = threading.Lock()
@@ -154,6 +159,11 @@ class OutboundLink:
         self._blocked_for = None
         self._try_host = None
         self._try_port = None
+        # True for an endpoint `follow` picked by the entry's own machine id: the only try at a
+        # beacon's address that a saved (pinned or legacy) entry accepts, and the only one whose
+        # authenticated result may move that entry's saved host.
+        self._try_by_id = False
+        self._rehome = False
         self._followed_at = None
         self._followed_to = None
         self._answered = False
@@ -223,9 +233,21 @@ class OutboundLink:
             time.sleep(0.01)
 
     def refresh(self):
-        """The entry changed: a link that stopped dialling after `wrong_id` may try again."""
+        """The entry changed: a link that stopped dialling after `wrong_id` may try again, at once."""
         self._blocked_for = None
+        self._backoff.reset()
         self._wake.set()
+
+    def wake_now(self):
+        """Something makes a dial worth trying at once (the network changed, the machine woke up):
+        the wait in progress ends and the backoff starts again from its first step."""
+        self._backoff.reset()
+        self._wake.set()
+
+    @property
+    def next_wait(self):
+        """The wait the next failed dial would get, before its jitter."""
+        return self._backoff.upcoming
 
     def live(self):
         return self._live
@@ -289,9 +311,11 @@ class OutboundLink:
                 with self._lock:
                     tried, self._try_host = self._try_host, None
                     tried_port, self._try_port = self._try_port, None
-                if entry.get("host_pinned") is not False:
+                    by_id, self._try_by_id = self._try_by_id, False
+                if entry.get("host_pinned") is not False and not by_id:
                     tried = None
                     tried_port = None
+                self._rehome = by_id and tried is not None
                 if self._blocked_for is not None:
                     self._wake.wait(0.25)
                     self._wake.clear()
@@ -303,7 +327,7 @@ class OutboundLink:
                     continue
                 port = tried_port if tried is not None and tried_port is not None else target[1]
                 host = tried or target[0]
-                wait = self._reconnect
+                wait = None
                 try:
                     self._connect_endpoints(entry, host, port, direct=tried is not None)
                     closed_since = None
@@ -332,7 +356,7 @@ class OutboundLink:
                                 LOGGER.info("%s has closed every handshake for %d seconds; it no longer has this pairing",
                                             name, FORGOTTEN_AFTER_SECONDS)
                             self._report(False, tr("{name} no longer has this pairing: use Re-pair on Overview").format(name=name), "forgotten")
-                            wait = max(wait, FORGOTTEN_RETRY_SECONDS)
+                            wait = FORGOTTEN_RETRY_SECONDS
                         else:
                             self._report(False, ended.text, ended.kind)
                         if ended.stop_dialling:
@@ -349,6 +373,9 @@ class OutboundLink:
                         self._report(False, tr("The link failed"), "failed")
                 if self._stop.is_set():
                     break
+                # Taken after the try: a link that was up has just reset it, so its first redial is 2 s.
+                step = self._backoff.failed()
+                wait = step if wait is None else max(wait, step)
                 self._wake.wait(wait)
                 self._wake.clear()
         finally:
@@ -439,7 +466,7 @@ class OutboundLink:
             self._forget_pending(sock)
             if self._answered:
                 raise LinkEnded(tr("{name} stopped responding").format(name=name), "stopped") from None
-            raise LinkEnded(tr("{name} did not answer as a Beamer: it is probably running one from before version 4").format(name=name), "not_beamer") from None
+            raise LinkEnded(tr("{name} did not answer as a BackOS: it is probably running one from before version 4").format(name=name), "not_beamer") from None
         except (protocol.ConnectionClosed, ConnectionError):
             self._forget_pending(sock)
             raise LinkEnded(self._closed_text(entry), "closed") from None
@@ -451,7 +478,7 @@ class OutboundLink:
             raise LinkEnded(tr("{name} could not be authenticated: something on the path altered the link").format(name=name), "unauthenticated") from None
         except protocol.ProtocolError as exc:
             self._forget_pending(sock)
-            raise LinkEnded(tr("{name} did not answer like Beamer: {error}").format(name=name, error=exc), "failed") from None
+            raise LinkEnded(tr("{name} did not answer like BackOS: {error}").format(name=name, error=exc), "failed") from None
         self._answered = True
         sock.settimeout(READ_SECONDS)
         with self._lock:
@@ -478,7 +505,7 @@ class OutboundLink:
     def _closed_text(self, entry):
         name = self._name(entry)
         if not entry.get("linked"):
-            return tr("Update Beamer on {name} to 1.5.0; if it is up to date, pair the two again").format(name=name)
+            return tr("Update BackOS on {name} to 1.5.0; if it is up to date, pair the two again").format(name=name)
         return tr("{name} closed the connection: it may have removed this machine, or be too busy to answer").format(name=name)
 
     def _handshake(self, sock, entry, host, deadline, direct, port=None):
@@ -494,14 +521,14 @@ class OutboundLink:
             preamble = protocol.recv_link_preamble(sock, deadline)
         except protocol.VersionMismatch as exc:
             if exc.peer_version is None:
-                raise LinkEnded(tr("{name} did not answer as a Beamer").format(name=name), "not_beamer") from None
+                raise LinkEnded(tr("{name} did not answer as a BackOS").format(name=name), "not_beamer") from None
             if exc.peer_version < protocol.LINK_VERSION:
-                raise LinkEnded(tr("Update Beamer on {name}: it is older than this one").format(name=name), "older") from None
-            raise LinkEnded(tr("{name} runs a newer Beamer: update Beamer on this machine").format(name=name), "newer") from None
+                raise LinkEnded(tr("Update BackOS on {name}: it is older than this one").format(name=name), "older") from None
+            raise LinkEnded(tr("{name} runs a newer BackOS: update BackOS on this machine").format(name=name), "newer") from None
         try:
             session.accept_preamble(preamble)
         except protocol.PreambleRefused:
-            raise LinkEnded(tr("A different Beamer answered at {host}").format(host=host), "different") from None
+            raise LinkEnded(tr("A different BackOS answered at {host}").format(host=host), "different") from None
         hello = protocol.hello_v6(
             own_id, identity["name"], identity["platform"], identity["app"], identity["caps"], int(identity.get("port") or 0), self._hardware_towards(host, identity))
         sock.settimeout(max(0.001, deadline - time.monotonic()))
@@ -511,9 +538,9 @@ class OutboundLink:
         except protocol.HelloRefused as refused:
             if refused.error == protocol.ERROR_WRONG_ID:
                 raise LinkEnded(tr("{name} has this pairing under another machine: use Re-pair on Overview.").format(name=name), "wrong_id", stop_dialling=True) from None
-            raise LinkEnded(tr("{name} could not read what this machine sent first; Beamer on the two machines may differ").format(name=name), "unreadable") from None
+            raise LinkEnded(tr("{name} could not read what this machine sent first; BackOS on the two machines may differ").format(name=name), "unreadable") from None
         except (protocol.InvalidWelcome, protocol.NotAnObject):
-            raise LinkEnded(tr("A different Beamer answered at {host}").format(host=host), "different") from None
+            raise LinkEnded(tr("A different BackOS answered at {host}").format(host=host), "different") from None
         changes = {"name": welcome["name"], "platform": welcome["platform"]}
         if welcome["hw"] is not None:
             changes["hw"] = welcome["hw"]
@@ -521,14 +548,18 @@ class OutboundLink:
             changes["host"] = host
             changes["port"] = port if port is not None else entry.get("port")
         try:
-            outcome, _ = self._book.admit(self.key_id, own_id, welcome["id"], changes)
+            if direct and self._rehome:
+                # Authenticated, and `admit` has checked the id: only now may a saved address move.
+                outcome, _ = self._book.admit(self.key_id, own_id, welcome["id"], changes, rehome=True)
+            else:
+                outcome, _ = self._book.admit(self.key_id, own_id, welcome["id"], changes)
         except Exception:
             LOGGER.exception("Could not save what the link to %s taught", name)
             raise LinkEnded(tr("Could not save what {name} told this machine").format(name=name), "failed") from None
         if outcome == receiver.GONE:
             raise LinkEnded(tr("This pairing was removed"), "removed")
         if outcome == receiver.WRONG_ID:
-                raise LinkEnded(tr("A different Beamer answered at {host}").format(host=host), "different")
+                raise LinkEnded(tr("A different BackOS answered at {host}").format(host=host), "different")
         sock.settimeout(READ_SECONDS)
         welcome["own_caps"] = identity["caps"]
         welcome["session"] = session
@@ -554,6 +585,7 @@ class OutboundLink:
             self._last_rx = self._last_tx = self._last_progress = self._logged_at = now
             self.dialled = (self._dialled_to, self._dialled_port)
             self._live = True
+        self._backoff.reset()
         name = self._name(entry)
         self._timing.connected(sock)
         writer = threading.Thread(target=self._write, args=(sock, session), name="Beamer-link-writer", daemon=True)
@@ -968,10 +1000,12 @@ class OutboundLink:
     # Following a peer to a new endpoint (section 6)
 
     def follow(self, machines):
-        """`machines`: what discovery hears, dicts with `name`, `address` and, while that machine shows
-        a code, `id`. Only an endpoint learnt into an empty entry may follow discovery; saved choices,
-        including older entries without provenance, stay put. A link down for ten seconds is
-        tried once at a beacon endpoint with this entry's exact name, at most every thirty seconds.
+        """`machines`: what discovery hears, dicts with `name`, `address` and `id` (the beacon of a
+        version 3 machine always carries its machine id). An endpoint learnt into an entry
+        (`host_pinned` False) follows a beacon with this entry's exact name. A saved choice
+        (`host_pinned` True) or an older entry without provenance follows only a beacon whose `id`
+        is this entry's own: a name alone never moves it. A link down for ten seconds is
+        tried once at such a beacon endpoint, at most every thirty seconds.
         A beacon without a port uses the saved port. The endpoint is saved only once the link
         authenticates. Two machines may share a name, so a beacon whose `id` is another machine's
         is passed over, one at another paired machine's saved endpoint is tried after the
@@ -985,16 +1019,26 @@ class OutboundLink:
         if self._followed_at is not None and now - self._followed_at < FOLLOW_EVERY_SECONDS:
             return
         entry = self.entry()
-        if entry is None or self._target(entry) is None or not entry.get("name"):
+        if entry is None or self._target(entry) is None:
             return
-        if entry.get("host_pinned") is not False:
+        own_id = entry.get("id")
+        # A pinned or legacy endpoint (not `host_pinned is False`) moves only on the strong match: a
+        # beacon carrying this entry's own machine id. A name alone never moves it.
+        strong = entry.get("host_pinned") is not False
+        if strong and not (isinstance(own_id, str) and own_id):
+            return
+        if not strong and not entry.get("name"):
             return
         others = {(peer.get("host"), peer.get("port")) for peer in self._book.peers()
                   if peer.get("token") != self.token}
-        own_id = entry.get("id")
         found = []
         for machine in machines:
-            if not isinstance(machine, dict) or machine.get("name") != entry["name"]:
+            if not isinstance(machine, dict):
+                continue
+            if strong:
+                if machine.get("id") != own_id:
+                    continue
+            elif machine.get("name") != entry["name"]:
                 continue
             address = machine.get("address")
             port = machine.get("port", entry.get("port"))
@@ -1013,6 +1057,7 @@ class OutboundLink:
         self._followed_to = endpoint
         with self._lock:
             self._try_host, self._try_port = endpoint
+            self._try_by_id = strong
         self._wake.set()
 
 

@@ -19,11 +19,17 @@ import Quartz
 from PyObjCTools import AppHelper
 
 import clipboard_mac
+import quarantine_mac
 import config as config_module
 import crossing
 import desktop_mac
 from input_injector_mac import INJECTED_MARK
 import gestures
+from core import clipboard_history
+from core import pairing
+from core.clipboard_history import write_contents
+from core import file_transfer
+from core import file_bridge
 from core import idle_pointer
 from core import ignored
 from core import crossing_state
@@ -31,6 +37,11 @@ from core import profiles
 from core import shake
 from core import effects
 from core import identify_screens
+from core import home_key
+from core import lock_all
+import windowsos_mac
+import capture_hotkey
+from core import window_switcher
 import frame_clock
 import keyboard_layout
 import media_keys
@@ -99,7 +110,15 @@ ROUND_TRIP_MAX_AGE_SECONDS = 5.0
 # the ownership by force after one second), then goes ahead.
 LET_GO_WAIT_SECONDS = 1.3
 OWN_PLATFORM = "macos"
-CAPABILITIES = ("clipboard", "clipboard_image", "gestures", "media_keys", "text", "settings", "design_sync", "layout", "profiles", "displays", "ping_rtt", "identify_screens", "motion_path")
+CAPABILITIES = ("clipboard", "clipboard_image", protocol.CLIPBOARD_SENSITIVE_CAP, "gestures", "media_keys", "text", "settings", "design_sync", "layout", "profiles", "displays", "ping_rtt", "identify_screens", "motion_path", lock_all.CAPABILITY)
+FILES_CAPABILITY = file_transfer.CAPABILITY
+
+
+def capabilities(files_on=False):
+    """The caps this Mac announces; `wos_files` only while this Mac's own `files` setting is on."""
+    return list(CAPABILITIES) + ([FILES_CAPABILITY] if files_on is True else [])
+
+
 MEDIA_KEY_NAMES = frozenset({"volume_mute", "volume_down", "volume_up", "media_next", "media_prev", "media_stop", "media_play_pause", "brightness_up", "brightness_down"})
 
 # Why input came home, in words, for the alert. A why that is not here comes home quietly.
@@ -509,9 +528,9 @@ def links_from_store(settings_store, app_version):
 
     def identity():
         settings = settings_store.current()
-        name = (settings.get("name") or socket.gethostname().split(".")[0] or "Mac")[:48]
+        name = (settings.get("name") or pairing.machine_name(fallback="") or "Mac")[:48]
         return {"id": protocol.read_id(settings["machine_id"]), "name": name, "platform": OWN_PLATFORM, "app": app_version,
-                "caps": list(CAPABILITIES), "port": settings["port"]}
+                "caps": capabilities(settings.get("files")), "port": settings["port"]}
 
     return settings_store.book(), identity
 
@@ -602,7 +621,9 @@ class KVMController:
         self.quartz = quartz
         self.clock = clock
         self.socket_factory = socket_factory
-        self.clipboard = clipboard
+        # Only the real module is watched; a test double is used as given.
+        self.clipboard = clipboard_history.ObservedClipboard(clipboard) if clipboard is clipboard_mac else clipboard
+        clipboard_history.shared().enabled = getattr(cfg, "clipboard_history", True)
         self.gesture_event_converter = gesture_event_converter
         self.system_event_converter = system_event_converter
         self.dock_event_reader = dock_event_reader or self._default_dock_event_reader
@@ -621,10 +642,10 @@ class KVMController:
         self.cursor_pin_point = None
         # Hidden for as long as input is on the other machine. Made before `redirecting`, whose
         # setter shows it: input being local is the one condition under which it is never hidden.
-        self.pointer = PointerHider(quartz, logger=self.logger)
+        self.pointer = PointerHider(quartz, logger=self.logger, name="redirect")
         # Hidden once a driver lets go of this Mac, until it moves; a hide of its own, since the
         # window server counts hides and the one above is shown whenever input comes home.
-        idle_hider = PointerHider(quartz, logger=self.logger)
+        idle_hider = PointerHider(quartz, logger=self.logger, name="idle")
         self.idle_pointer = idle_pointer.IdlePointer(
             hide=idle_hider.hide, show=idle_hider.show, position=self._pointer_location, logger=self.logger,
         )
@@ -654,6 +675,11 @@ class KVMController:
         # The responder, once WindowsInput has made it: `driven` is how a take it is deciding is
         # seen from here (WIRE.md section 4, "a machine never drives and is driven at once").
         self.responder = None
+        # Front 09: the answer to a PC's `windows_ask` (remote_windows_mac.MacWindowsAnswer), set by
+        # WindowsInput; None answers nothing, as a Mac of 1.5.x does.
+        self.windows_answer = None
+        # Fase 4: one FileLink per peer (core/file_bridge); idle unless this Mac's `files` setting is on.
+        self.files = self._make_files()
         self.stop_event = threading.Event()
         self.outbound = queue.Queue(maxsize=OUTBOUND_QUEUE_SIZE)
         self.on_user_alert = None
@@ -680,7 +706,19 @@ class KVMController:
         self._sent_names = {}
         self.trigger_code = KEY_NAME_TO_CODE[cfg.trigger_key]
         self._jump_swallowed = set()
+        # WindowsOS: Esc x3 brings input home; keep awake while driven; one lock locks all.
+        self._home_key = home_key.TripleTap()
+        self.keep_awake = windowsos_mac.KeepAwake()
+        self.lock_all = lock_all.LockAll(windowsos_mac.is_locked, windowsos_mac.lock_screen, self.broadcast_lock,
+                                     enabled=lambda: getattr(self.cfg, "lock_all", True))
         self.jump_recording = False
+        # Global screen-capture shortcut: the tap only detects; the app opens the capture on the main thread.
+        self.capture_hotkey = capture_hotkey.CaptureHotkey(getattr(cfg, "capture_hotkey", capture_hotkey.DEFAULT))
+        self.on_capture_hotkey = None
+        # Fase 2: this Mac's own Option+Tab opens the window switcher. The tap only detects and hands
+        # (action, arg) to on_window_switch, which the app schedules on the main thread.
+        self.on_window_switch = None
+        self.local_switch_key = window_switcher.LocalSwitchKey(self._local_switch_enabled, self._local_switch_action)
         self.last_trigger_down = 0.0
         self.trigger_suppressed = False
         self.redirect_started_at = 0.0
@@ -1093,7 +1131,7 @@ class KVMController:
 
     def _announce_shortcut_skips(self, skipped):
         for ident in skipped:
-            self._alert("Beamer", tr("Skipped {name}: not connected.").format(name=self._name_of(ident)))
+            self._alert("BackOS", tr("Skipped {name}: not connected.").format(name=self._name_of(ident)))
 
     def _link_of(self, peer):
         """The link to `peer`, up or not; None when this Mac has none to it."""
@@ -1122,8 +1160,8 @@ class KVMController:
             return self._identity_fn()
         settings = self.book._load() or {}
         ident = protocol.read_id(settings.get("machine_id")) or _random_id()
-        return {"id": ident, "name": socket.gethostname().split(".")[0] or "Mac", "platform": OWN_PLATFORM,
-                "app": "1.5.0", "caps": list(CAPABILITIES), "port": self.cfg.port}
+        return {"id": ident, "name": pairing.machine_name(fallback="") or "Mac", "platform": OWN_PLATFORM,
+                "app": "1.5.0", "caps": capabilities(getattr(self.cfg, "files", False)), "port": self.cfg.port}
 
     @property
     def own_port(self):
@@ -1252,6 +1290,7 @@ class KVMController:
             thread.start()
         for link in list(self.links.values()):
             link.start()
+        self.lock_all.start()
 
     def start_input_capture(self):
         """Spawn the event-tap thread and return immediately. This must never
@@ -1289,6 +1328,8 @@ class KVMController:
 
     def stop(self):
         self.idle_pointer.cancel()
+        self.lock_all.stop()
+        self.keep_awake.set(False)
         self._return_local()
         # The let-go and what is ahead of it may be waiting behind a clipboard read: sent first.
         deadline = time.monotonic() + 1.0
@@ -1313,8 +1354,14 @@ class KVMController:
         self._return_local()
         with self._cfg_lock:
             self.cfg = cfg
+        clipboard_history.shared().enabled = getattr(cfg, "clipboard_history", True)
+        if not getattr(cfg, "keep_awake", True):
+            self.keep_awake.set(False)  # release a hold taken while driven
         frame_clock.set_divisor(effects.frame_divisor(cfg.crossing.get("frame_rate")))
         self.trigger_code = KEY_NAME_TO_CODE[cfg.trigger_key]
+        text = getattr(cfg, "capture_hotkey", capture_hotkey.DEFAULT)
+        if text != self.capture_hotkey.text:
+            self.capture_hotkey.configure(text)
         self.last_trigger_down = 0.0
         self.trigger_suppressed = False
         self.translator.modifier_down.clear()
@@ -1345,6 +1392,7 @@ class KVMController:
         which has to reconnect."""
         with self._cfg_lock:
             self.cfg = cfg
+        clipboard_history.shared().enabled = getattr(cfg, "clipboard_history", True)
         frame_clock.set_divisor(effects.frame_divisor(cfg.crossing.get("frame_rate")))
         # No machine's side goes from here: the flat settings only mirror the first machine's, and a
         # new first machine's would be the default. Sides go from the window, one machine at a time
@@ -1441,7 +1489,7 @@ class KVMController:
                 settings["shake_notices"] = count + 1
                 self.book._save(settings)
         if count < 3:
-            self._alert(tr("Beamer"), tr("Shook home from {name}. Turn this off in Crossing → Way home.").format(name=name))
+            self._alert(tr("BackOS"), tr("Shook home from {name}. Turn this off in Crossing → Way home.").format(name=name))
         self.logger.info("shook home from %s", name)
 
     def set_redirecting(self, value, edge=None, offset=None, came_home=True, peer=None, reason=None,
@@ -1488,7 +1536,7 @@ class KVMController:
         link = self._peers_up.get(peer) if peer else None
         if link is None or not link.live():
             self.logger.warning("cannot redirect: %s is not connected", self._name_of(peer) if peer else "the other machine")
-            self._alert("Beamer", tr("Cannot switch — {status}").format(status=self._cannot_reach(peer)))
+            self._alert("BackOS", tr("Cannot switch — {status}").format(status=self._cannot_reach(peer)))
             return False
         if self.receiving:
             # Driven, so this Mac sends its owner home first and drives once the owner has let go
@@ -1591,6 +1639,8 @@ class KVMController:
         if value and self.redirecting:
             self.set_redirecting(False, came_home=False)
         self.receiving = value
+        self.logger.info("receiving %s -> %s (thread %s)", not value, value, threading.current_thread().name)
+        self.keep_awake.set(value and getattr(self.cfg, "keep_awake", True))
         self.crossing.reset()
         if value:
             self.idle_pointer.cancel()
@@ -1775,13 +1825,20 @@ class KVMController:
                 # Input is local from here, so the cursor follows the hand
                 # again; a re-enabled tap is never a reason to keep it pinned.
                 self._return_local()
+                self.local_switch_key.reset()  # a missed Option release must not leave the panel open
                 self.logger.error("macOS disabled the event tap; input forced local")
                 if self.event_tap is not None:
                     self.quartz.CGEventTapEnable(self.event_tap, True)
                 return event
             if not self.receiving and not self._was_injected(event):
                 self._shake_input_event(event_type, event)
+            if not self._was_injected(event) and self._handle_home_key(event_type, event):
+                return None
             if not self._was_injected(event) and self._handle_jump_key(event_type, event):
+                return None
+            if self._handle_capture_hotkey(event_type, event):
+                return None
+            if self._handle_local_switch_key(event_type, event):
                 return None
             if self.receiving:
                 # The PC is driving this Mac over the other link. Everything
@@ -2061,6 +2118,90 @@ class KVMController:
         if step.pressure > 0:
             self._notify_crossing("tick" if step.tick else "pressure", step)
         return event
+
+    def _handle_home_key(self, event_type, event):
+        """WindowsOS: Esc three times quickly while input is away brings it home, decided here
+        before anything is sent (core/home_key.py)."""
+        quartz = self.quartz
+        if event_type not in (quartz.kCGEventKeyDown, quartz.kCGEventKeyUp):
+            return False
+        keycode = int(quartz.CGEventGetIntegerValueField(event, quartz.kCGKeyboardEventKeycode))
+        return self._home_key.handle(keycode == KEY_NAME_TO_CODE["esc"], event_type == quartz.kCGEventKeyDown,
+                                     self.clock(), self.redirecting, lambda: self.set_redirecting(False))
+
+    def broadcast_lock(self):
+        """WindowsOS: this Mac locked; tell every peer with the lock capability, over either link."""
+        message = protocol.lock_msg()
+        sent = set()
+        for peer, link in list(self._peers_up.items()):
+            if link.live() and lock_all.CAPABILITY in link.caps:
+                link.post(message)
+                sent.add(peer)
+        if self.responder is not None:
+            for ident in self.responder.links():
+                peer = protocol.id_text(ident)
+                if peer not in sent and lock_all.CAPABILITY in (self.responder.caps_of(ident) or ()):
+                    self.responder.send(ident, message)
+
+    def receive_lock(self, peer=None):
+        self.lock_all.lock_requested(peer)
+
+    def _handle_capture_hotkey(self, event_type, event):
+        """Swallows the capture shortcut and asks the app to open the capture. Never raises and never
+        blocks: a slow or failing tap callback gets the tap disabled by macOS."""
+        try:
+            quartz = self.quartz
+            if event_type not in (quartz.kCGEventKeyDown, quartz.kCGEventKeyUp):
+                return False
+            hotkey = self.capture_hotkey
+            if not hotkey.enabled and not hotkey.swallowed:
+                return False
+            action = hotkey.handle(
+                event_type == quartz.kCGEventKeyDown,
+                quartz.CGEventGetIntegerValueField(event, quartz.kCGKeyboardEventKeycode),
+                quartz.CGEventGetFlags(event),
+                autorepeat=bool(quartz.CGEventGetIntegerValueField(event, quartz.kCGKeyboardEventAutorepeat)),
+                injected=self._was_injected(event),
+                redirecting=self.redirecting,
+                receiving=self.receiving,
+            )
+            if action == "fire" and self.on_capture_hotkey is not None:
+                self.on_capture_hotkey()  # the app only schedules (AppHelper.callAfter); nothing runs here
+            return action is not None
+        except Exception:
+            self.logger.exception("capture hotkey failed; key passed through")
+            return False
+
+    def _local_switch_enabled(self):
+        cfg = self.cfg
+        return getattr(cfg, "window_switcher", False) is True and getattr(cfg, "window_switcher_local", False) is True
+
+    def _local_switch_action(self, action, arg=None):
+        hook = self.on_window_switch
+        if hook is not None:
+            hook(action, arg)  # the app only schedules (AppHelper.callAfter); nothing runs here
+
+    def _handle_local_switch_key(self, event_type, event):
+        """Option+Tab on this Mac's own keyboard. Off (the default) it costs one setting read."""
+        quartz = self.quartz
+        if event_type not in (quartz.kCGEventKeyDown, quartz.kCGEventKeyUp, quartz.kCGEventFlagsChanged):
+            return False
+        if not self.local_switch_key.active and not self._local_switch_enabled():
+            return False
+        try:
+            kind = {quartz.kCGEventKeyDown: "down", quartz.kCGEventKeyUp: "up"}.get(event_type, "flags")
+            return self.local_switch_key.handle(
+                kind,
+                quartz.CGEventGetIntegerValueField(event, quartz.kCGKeyboardEventKeycode),
+                quartz.CGEventGetFlags(event),
+                autorepeat=bool(quartz.CGEventGetIntegerValueField(event, quartz.kCGKeyboardEventAutorepeat)),
+                injected=self._was_injected(event),
+                redirecting=self.redirecting,
+                receiving=self.receiving,
+            )
+        except Exception:
+            self.logger.exception("window switcher key failed; key passed through")
+            return False
 
     def _handle_jump_key(self, event_type, event):
         """Moves input to the peer named by a local jump chord and consumes its key press."""
@@ -2410,7 +2551,19 @@ class KVMController:
             self._peers_up.pop(peer, None)
             self.reset_desk_peer(peer)
             self._forget_held(peer)
+            self.forget_files(peer)
             self._step(lambda owner: owner.link_down(peer))
+
+    def forget_files(self, peer):
+        """A link to `peer` went down: a file transfer in flight with it is cancelled (partials
+        become `.falhou`, nothing is published) and its state dropped."""
+        files = getattr(self, "files", None)
+        if files is None:
+            return
+        try:
+            files.forget(peer)
+        except Exception:
+            self.logger.exception("file transfers of a lost link could not be cancelled")
 
     def _connection_worker(self):
         while not self.stop_event.is_set():
@@ -2421,6 +2574,14 @@ class KVMController:
             except Exception:
                 self.logger.exception("keeping the links in step failed")
             self.stop_event.wait(self.cfg.reconnect_interval_s)
+
+    def wake_links(self):
+        """The Mac woke up (or its network changed): a link waiting out its backoff dials now, from 2 s."""
+        with self._links_lock:
+            links = list(self.links.values())
+        for link in links:
+            if not link.live():
+                link.wake_now()
 
     def _follow_the_peers(self):
         """A peer that changed address after a router restart still beacons under its name: the link
@@ -2569,7 +2730,7 @@ class KVMController:
                 read = protocol.read_clipboard(message)
                 if read is not None:
                     # Rebuilt from what was read: the owner sends it on to the machine input is on.
-                    clean = protocol.clipboard_msg(read["text"], read["image"])
+                    clean = protocol.clipboard_msg(read["text"], read["image"], sensivel=read.get("sensivel") is True)
                     self._step(lambda owner: owner.clipboard_arrived(peer, began, clean))
             elif kind == protocol.MSG_ARRANGEMENT:
                 self._handle_arrangement(message, peer)
@@ -2581,6 +2742,9 @@ class KVMController:
                 labels = protocol.read_identify_screens(message)
                 if labels is not None and "identify_screens" in link.caps:
                     self.receive_identify_screens(peer, labels)
+            elif kind == protocol.MSG_LOCK:
+                if protocol.read_lock(message) and lock_all.CAPABILITY in link.caps:
+                    self.receive_lock(peer)
             elif kind == protocol.MSG_PAIRED:
                 ids = protocol.read_paired(message)
                 if ids is not None:
@@ -2588,10 +2752,50 @@ class KVMController:
                     self.book.store_paired(peer, texts)
                     if self.on_paired is not None:
                         self.on_paired(peer, texts)
+            elif isinstance(kind, str) and kind.startswith("wos_file_"):
+                if file_transfer.CAPABILITY in link.caps:
+                    self.receive_files(peer, message)
+            elif kind == protocol.MSG_WINDOWS_ASK and self.windows_answer is not None:
+                reply = self.windows_answer.answer(message)
+                if reply is not None:
+                    link.post(reply)
             else:
                 self.logger.debug("ignoring inbound message of type %r", kind)
         except Exception:
             self.logger.exception("handling a %r from the other machine failed", kind)
+
+    def _make_files(self):
+        def enabled():
+            try:
+                return file_transfer.CAPABILITY in (self.identity() or {}).get("caps", ())
+            except Exception:
+                return False
+
+        def caps_of(key):
+            link = self._peers_up.get(key)
+            if link is not None:
+                return getattr(link, "caps", ()) or ()
+            peer = protocol.read_id(key)
+            if self.responder is not None and peer is not None:
+                return self.responder.caps_of(peer) or ()
+            return ()
+
+        def post(key, message):
+            link = self._peers_up.get(key)
+            if link is not None and link.post(message):
+                return True
+            peer = protocol.read_id(key)
+            return self.responder is not None and peer is not None and self.responder.send(peer, message)
+
+        return file_bridge.FileLinks(
+            enabled=enabled, caps_of=caps_of, post=post,
+            read_list=lambda: getattr(self.clipboard, "get_file_list", clipboard_mac.get_file_list)(),
+            publish=lambda paths: clipboard_mac.set_file_list(paths),
+            mark=quarantine_mac.mark_downloaded)
+
+    def receive_files(self, peer, message):
+        """A `wos_file_*` message from `peer`, over the link this Mac opened or the one it answers."""
+        self.files.on_message(peer, message)
 
     def _handle_arrangement(self, message, peer):
         """A machine changed which edge of its screen faces this one. Handed to the app, which owns
@@ -2904,7 +3108,7 @@ class KVMController:
             text = tr(WHY_TEXT[moved.why]).format(name=name)
         if text is not None:
             self.logger.warning("%s; input returned to this Mac", text)
-            self._alert("Beamer", text)
+            self._alert("BackOS", text)
         if moved.why == "switch":
             self._arrive(moved.edge, moved.offset, moved.display, moved.side, moved.left)
 
@@ -2948,7 +3152,7 @@ class KVMController:
         if text is None:
             text = tr(WHY_TEXT.get(why, N_("{name} could not be reached"))).format(name=name)
         self.logger.warning("%s", text)
-        self._alert("Beamer", text)
+        self._alert("BackOS", text)
 
     # The clipboard (WIRE.md section 5)
 
@@ -2994,6 +3198,10 @@ class KVMController:
         link = self._peers_up.get(peer)
         if link is None:
             return False
+        try:
+            self.files.offer(peer)
+        except Exception:
+            self.logger.exception("the copied files could not be offered")
         caps = getattr(link, "caps", ()) or ()
         if text and ("clipboard" not in caps or len(text.encode("utf-8")) > protocol.CLIPBOARD_MAX_BYTES):
             if "clipboard" in caps:
@@ -3006,7 +3214,14 @@ class KVMController:
         if not text and image is None:
             self.logger.debug("local clipboard is empty; not sending it")
             return None
-        return link.post(protocol.clipboard_msg(text or None, image))
+        sensivel = False
+        check = getattr(self.clipboard, "last_read_sensitive", None)
+        if callable(check):
+            try:
+                sensivel = check() is True
+            except Exception:
+                sensivel = False
+        return link.post(protocol.clipboard_msg(text or None, image, sensivel=sensivel))
 
     def _set_clipboard(self, message):
         read = protocol.read_clipboard(message)
@@ -3019,7 +3234,7 @@ class KVMController:
                 if started_stamp is None or self._clipboard_stamp_now() != started_stamp:
                     break
             try:
-                written = self.clipboard.set_contents(read["text"], read["image"])
+                written = write_contents(self.clipboard, read["text"], read["image"], sensivel=read.get("sensivel") is True)
             except Exception:
                 written = False
                 if attempt == 2:
@@ -3178,7 +3393,7 @@ class KVMController:
             link.drop(reason)
         self.logger.error("%s; connection dropped and input forced local", reason)
         if was_redirecting:
-            self._alert("Beamer", tr("Input returned to this Mac"))
+            self._alert("BackOS", tr("Input returned to this Mac"))
 
     def _drain_outbound(self):
         while True:

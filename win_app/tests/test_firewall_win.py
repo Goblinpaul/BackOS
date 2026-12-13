@@ -21,7 +21,7 @@ PORT = firewall_win.protocol.DEFAULT_PORT
 
 def rule(action="Allow", profile="Private", program=EXE, port=str(PORT), protocol="TCP", enabled="True", direction="Inbound"):
     return {
-        "name": "{x}", "display": "Beamer Receiver (TCP-In)", "enabled": enabled, "action": action,
+        "name": "{x}", "display": "WindowsOS Receiver (TCP-In)", "enabled": enabled, "action": action,
         "direction": direction, "profile": profile, "program": program, "protocol": protocol,
         "localPort": [port] if port is not None else ["Any"],
     }
@@ -30,7 +30,7 @@ def rule(action="Allow", profile="Private", program=EXE, port=str(PORT), protoco
 def pairing_rule(action="Allow", profile="Private", program=EXE, enabled="True"):
     """The UDP beacon rule repair() and the installer write beside the TCP one."""
     return {
-        "name": "{y}", "display": "Beamer Pairing (UDP-In)", "enabled": enabled, "action": action,
+        "name": "{y}", "display": "WindowsOS Pairing (UDP-In)", "enabled": enabled, "action": action,
         "direction": "Inbound", "profile": profile, "program": program, "protocol": "UDP",
         "localPort": [str(firewall_win.PAIRING_PORT)],
     }
@@ -39,7 +39,7 @@ def pairing_rule(action="Allow", profile="Private", program=EXE, enabled="True")
 def pairing_tcp_rule(action="Allow", profile="Private", program=EXE, enabled="True"):
     """The TCP rule for the pairing exchange, hosted while a pairing code is on screen."""
     return {
-        "name": "{z}", "display": "Beamer Pairing (TCP-In)", "enabled": enabled, "action": action,
+        "name": "{z}", "display": "WindowsOS Pairing (TCP-In)", "enabled": enabled, "action": action,
         "direction": "Inbound", "profile": profile, "program": program, "protocol": "TCP",
         "localPort": [str(firewall_win.PAIRING_PORT)],
     }
@@ -58,7 +58,7 @@ class InstallerAdviceAssertions:
         advice = advise(status)
         self.assertEqual(advice.action, "check")
         self.assertEqual(advice.button, "Check again")
-        self.assertIn("run the Beamer installer again", advice.sentence)
+        self.assertIn("run the BackOS installer again", advice.sentence)
         return advice
 
     def assert_administrator_advice(self, status):
@@ -67,7 +67,7 @@ class InstallerAdviceAssertions:
         self.assertEqual(advice.button, "Check again")
         self.assertIn("administrator", advice.sentence)
         self.assertIn("Windows Firewall", advice.sentence)
-        self.assertNotIn("run the Beamer installer again", advice.sentence)
+        self.assertNotIn("run the BackOS installer again", advice.sentence)
         self.assertEqual(advice.rule_profiles, ("Private",))
         return advice
 
@@ -153,7 +153,7 @@ class InterpretTests(InstallerAdviceAssertions, unittest.TestCase):
         self.assertEqual(status.public_interfaces, ())
         advice = advise(status)
         self.assertEqual(advice.action, "check")
-        self.assertIn("lets your other machines reach Beamer", advice.sentence)
+        self.assertIn("lets your other machines reach BackOS", advice.sentence)
 
     def test_rule_scoped_to_a_profile_the_lan_is_not_on(self):
         # The installer's Private-only rule, but the LAN has been reclassified Public.
@@ -243,7 +243,7 @@ class InterpretTests(InstallerAdviceAssertions, unittest.TestCase):
     def test_missing_default_port_rules_point_to_installer_regardless_of_elevation(self):
         status = interpret(payload(), EXE, PORT, elevated=False)
         advice = self.assert_installer_advice(status)
-        self.assertIn("run the Beamer installer again", advice.sentence)
+        self.assertIn("run the BackOS installer again", advice.sentence)
 
     def test_custom_port_advice_names_the_administrator_and_port(self):
         status = interpret(payload(), EXE, 30000, elevated=True)
@@ -367,7 +367,7 @@ class RepairScriptTests(unittest.TestCase):
         self.assertNotIn("Public", rendered)
         self.assertIn(f"-Protocol TCP -LocalPort {PORT} ", rendered)
         self.assertIn(f"-Protocol UDP -LocalPort {firewall_win.PAIRING_PORT} ", rendered)
-        self.assertIn(f"-DisplayName 'Beamer Pairing (TCP-In)' -Direction Inbound -Protocol TCP -LocalPort {firewall_win.PAIRING_PORT} ", rendered)
+        self.assertIn(f"-DisplayName 'WindowsOS Pairing (TCP-In)' -Direction Inbound -Protocol TCP -LocalPort {firewall_win.PAIRING_PORT} ", rendered)
         self.assertEqual(rendered.count("-Profile Private "), 3)
 
     def test_the_removal_never_runs_bare(self):
@@ -448,7 +448,7 @@ class PairingRuleTests(InstallerAdviceAssertions, unittest.TestCase):
         self.assertTrue(status.allowed)
         self.assertFalse(status.pairing_allowed)
         advice = self.assert_installer_advice(status)
-        self.assertIn("run the Beamer installer again", advice.sentence)
+        self.assertIn("run the BackOS installer again", advice.sentence)
 
     def test_a_missing_pairing_rule_is_reported_for_installer_repair(self):
         # An upgrade from 1.4.x has the receiver and the UDP rule and no TCP one.
@@ -481,7 +481,7 @@ class PairingRuleTests(InstallerAdviceAssertions, unittest.TestCase):
         self.assertTrue(status.pairing_allowed)
         self.assertFalse(status.pairing_tcp_allowed)
         advice = self.assert_installer_advice(status)
-        self.assertIn("run the Beamer installer again", advice.sentence)
+        self.assertIn("run the BackOS installer again", advice.sentence)
 
     def test_both_pairing_rules_missing_points_to_installer_repair(self):
         status = interpret(payload([rule()]), EXE, PORT)

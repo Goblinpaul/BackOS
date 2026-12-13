@@ -1,4 +1,5 @@
 """The corrected 1.5 layout contract, exercised without ordering a window."""
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import unittest
 
 from mac_app.tests.design_offscreen import AppKit, kvm_bridge_app, offscreen_control_window, settle

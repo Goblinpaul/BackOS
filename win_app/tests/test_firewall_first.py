@@ -16,6 +16,7 @@ class InstallerOwnedFirewallTests(unittest.TestCase):
                 events = []
                 owner = SimpleNamespace(
                     update_checker=SimpleNamespace(start=lambda: events.append("updates")),
+                    _lock_all=SimpleNamespace(start=lambda: None),
                     _listen=lambda: events.append("listen"),
                     _check_firewall=lambda: events.append("check"),
                     _firewall_advice=SimpleNamespace(action="repair", rule_profiles=("Private",)),

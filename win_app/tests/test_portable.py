@@ -221,8 +221,8 @@ class PortableTests(unittest.TestCase):
 
     def test_manual_automatic_and_startup_firewall_paths_never_mutate_host(self):
         owner = SimpleNamespace(
-            update_checker=SimpleNamespace(start=mock.Mock()), _listen=mock.Mock(),
-            firewall_note=mock.Mock(), firewall_button=mock.Mock(), _run_firewall=mock.Mock(),
+            update_checker=SimpleNamespace(start=mock.Mock()), _lock_all=SimpleNamespace(start=mock.Mock()),
+            _listen=mock.Mock(), firewall_note=mock.Mock(), firewall_button=mock.Mock(), _run_firewall=mock.Mock(),
             _firewall_advice=SimpleNamespace(action='repair', rule_profiles=('Private',)),
         )
         with mock.patch.object(kvm.sys, 'frozen', True, create=True), \
@@ -263,8 +263,8 @@ class PortableTests(unittest.TestCase):
                 release = kvm._claim_instance()
                 installed_mutex = kernel.CreateMutexW.call_args.args[2]
                 release()
-        self.assertEqual(installed_name, 'Beamer.Receiver.7')
-        self.assertEqual(installed_mutex, 'Local\\Beamer.Receiver')
+        self.assertEqual(installed_name, 'WindowsOS.Receiver.7')
+        self.assertEqual(installed_mutex, 'Local\\WindowsOS.Receiver')
         self.assertNotEqual(portable_name, installed_name)
         self.assertNotEqual(portable_mutex, installed_mutex)
         self.assertTrue(portable_name.endswith(portable_runtime.instance_suffix()))
@@ -276,9 +276,28 @@ class PortableTests(unittest.TestCase):
         with mock.patch.object(kvm, '_windows_kernel32', return_value=kernel), \
                 mock.patch.object(kvm.ctypes, 'get_last_error', return_value=0, create=True):
             self.assertIsNone(kvm._claim_input_controller())
-        kernel.OpenMutexW.assert_called_once_with(0x00100000, False, 'Local\\Beamer.Receiver')
+        kernel.OpenMutexW.assert_called_once_with(0x00100000, False, 'Local\\WindowsOS.Receiver')
         kernel.CloseHandle.assert_called_once_with(77)
         kernel.CreateMutexW.assert_not_called()
+
+    def test_official_beamer_installed_instance_also_prevents_portable_input_lease(self):
+        kernel = mock.Mock()
+        kernel.OpenMutexW.side_effect = [0, 78]
+        with mock.patch.object(kvm, '_windows_kernel32', return_value=kernel), \
+                mock.patch.object(kvm.ctypes, 'get_last_error', return_value=2, create=True):
+            self.assertTrue(kvm._installed_instance_running())
+        self.assertEqual(
+            [c.args for c in kernel.OpenMutexW.call_args_list],
+            [(0x00100000, False, 'Local\\WindowsOS.Receiver'), (0x00100000, False, 'Local\\Beamer.Receiver')],
+        )
+        kernel.CloseHandle.assert_called_once_with(78)
+
+    def test_no_installed_instance_lets_portable_input_run(self):
+        kernel = mock.Mock()
+        kernel.OpenMutexW.return_value = 0
+        with mock.patch.object(kvm, '_windows_kernel32', return_value=kernel), \
+                mock.patch.object(kvm.ctypes, 'get_last_error', return_value=2, create=True):
+            self.assertFalse(kvm._installed_instance_running())
 
     def test_inaccessible_legacy_instance_also_blocks_portable_input(self):
         kernel = mock.Mock()
@@ -294,7 +313,7 @@ class PortableTests(unittest.TestCase):
         kernel.OpenMutexW.return_value = 0
         kernel.CreateMutexW.return_value = 99
         with mock.patch.object(kvm, '_windows_kernel32', return_value=kernel), \
-                mock.patch.object(kvm.ctypes, 'get_last_error', side_effect=[2, 183], create=True):
+                mock.patch.object(kvm.ctypes, 'get_last_error', side_effect=[2, 2, 183], create=True):
             self.assertIsNone(kvm._claim_input_controller())
         kernel.CreateMutexW.assert_called_once_with(None, False, 'Local\\Beamer.InputController')
         kernel.CloseHandle.assert_called_once_with(99)
@@ -304,7 +323,7 @@ class PortableTests(unittest.TestCase):
         kernel.OpenMutexW.return_value = 0
         kernel.CreateMutexW.return_value = 99
         with mock.patch.object(kvm, '_windows_kernel32', return_value=kernel), \
-                mock.patch.object(kvm.ctypes, 'get_last_error', side_effect=[2, 0], create=True):
+                mock.patch.object(kvm.ctypes, 'get_last_error', side_effect=[2, 2, 0], create=True):
             release = kvm._claim_input_controller()
         self.assertTrue(callable(release))
         kernel.CloseHandle.assert_not_called()
@@ -326,7 +345,7 @@ class PortableTests(unittest.TestCase):
         owner.pairing.start.assert_called_once()
         owner._set_status.assert_called_once()
         self.assertEqual(owner._set_status.call_args.args[0], kvm.ServerState.ERROR)
-        self.assertIn('Another Beamer copy controls input', owner._set_status.call_args.args[1])
+        self.assertIn('Another BackOS copy controls input', owner._set_status.call_args.args[1])
         retry.assert_called_once_with(1000, owner._listen)
         for blocked in (owner._start_receiver, owner._start_sending, owner._make_idle_pointer, injector):
             blocked.assert_not_called()

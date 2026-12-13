@@ -32,14 +32,23 @@ from core.locale import americanise
 # Code -> the language's own name for itself, shown in the Language choice whatever the current
 # language is, so a person who cannot read the current one can still find theirs.
 LANGUAGES = {
+    "pt": "Português (Brasil)",
     "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
     "it": "Italiano",
+    "ja": "日本語",
+    "zh": "简体中文",
+    "ko": "한국어",
+    "ru": "Русский",
 }
 # Not a language: every string bracketed and a third longer, so a test can find text that never
 # went through tr() and see where longer languages run out of room. Only BEAMER_LANGUAGE sets it.
 PSEUDO = "qps"
 AUTOMATIC = "auto"
 SOURCE = "en"
+DEFAULT = "pt"  # BackOS: idioma padrao do produto (pt-BR)
 
 _translations: _gettext.NullTranslations = _gettext.NullTranslations()
 _language = SOURCE
@@ -241,6 +250,24 @@ def _linux_languages() -> list[str]:
     return []
 
 
+def _regional_languages() -> list[str]:
+    """BackOS: the regional format (Windows user locale, macOS current locale), so a pt-BR person
+    on an English display language still gets Portuguese under Automatic."""
+    try:
+        if sys.platform == "win32":
+            buffer = ctypes.create_unicode_buffer(85)
+            if ctypes.windll.kernel32.GetUserDefaultLocaleName(buffer, 85):
+                return [buffer.value]
+            return []
+        if sys.platform == "darwin":
+            from Foundation import NSLocale
+
+            return [str(NSLocale.currentLocale().localeIdentifier())]
+    except (AttributeError, OSError, ImportError, ValueError):
+        pass
+    return []
+
+
 def system_languages() -> list[str]:
     """The person's preferred languages, most preferred first, as the operating system lists them."""
     try:
@@ -265,7 +292,13 @@ def resolve(choice: str | None, preferred: list[str] | None = None) -> str:
         return forced
     if choice in LANGUAGES:
         return choice
-    for code in system_languages() if preferred is None else preferred:
+    listed = system_languages() if preferred is None else preferred
+    # BackOS: Portuguese (Brazil) is the default; it wins whenever the person's languages or regional
+    # format name it, even below an English display language.
+    regional = _regional_languages() if preferred is None else []
+    if any(_base(code) == DEFAULT for code in list(listed) + regional):
+        return DEFAULT
+    for code in listed:
         base = _base(code)
         if base in LANGUAGES:
             return base

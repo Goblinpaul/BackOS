@@ -1,0 +1,225 @@
+{
+ "_comentario": "Config do linter tools/checar_dados_pessoais.py. Tokens proibidos so como SHA-256 (minusculas). Nunca escreva valor real aqui.",
+ "token_min_len": 4,
+ "ips_permitidos": [
+  "127.0.0.1",
+  "0.0.0.0",
+  "255.255.255.255",
+  "10.0.0.0",
+  "172.16.0.0",
+  "192.168.0.0"
+ ],
+ "dominios_email_permitidos": [
+  "example.com",
+  "example.org",
+  "example.net",
+  "users.noreply.github.com",
+  "noreply.github.com",
+  "anthropic.com"
+ ],
+ "locais_email_permitidos": [
+  "noreply"
+ ],
+ "usuarios_permitidos": [
+  "fulano",
+  "user",
+  "username",
+  "you",
+  "name",
+  "public",
+  "default",
+  "all users",
+  "runner",
+  "alice",
+  "bob",
+  "nome",
+  "usuario",
+  "x",
+  "foo",
+  "me",
+  "someone"
+ ],
+ "ssids_permitidos": [],
+ "caminhos_permitidos": [
+  {
+   "padrao": "tools/dados_pessoais.json",
+   "motivo": "so hashes"
+  },
+  {
+   "padrao": "tools/checar_dados_pessoais.py",
+   "motivo": "o linter e o teste contem regex e valores ficticios plantados de proposito"
+  },
+  {
+   "padrao": "tools/tests/test_checar_dados_pessoais.py",
+   "motivo": "o linter e o teste contem regex e valores ficticios plantados de proposito"
+  }
+ ],
+ "linhas_permitidas": [
+  {
+   "arquivo": "CODE_OF_CONDUCT.md",
+   "tipo": "email",
+   "valor_hash8": "882ea1c4",
+   "motivo": "contato publico do projeto upstream (Contributor Covenant), nao do usuario"
+  }
+ ],
+ "entra_no_build": [
+  "core/*",
+  "win_app/*",
+  "mac_app/*",
+  "locales/*",
+  "flatpak/*",
+  "theme.py",
+  "tokens.py",
+  "config.example.json",
+  "VERSION",
+  "LICENSE",
+  "uk.co.kalkman.beamer.json",
+  "Beamer.svg",
+  "tools/flatpak_import_probe.py",
+  "tools/wayland_proof.py"
+ ],
+ "fora_do_build": [
+  "*/tests/*",
+  "win_app/test_*",
+  "*/test_*",
+  "tools/*",
+  "docs/*",
+  "*.md"
+ ],
+ "tokens_proibidos_sha256": [
+  "02fa5bbac368849d4fda6ed456a3671db560033148976ab1ffbc008ff52a4999",
+  "037f890529897a8cc0669a939fd792719e62e5515c020a707657e768cbf9c5b4",
+  "0624c41d3a4a7e173ef45ab692d52e403a3679905f7b24f62cbc0eee6d1685e1",
+  "08522908e67049ba5b2be490e4f87f152889649304749abc52b81106a6663af6",
+  "09a7fdf35ea39993083bd5318fe235ff34e26beb6cce7bf1bff0c81d3ac725b8",
+  "1019c0d07a2be5109b1f814f541ae96e88779402a71860548daabaaeff202e75",
+  "17615f3819c11dc5976830b5d73f28c4ffcb926c79326bfe40978889b304c248",
+  "191f0922d01a83baf5720c3e87f33849ad91813726d27a6e7be4370b94301b3f",
+  "1ab5ac881e5df9f912c92d5c5182790209b8e1a71d9d49ed42d4f62547fa44cd",
+  "1c5c68b97def82896f2ddc13a3311a40dbe9fde788185107b23e8d8888cfaecc",
+  "208410c5607386c49504fedc2569456b2567ae42272a9b1ead8e3a063a676f78",
+  "20f3e7df438e1cf2159e632202b41c50f2b2d60a0a18f35e570bc986d3df4dd4",
+  "26079e41910bcde04be636fbeecc9045379882b5ad3fe7f70b762436c6d98055",
+  "299d6631d639256a762b81ee007deb44cdd1cbc983e025038e113a0e709d3f7b",
+  "2a456e2a29c98f4e91cb9eb911a1862810d8658b9b12a471f5034bc33f0730c8",
+  "2d8c482556cd678a4e51716aff955e9adc3e62c009fbad163c78d485a28b93ae",
+  "3383ea7c97f17dc17fd0b875652065c71dd7c036aa5cb262fbfb7a464a63d1ee",
+  "37c19ffc979c99ae34d9d7570ea466dd4c8baa26a1e7d841d05c963aaf569fc7",
+  "3995c8821dff05908c4ee793c7482c07e76f76d64f4b3413189f80fd73063be3",
+  "3a2e0700c8ed6fcaee0007055845b40552b59fdf52b0e6052504003660450a3d",
+  "3c205d8fc749f72977b9331e3179773c315bb1f4860c366de2abe9ec9337730b",
+  "3d9b19c525a292f27b5be491d72266577920d36b1aeb61d4f54a4e3cc6ba8100",
+  "456760220dfb5f1a9abdb528ef2d5f5bbd3e34ba40ffda35493764ba41e441c1",
+  "4644048bab649d4b1428c73ad935014d8c54db5010eebf9661a6ec306a84406c",
+  "4a8b7b264f71e6f125d017ee65369e4377326d03b0ed73f582d958f08ba21ba7",
+  "4abb039140382fb72a137718aba404523ccf376779b830e2fdd0eea1bc3ab61e",
+  "4c3c92cfd8a2304499af514092fcd66d1418efecacf4abe76c04ce1982616187",
+  "51c258bc4cb3b29c8425ad22d25d923ef44f0099cf35e5b8caf60ebf4742bca4",
+  "522892837d3e7c9c2358c35952eb0cd3b20893c610e8a432815e273458a53613",
+  "56092a2da83380ffeecb317854b56ed0b25511cc5e91d9bb35d0794a83dc8d43",
+  "567c11cc2dd7ae173e8e3ebd338186fe6e62ebf633f3c688ecb6421f30ca40c2",
+  "5a551b16818c82281eea9010f85add40a124ebfa7e137c33fc25be5cf29544d5",
+  "5a9653285cbe62f2dec5ee21aa4a6e6978225ce28f5a25e91cb9711042e73851",
+  "6391b2291c9d903b08368a3cdcf66cdff751394999ca1de8f46c3fbb51d96bbc",
+  "63bb5df2a2c8a2ec97a6850cd5d524e9951e3d0fd1b3f94bf51eccbbce944bb4",
+  "662761ff9df69c8cb8be8d838476c4e468a9db0f24b0bb9733e8356a81fe4936",
+  "69d78a6c645cb231c6b298b12ed9cd0b442d68c3373f35a4e4fb4202f5f29018",
+  "6adf6a543ff705068a30cbd9b359094653b7b1cfa8e797d98ca7ca1a2b319a58",
+  "6c044192dc9166332ec2d4e4f346e433386fac482c4afc4e18e559102bf84c12",
+  "744bea40aeb7d7e98966836fec34272dded0e623f24bd63ce013112a3855175c",
+  "768e0eb416009bb9d7b6383805e926029cbe2a3a114622821cc9b99bd1990f8e",
+  "78b71a205f2b2aeeb9bf0d3bc1d3b1edb542541e0a77f452c33cac86c12c6996",
+  "81c2e73709fa5235564e2dcc584a9bb813336e224c7f2238284880b953f0aa79",
+  "876f346763522671c3fd76574a495074e2be3608af7f16957577813e8789046c",
+  "8841f784eb02d855a8150866329a914059337c2cd2f2299ae3a09a8c31ac2d9a",
+  "93f8de1c87c3e330fc38537f1e704562c52ae10cd1809f0598924e90a89efd12",
+  "981563c86908f51e99819ace1c92f264d4c1e723dd8cfa7d429a63626b9bd325",
+  "9d87609a3584d3fca24b7084dc445c5b6f5b8ac2c6db3a1fb0d3ab7ffe27e042",
+  "a2d9e49e4622ce052276b03f541d95d8131f529e1dc25bc6601d274c757fe9e3",
+  "a6d5c29646d8c987ed8012d40869ca7209915b7f47c0ddef1aa3f432dcb66e61",
+  "ad5863bfbecae1976568cd03dc5d4f49d8c1c0a3921824289954c30787983678",
+  "b0103efdcf746eca434dd5fb9b09a81b10d7b8ce05c84a034ad239b4dd246f74",
+  "b55a12709304ca20ededad1fba011d997041d86ce83f1d9a8c4b5a658bcb0bd0",
+  "b6a68b6be4034ddfe78dee124236c6003d2fa7a0a70d388224f04bcd58def159",
+  "b8c0ab73a70a707c2b8fe701e785838ae3b5d82813de764a9b10761e5ec05556",
+  "c5fd69793a9a5c4597e5d59d16b1246c5c9c4820a36ec35bea3f27681e610951",
+  "c76783b91215921bca392139c0e093f5826cc135b5679afb3a7b271ea1ee372c",
+  "da1a6a59b5cef683942de663df7fb5b8efafdac319e9f529c95c301857156b0f",
+  "da4295c03f74ed42ec3543719c191fae1b01a3b299052e8141f4e2e46d2a92ad",
+  "ebd0d4d3d1c706bf51b87ff68b8a24836fe92909b166f6aa64b4ca529582c249",
+  "ec6f049478046f72becb006a2339202eae93911281dd610a7c869adec1ba3297",
+  "ee46d002789065e9929c84b7ec35fd7dd241a1cd6911ecaed35d5786f15c7087",
+  "ee4a153059f421499e15107cd35558df83c7fe5891efd1b950f9bf7df2eda69a",
+  "ee5de320d72b2a8aa651421b7ec7295c87d384ae8c18c72b41b3318f01290917",
+  "f6daac6bb92e877248949ca2e038fb3e5bf52aa12b41df23e1cfd5747e976391",
+  "f98c9d9340dc4bee35b4a18d79d0fba231d0d5b94ae7613b5c14ee017461dc22",
+  "fe46cbafcc78a35e0e43424168da4d19c027de25039902c8854d61da79212672",
+  "ff2fbceb9cf7bafeaa61f1b856f6b8a0a834b40cd1c122109a70f79526337628"
+ ],
+ "tlds_ignorados": [
+  "png",
+  "dll",
+  "jpg",
+  "svg",
+  "py",
+  "ico",
+  "icns",
+  "txt",
+  "json"
+ ],
+ "_ips_permitidos_motivo": "127.0.0.1/0.0.0.0/255.255.255.255 e as bases 10.0.0.0, 172.16.0.0, 192.168.0.0 (CIDR das redes privadas, constante de protocolo em core/pairing.py)",
+ "ips_reais_sha256": [
+  "0491b109268f4e7f57d8fb1805bf5ea393301c8e0875fe1826a9044adf238cab",
+  "1639e5c5b1312afae8dca8a1af64a4a1a332e4a48196048c666d1dcce804e1cd",
+  "27d8688534ec87262e72b7775c1779054d9daa78d7ffbaa6410329844407e9a8",
+  "2fc8bcc547bb220945cf19e98fd1a6b401a2b7d8166e574834b20418037b90ec",
+  "3be75bd4b892b2f7f77ae3162a87f100b979d10855d5297ad4377f56b64d9919",
+  "47f6cd3e1f669265f02ceab24471d9d8dc9b176fb866714060e3415edf18f91c",
+  "4c1b313be7f79b017c94e302c1f208d2aa1d598477b697bcf77e8c52e8cf1fba",
+  "6542e2fd03d31a7d5e19b4d780cc9e2a34bbd9cacae882d4bf09f74ab0889e4f",
+  "65d04aa987d8a4602575858ea8b885a68bb49d345746dd72239e1d3941654947",
+  "713c7effe85c48a234405b5cd4c81022289025859a2f73ecb622fdca0dac6abf",
+  "820d31e4228848c3af5d8264b3e59bf4e45f44f265b57f219b299ab403fe8483",
+  "94a4ecc56b6b5f1288712b5961314715436b244524eec8715f44cabd997c3448",
+  "b3b98bd3b81a2cadc93d694969ad09a4a486b3725930d97c3d1c580b449a1c4f",
+  "b5ebbb411cf32279de718c881a330ba1829ba020c7d294b520ec5834f39252e0",
+  "f19b43989e520075b1eb3d1ec890731784cc3b41cfee8fc5dd8a7471c332eeee"
+ ],
+ "prefixos_genericos": [
+  "10.0.0",
+  "10.0.1",
+  "10.1.2",
+  "192.168.0",
+  "192.168.1",
+  "192.168.50"
+ ],
+ "usuarios_permitidos_hash8": [
+  "148de9c5",
+  "36bac263",
+  "4135aa9d",
+  "4f31db15",
+  "d994e1d0"
+ ],
+ "_usuarios_permitidos_hash8_motivo": "nomes genericos de fixture herdados do upstream (nenhum bate com usuario real); so hash8",
+ "_entra_no_build_nota": "Confirmado em build.spec, build_portable.spec, secure_build.spec, Beamer-Setup.iss, build_portable.ps1, mac_app/setup.py e uk.co.kalkman.beamer.json. config.example.json nao e copiado por nenhum build (mantido por rigor). core/tests e win_app/tests seguem a politica de fixtures (o flatpak faz cp -r de core e win_app, entao tambem os carrega).",
+ "_tokens_retirados_falso_positivo": {
+  "sha256": [
+   "9c7883bf62d5423c3c2fc0915f81738bdec0786fbad286045b8821af0b4e1420"
+  ],
+  "motivo": "adjetivo comum (nao e dado pessoal); gerava falso positivo nos docs"
+ },
+ "_caminhos_permitidos_retirados": {
+  "padroes": [
+   "docs/historico/*",
+   "docs/handoff/*",
+   "docs/FAZER.md",
+   "docs/RETOMAR.md",
+   "docs/plano-*.md",
+   "docs/bateria-*.md",
+   "docs/fluxo-mac-git.md",
+   "docs/provas-*/*",
+   "docs/flatpak-build.md"
+  ],
+  "motivo": "docs limpos nesta branch; o linter volta a varrer esses caminhos"
+ }
+}

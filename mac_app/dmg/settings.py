@@ -1,5 +1,5 @@
 # dmgbuild settings for Beamer's disk image: the app, a link to Applications and a background
-# that says what to do. build_dmg.sh passes -D app=<Beamer.app> -D background=<background.png>;
+# that says what to do. build_dmg.sh passes -D app=<WindowsOS.app> -D background=<background.png>;
 # dmgbuild finds background@2x.png beside it for Retina screens.
 
 import os.path
@@ -12,8 +12,9 @@ files = [application]
 symlinks = {"Applications": "/Applications"}
 
 # The same centres draw_background.py draws the shelf and the arrow for, in a 640 x 400 window.
-icon_locations = {os.path.basename(application): (170, 240), "Applications": (470, 240)}
-window_rect = ((200, 160), (640, 400))
+# BackOS: o fundo assets/backos/dmg-background-660x400.png tem a seta ciano entre x=250 e 410, y=200.
+icon_locations = {os.path.basename(application): (165, 200), "Applications": (495, 200)}
+window_rect = ((200, 160), (660, 400))
 default_view = "icon-view"
 icon_size = 128
 text_size = 13

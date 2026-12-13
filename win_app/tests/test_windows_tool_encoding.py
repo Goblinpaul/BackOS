@@ -57,7 +57,7 @@ class WindowsToolEncodingTests(unittest.TestCase):
             roaming = profile / "AppData" / "Roaming"
             with patch.dict(os.environ, {"USERPROFILE": str(profile), "APPDATA": str(roaming), "LOCALAPPDATA": str(local)}):
                 path = app_config.default_config_path()
-                self.assertEqual(path, local / "Beamer" / "settings.json")
+                self.assertEqual(path, local / "WindowsOS" / "settings.json")
                 config = app_config.default_config()
                 config.edge_glow = False
                 app_config.save_config(path, config)

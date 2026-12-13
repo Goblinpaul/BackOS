@@ -79,5 +79,17 @@ class RigMapRc13(unittest.TestCase):
                 self.assertFalse(rect.intersects(other))
 
 
+def setUpModule():
+    # Borrowing the parity class does not borrow its setUpModule: pin the display here too, or a real
+    # monitor to the right of the test PC takes the laptop's right edge away and its side saves as "".
+    import display_map_fixture
+    global _unpin_display
+    _unpin_display = display_map_fixture.pin_one_display()
+
+
+def tearDownModule():
+    _unpin_display()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -219,7 +219,7 @@ class LinkHandshakeTests(unittest.TestCase):
         self.start(side)
         self.assertTrue(wait_for(lambda: side.states and not side.states[-1][0]), side.states)
         self.assertEqual(side.ups, [])
-        self.assertIn("different Beamer", side.last_text())
+        self.assertIn("different BackOS", side.last_text())
 
     def test_a_typed_token_is_never_dialled(self):
         side = Side(self.machine, token="hunter2")
@@ -252,7 +252,7 @@ class LinkHandshakeTests(unittest.TestCase):
 
 
     def test_a_peer_that_does_not_know_the_key_id_closes_and_the_text_follows_linked(self):
-        for linked, expected in ((False, "Update Beamer on Far to 1.5.0"), (True, "closed the connection")):
+        for linked, expected in ((False, "Update BackOS on Far to 1.5.0"), (True, "closed the connection")):
             side = Side(self.machine, token=other_token(), linked=linked)
             link = self.start(side)
             self.assertTrue(wait_for(lambda: side.states and not side.states[-1][0]), side.states)
@@ -315,7 +315,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.peer()["port"] = server.port
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states), side.states)
-        self.assertIn("Update Beamer on Far: it is older than this one", side.last_text())
+        self.assertIn("Update BackOS on Far: it is older than this one", side.last_text())
 
     def test_two_machines_of_one_name_are_told_apart_in_what_the_link_says(self):
         def script(connection):
@@ -331,7 +331,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.settings.data["peers"].append(twin)
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states), side.states)
-        self.assertIn(f"Update Beamer on Studio ({protocol.id_text(HERE)[-4:]}): it is older than this one", side.last_text())
+        self.assertIn(f"Update BackOS on Studio ({protocol.id_text(HERE)[-4:]}): it is older than this one", side.last_text())
 
     def test_a_newer_peer_says_this_machine_is_older(self):
         def script(connection):
@@ -344,7 +344,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.peer()["port"] = server.port
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states))
-        self.assertIn("newer Beamer", side.last_text())
+        self.assertIn("newer BackOS", side.last_text())
 
     def test_a_peer_that_is_not_a_beamer_is_said_to_be_one_from_before_version_4(self):
         def script(connection):
@@ -369,7 +369,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.peer()["port"] = server.port
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states), side.states)
-        self.assertEqual(side.last_text(), "Far did not answer as a Beamer")
+        self.assertEqual(side.last_text(), "Far did not answer as a BackOS")
 
     def test_a_responder_that_names_another_key_id_is_a_different_beamer(self):
         def script(connection):
@@ -382,7 +382,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.peer()["port"] = server.port
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states))
-        self.assertIn("different Beamer", side.last_text())
+        self.assertIn("different BackOS", side.last_text())
 
     def test_wrong_id_stops_dialling_until_the_entry_changes(self):
         def script(connection):
@@ -497,7 +497,7 @@ class LinkRefusalTests(unittest.TestCase):
         side.peer()["id"] = ""
         self.link(side)
         self.assertTrue(wait_for(lambda: side.states))
-        self.assertIn("different Beamer", side.last_text())
+        self.assertIn("different BackOS", side.last_text())
         self.assertEqual(side.peer()["id"], "")
         self.assertEqual(side.ups, [])
 

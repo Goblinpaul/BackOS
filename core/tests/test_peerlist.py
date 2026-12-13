@@ -222,7 +222,7 @@ class WordsTests(unittest.TestCase):
 
     def test_an_old_beamer_is_told_to_update_to_1_5_0(self):
         text = peerlist.pairing_error_text(pairing.PairingError(pairing.ERROR_VERSION), "Desk")
-        self.assertEqual(text, "Desk runs an older Beamer. Update Beamer on it to 1.5.0, then pair again.")
+        self.assertEqual(text, "Desk runs an older BackOS. Update BackOS on it to 1.5.0, then pair again.")
 
     def test_known_names_the_entry_and_the_day_it_was_paired(self):
         entry = peer(A, "Desk", paired_at=int(time.mktime((2026, 9, 24, 12, 0, 0, 0, 0, -1))))

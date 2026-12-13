@@ -2,6 +2,7 @@
 
 The window is built for real, as the README's screenshots build it, and never put on screen."""
 
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import json
 import logging
 import sys

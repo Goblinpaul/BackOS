@@ -1,0 +1,458 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-BackOS-Status: fragment, win_app/nativo strings only (front 02)\n"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "Acerca de BackOS"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "Salir de BackOS"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#. pt: Um teclado e um mouse para todos os seus Macs e PCs.
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "Un teclado y un ratón para todos tus Mac y PC."
+
+#. pt: Compartilhar teclado e mouse
+#: win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "Compartir teclado y ratón"
+
+#. pt: Use um teclado, um mouse e uma área de transferência entre este PC e seus Macs. Leve o ponteiro à borda da tela para ir ao outro computador.
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "Usa un teclado, un ratón y un portapapeles entre este PC y tus Mac. Lleva el puntero al borde de la pantalla para pasar al otro ordenador."
+
+#. pt: O WindowsOS segue o modo do Windows em “Sistema”.
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "BackOS sigue el modo de Windows en «Sistema»."
+
+#. pt: Idioma do app
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "Idioma de la app"
+
+#. pt: Computadores
+#: win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "Ordenadores"
+
+#. pt: Digitar Código…
+#: win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "Introducir código…"
+
+#. pt: Parear por Perto…
+#: win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "Emparejar cercano…"
+
+#. pt: Renomear…
+#: win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "Renombrar…"
+
+#. pt: Nome
+#: win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "Nombre"
+
+#. pt: Janelas abertas e capturas recentes dos dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "Ventanas abiertas y capturas recientes de los dos ordenadores"
+
+#. pt: Janelas abertas e capturas recentes numa grade só
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "Ventanas abiertas y capturas recientes en una sola cuadrícula"
+
+#. pt: Experimente agora
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "Pruébalo ahora"
+
+#. pt: Mover a seleção
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "Mover la selección"
+
+#. pt: Próximo item
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "Elemento siguiente"
+
+#. pt: Focar a janela ou abrir a captura
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "Enfocar la ventana o abrir la captura"
+
+#. pt: Visualização Rápida
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "Vista rápida"
+
+#. pt: Copiar a captura
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "Copiar la captura"
+
+#. pt: Mover a captura para _desligado
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "Mover la captura a _desligado"
+
+#. pt: Origens
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "Orígenes"
+
+#. pt: Janelas neste PC
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "Ventanas en este PC"
+
+#. pt: Capturas
+#: win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "Capturas"
+
+#. pt: Janelas no Mac
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Ventanas en el Mac"
+
+#. pt: Aparece só quando o Mac compartilha a lista de janelas. As miniaturas pedem a permissão dele.
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "Solo aparece cuando el Mac comparte su lista de ventanas. Las miniaturas requieren su permiso."
+
+#. pt: Tela inteira, janela, seleção ou texto, depois marque
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "Pantalla completa, ventana, selección o texto, y luego marcar"
+
+#. pt: Cor da anotação
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "Color de la anotación"
+
+#. pt: Depois de capturar
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "Después de capturar"
+
+#. pt: Copiar para a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "Copiar al portapapeles"
+
+#. pt: Mostrar a barra de Marcação
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "Mostrar la barra de marcado"
+
+#. pt: Atravessar pela borda da tela
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "Cruzar por el borde de la pantalla"
+
+#. pt: Empurre o ponteiro além da borda para ir ao outro computador
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "Empuja el puntero más allá del borde para pasar al otro ordenador"
+
+#. pt: Ctrl e Cmd
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "Ctrl y Cmd"
+
+#. pt: No Mac, o Ctrl deste PC funciona como Command
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "En el Mac, Ctrl de este PC funciona como Comando"
+
+#. pt: Bloquear os dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "Bloquear los dos ordenadores"
+
+#. pt: Compartilhar a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "Compartir el portapapeles"
+
+#. pt: Arquivos
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "Archivos"
+
+#. pt: Copie arquivos num computador e cole no outro
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "Copia archivos en un ordenador y pégalos en el otro"
+
+#. pt: Cor de destaque
+#: win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "Color de énfasis"
+
+#. pt: Muda na hora, sem reiniciar.
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "Cambia al instante, sin reiniciar."
+
+#. pt: Formato de data e hora
+#: win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "Formato de fecha y hora"
+
+#. pt: Área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "Área de notificación"
+
+#. pt: Mostrar ícone na área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "Mostrar icono en el área de notificación"
+
+#. pt: Abrir ao entrar
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "Abrir al iniciar sesión"
+
+#. pt: Estado
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "Estado"
+
+#. pt: Criptografia
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "Cifrado"
+
+#. pt: De ponta a ponta entre os computadores pareados
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "De extremo a extremo entre los ordenadores emparejados"
+
+#. pt: Não ligado
+#: win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "Sin vincular"
+
+#. pt: Nenhum computador pareado ainda
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "Aún no hay ningún ordenador emparejado"
+
+#. pt: Ponteiro agora
+#: win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "Puntero ahora"
+
+#. pt: Ligado a {name}
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "Vinculado a {name}"
+
+#. pt: Indisponível
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "No disponible"
+
+#. pt: Do Windows (Personalização > Cores)
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "De Windows (Personalización > Colores)"
+
+#. pt: Igual ao sistema
+#: win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "Igual que el sistema"
+
+#. pt: Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "Ventanas"
+
+#. pt: Janelas…
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "Ventanas…"
+
+#. pt: Mostrar Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "Mostrar ventanas"
+
+#. pt: Abertas
+#: win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "Abiertas"
+
+#. pt: Visão Geral
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "Resumen"
+
+#. pt: Captura
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "Captura"
+
+#. pt: Travessia
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "Cruce"
+
+#. pt: Teclado
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "Teclado"
+
+#. pt: Área de Transferência
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+#. pt: Aparência e Idioma
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "Apariencia e idioma"
+
+#. pt: Conexão
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "Conexión"
+
+#. pt: Tudo
+#: win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "Todo"
+
+#. pt: navegar
+#: win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "navegar"
+
+#. pt: abrir
+#: win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "abrir"
+
+#. pt: Espaço
+#: win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "Espacio"
+
+#. pt: visualizar
+#: win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "previsualizar"
+
+#. pt: copiar
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "copiar"
+
+#. pt: mover para _desligado
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "mover a _desligado"
+
+#. pt: fechar
+#: win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "cerrar"
+
+#. pt: Janela protegida pelo Windows
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "Protegida por Windows"
+
+#. pt: Nenhuma captura ainda
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "Aún no hay capturas"
+
+#. pt: {n} neste PC
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "{n} en este PC"
+
+#. pt: {n} no Mac
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "{n} en el Mac"
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "Fuera de la red"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "visto por última vez a las {time}"
+
+#: win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "Hoy"
+
+#: win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "Ayer"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{n} en {name}"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "Buscar una configuración"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "Maximizar"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "Activado"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "Desactivado"

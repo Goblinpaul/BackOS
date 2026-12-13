@@ -12,7 +12,7 @@ import capture_win
 import kvm_bridge_win
 import platform_parts
 import sender
-from core import protocol
+from core import home_key, protocol
 from links_rig import B, Rig
 
 
@@ -28,7 +28,7 @@ class Keymap:
 
 
 def shell(rig, capture):
-    return SimpleNamespace(sender=rig.sender, _trigger=capture.Trigger())
+    return SimpleNamespace(sender=rig.sender, _trigger=capture.Trigger(), _home_key=home_key.TripleTap())
 
 
 def check_linux_key(capture, session, code, name, us):

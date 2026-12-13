@@ -6,7 +6,7 @@ import json
 import os
 from dataclasses import dataclass, field
 
-from core import effects, settings_sync
+from core import effects, i18n, settings_sync
 from crossing import DEFAULT_CROSSING
 
 DEFAULT_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
@@ -81,6 +81,23 @@ class Config:
     # Only the machine in use shows a pointer: this Mac's after a driver lets go of it, until it
     # moves (core/idle_pointer). Its pointer always hides while it drives. This Mac's own choice.
     hide_idle_pointer: bool = True
+    # The PC's Alt+Tab opens this Mac's own window switcher (core/window_switcher) instead of the
+    # macOS app switcher. Off until tested on screen; this Mac's own choice, never shared.
+    window_switcher: bool = False
+    # The Mac's own Option+Tab opens that same switcher through the event tap. Needs window_switcher
+    # on too; off by default, this Mac's own choice, never shared.
+    window_switcher_local: bool = False
+    # Fase 2 peca 6: window thumbnails in the switcher's tiles (ScreenCaptureKit). Off by default;
+    # without the Screen Recording permission the tiles keep the app icon. This Mac's own choice.
+    window_switcher_thumbnails: bool = False
+    # This Mac's own choice, never shared: keep the in-memory history of what was copied.
+    clipboard_history: bool = True
+    # This Mac's own choice, never shared: send and receive copied files (cap `wos_files`). Off until chosen.
+    files: bool = False
+    # This Mac's own choice, never shared: lock the other machines when this one locks, and obey their lock.
+    lock_all: bool = True
+    # This Mac's own choice, never shared: hold the Mac awake while another machine drives it.
+    keep_awake: bool = True
     # Same on all machines: the Crossing and Design pages kept in step with the PC's, and the unix
     # seconds of the last change to that or to a shared value; see settings_sync.
     same_on_both: bool = False
@@ -103,6 +120,9 @@ class Config:
     # Keys and buttons that stay on this Mac while its input is on Windows; see ignored.py.
     ignored_inputs: list = field(default_factory=list)
     mouse_only: bool = False
+    # WindowsOS: this Mac's global shortcut for the screen capture ("" = off); see capture_hotkey.py.
+    # This machine's own choice, never shared (not in settings_sync).
+    capture_hotkey: str = "cmd+shift+2"
 
 
 def _stamp(value) -> int:
@@ -209,6 +229,13 @@ def parse_config(raw: dict) -> Config:
         check_updates=raw.get("check_updates", True) is not False,
         hide_addresses=raw.get("hide_addresses", False) is True,
         hide_idle_pointer=raw.get("hide_idle_pointer", True) is not False,
+        window_switcher=raw.get("window_switcher", False) is True,
+        window_switcher_local=raw.get("window_switcher_local", False) is True,
+        window_switcher_thumbnails=raw.get("window_switcher_thumbnails", False) is True,
+        clipboard_history=raw.get("clipboard_history", True) is not False,
+        lock_all=raw.get("lock_all", True) is not False,
+        keep_awake=raw.get("keep_awake", True) is not False,
+        files=raw.get("files", False) is True,
         same_on_both=raw.get("same_on_both", False) is True,
         same_set_at=_stamp(raw.get("same_set_at", 0)),
         same_groups=groups,
@@ -221,7 +248,8 @@ def parse_config(raw: dict) -> Config:
         scroll_speed=raw.get("scroll_speed", 1.0),
         reverse_scroll=raw.get("reverse_scroll", False),
         appearance=raw.get("appearance") if raw.get("appearance") in APPEARANCES else "system",
-        language=raw.get("language") if raw.get("language") in ("auto", "en", "it") else "auto",
+        language=raw.get("language") if raw.get("language") in ("auto", *i18n.LANGUAGES) else "auto",
         ignored_inputs=raw.get("ignored_inputs", []),
         mouse_only=raw.get("mouse_only", False),
+        capture_hotkey=raw["capture_hotkey"] if isinstance(raw.get("capture_hotkey"), str) else "cmd+shift+2",
     )

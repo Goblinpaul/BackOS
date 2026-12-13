@@ -1146,6 +1146,47 @@ class ClipboardReliabilityTests(unittest.TestCase):
         self.assertEqual(rig.sender._clipboard_stamp, write_stamp)
         self.assertTrue(rig.sender._note_clipboard())
 
+    def _peer_write_then_cross_again(self, stamp_read_while_open):
+        """The Mac's copy is written here; then this PC crosses back to the Mac. Windows bumps the
+        sequence number again when the clipboard closes (by 3 for text), so the write stamp is
+        only right when read after the close (clipboard_win._note_written)."""
+        rig = Rig()
+        rig.sender.set_redirecting(True)
+        rig.accept_take()
+        rig.sender.set_redirecting(False)
+        rig.flush()
+        rig.links.sent.clear()
+        write = rig.clipboard.set_contents
+        stamps = {}
+        def windows_write(text, image):
+            result = write(text, image)
+            stamps["open"] = rig.clipboard.stamp
+            rig.clipboard.stamp += 3
+            stamps["closed"] = rig.clipboard.stamp
+            return result
+        rig.clipboard.set_contents = windows_write
+        rig.clipboard.write_stamp = lambda: stamps["open" if stamp_read_while_open else "closed"]
+        rig.sender._set_clipboard(protocol.clipboard_msg("from the Mac"))
+        rig.sender.tick()
+        rig.sender.set_redirecting(True)
+        rig.accept_take()
+        rig.flush()
+        return rig
+
+    def test_a_peer_write_is_not_sent_back_as_if_copied_here(self):
+        rig = self._peer_write_then_cross_again(stamp_read_while_open=False)
+        self.assertEqual(rig.sent(B, "clipboard"), [])
+        rig.clipboard.copy("copied here afterwards")
+        rig.sender.tick()
+        rig.flush()
+        self.assertEqual(rig.sent(B, "clipboard"), [protocol.clipboard_msg("copied here afterwards")])
+
+    def test_a_stamp_read_before_the_close_sends_the_peer_write_back(self):
+        # The defect the test above guards against: the Mac got its own copy back, over any
+        # newer one it had.
+        rig = self._peer_write_then_cross_again(stamp_read_while_open=True)
+        self.assertEqual(rig.sent(B, "clipboard"), [protocol.clipboard_msg("from the Mac")])
+
     def test_source_polling_does_not_run_when_the_source_is_being_driven(self):
         rig = Rig()
         rig.sender.set_redirecting(True)

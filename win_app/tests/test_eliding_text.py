@@ -157,7 +157,7 @@ class ElidingTextGeometryTests(unittest.TestCase):
             kvm.WindowsApplication._firewall_module(owner, layout)
         module = layout.itemAt(0).widget()
         copy = " ".join((module.eyebrow.text(), owner.firewall_note.text()))
-        self.assertNotIn("Windows", copy)
+        self.assertNotIn("Windows", copy.replace("WindowsOS", ""))
         self.assertIn("Linux", copy)
 
     def test_linux_appearance_guidance_names_the_linux_desktop(self):

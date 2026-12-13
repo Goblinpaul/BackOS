@@ -479,6 +479,7 @@ Capabilities say what a machine does with a message it receives:
 |---|---|
 | `clipboard` | it takes clipboard text |
 | `clipboard_image` | it takes clipboard images |
+| `clipboard_sensitive` | with `clipboard`, it honours `sensivel` on a `clipboard` message: it does not keep that copy in history, and reapplies a native do-not-keep mark |
 | `gestures` | it acts on `gesture` |
 | `media_keys` | it acts on the media key names (section 7) |
 | `text` | it types `text` |
@@ -543,7 +544,7 @@ Either way:
 
 | `type` | `data` |
 |---|---|
-| `clipboard` | optional `text`; optional `image` (standard base64 with padding, of a PNG) with `image_format: "png"` |
+| `clipboard` | optional `text`; optional `image` (standard base64 with padding, of a PNG) with `image_format: "png"`; optional `sensivel` (`true` only, omitted when false): a do-not-keep copy. A peer that does not know the key, or lacks `clipboard_sensitive`, ignores it and still takes the text and image |
 | `arrangement` | `edge`, `set_at`, `by` (section 8) |
 | `settings` | section 10 |
 | `paired` | `ids`: list of `b64`, at most 32 |
@@ -1329,6 +1330,28 @@ on that link, the count, the median, the 95th percentile, the largest and the me
 report can be read from the log.
 
 ## 10. Text and shared settings
+
+**`windows_ask` and `windows`** carry a Mac's open windows to the PC's Janelas screen
+(core/remote_windows.py). There is no capability for them: `caps` holds at most 16 and both apps
+already send 16 with `wos_files` on, so a seventeenth would make an older peer refuse the hello.
+The PC sends `windows_ask` to a linked Mac when the link comes up (`thumbs` false) and again while
+Janelas is open (`thumbs` true); a Mac that knows it answers `windows` on the same link, and an
+older one drops the unknown type without answering. The PC shows the Mac's windows only after a
+valid answer, so with an older Mac Janelas shows the PC's own windows at once, with nothing to wait out.
+
+```json
+{"type":"windows_ask","data":{"thumbs":true}}
+{"type":"windows","data":{"thumbs":"ok","windows":[{"id":21,"title":"Notas","app":"Notas","thumb":"iVBORw0..."}]}}
+```
+
+`id` is the window server's number (0 to 2^32-1, unique in the answer), `title` at most 256 and
+`app` at most 64 characters, control characters made spaces. At most 64 windows. `thumb` is
+optional: base64 of a PNG or JPEG of at most 12 KiB whose header gives each side 1 to 480 pixels,
+checked from its bytes before anything decodes it; one that is not usable is dropped alone. The
+whole answer is at most 60 KiB as sent, under the 64 KiB small-message limit: windows go in order
+while they fit, then thumbnails in order while they fit. `thumbs` says why there may be none:
+`ok`, `denied` (Screen Recording is not granted on the Mac; it is never requested for this) or
+`off` (not asked for). A window that breaks the shape refuses the whole answer.
 
 **`identify_screens`** briefly labels the recipient's physical displays with the numbers shown
 on the sender's Crossing map. Both ends advertise the optional `identify_screens` capability;

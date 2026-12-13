@@ -253,3 +253,14 @@ class CrossingPageParityTests(unittest.TestCase):
             ("next", False, "The order follows the tiles from top to bottom, then left to right. This PC is always in the cycle."),
         ):
             self.assertEqual(pages_win.shortcut_destination_note(mode, hold), expected)
+
+
+def setUpModule():
+    # The PC's real monitors stay out of the crossing math (display_map_fixture.pin_one_display).
+    import display_map_fixture
+    global _unpin_display
+    _unpin_display = display_map_fixture.pin_one_display()
+
+
+def tearDownModule():
+    _unpin_display()

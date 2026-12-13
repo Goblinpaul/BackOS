@@ -1,7 +1,17 @@
 setuptools>=68,<81
+# PyObjC pinned to what the Mac's .venv really has (pip list, 17/11): core, Cocoa and CoreML came in
+# unpinned at 13.0 next to the 12.2.2 frameworks; pip check is clean with this mix.
+pyobjc-core==13.0
+pyobjc-framework-Cocoa==13.0
+pyobjc-framework-CoreML==13.0
+pyobjc-framework-CoreText==12.2.2
 pyobjc-framework-Quartz==12.2.2
 pyobjc-framework-ApplicationServices==12.2.2
 pyobjc-framework-UserNotifications==12.2.2
+pyobjc-framework-Vision==12.2.2
+# Fase 2 peca 6 (window thumbnails): installed in the Mac .venv 18/11; it pulled CoreMedia 13.0 in.
+pyobjc-framework-ScreenCaptureKit==12.2.2
+pyobjc-framework-CoreMedia==13.0
 rumps==0.4.0
 py2app==0.28.10
 PyNaCl>=1.6

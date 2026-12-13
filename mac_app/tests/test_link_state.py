@@ -65,7 +65,7 @@ class LinkStateTest(unittest.TestCase):
             dict(receiving=True), dict(redirecting=True), dict(waking=True, connected=False),
             dict(connected=False, kind="unreachable"), dict(connected=False, kind="refused"))]
         for state in words:
-            self.assertNotIn("Windows", state.word + state.detail)
+            self.assertNotIn("Windows", (state.word + state.detail).replace("WindowsOS", ""))
             self.assertNotIn("PC", state.word + state.detail)
         bare = SimpleNamespace(host="", port=51820, auth_token="t", pc_name="")
         self.assertEqual(link_state.peer_name(bare), "the other machine")

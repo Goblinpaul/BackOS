@@ -74,7 +74,9 @@ import time
 from nacl.bindings import crypto_scalarmult
 from nacl.exceptions import CryptoError
 
+from . import port_owner
 from . import protocol
+from .i18n import tr
 
 # One home for the port, in the module both apps share byte-for-byte.
 PAIRING_PORT = protocol.PAIRING_PORT
@@ -584,8 +586,9 @@ class PairingHost:
         self.outcome = None
 
     def beacon(self, port: int) -> dict:
-        """Version 3's beacon. The pairing id and this machine's id travel only while a code is
-        up, so a machine does not broadcast a stable id on every network it joins."""
+        """Version 3's beacon. Here the pairing id and this machine's id travel only while a code
+        is up; PairingService adds the machine id to every beacon it sends, so a
+        paired machine finds this one again at any address."""
         message = {"type": MSG_BEACON, "name": self.name, "port": int(port), "pairing": PAIRING_V3, "platform": self.platform}
         if self.active:
             message["pair"] = self.pair_id
@@ -1179,8 +1182,62 @@ def _receive_on(sock, timeout: float):
     return (message if isinstance(message, dict) else {}), address
 
 
-def machine_name() -> str:
-    return socket.gethostname().split(".", 1)[0] or "This machine"
+def _is_ip_address(name: str) -> bool:
+    """IPv4 ou IPv6 (com ou sem colchetes / zona %en0): o que o DHCP às vezes põe como hostname."""
+    text = (name or "").strip().strip("[]").split("%", 1)[0]
+    try:
+        ipaddress.ip_address(text)
+    except ValueError:
+        return False
+    return True
+
+
+_SYSTEM_NAME_TTL = 60.0
+_system_name_cache = {"at": None, "name": ""}
+
+
+def _system_machine_name(platform=None, run=None, environ=None) -> str:
+    """Nome da máquina pelo sistema, sem passar pelo hostname de rede: no Mac o LocalHostName e depois o
+    ComputerName (scutil); no Windows o COMPUTERNAME. '' se não houver (ou se também for um IP)."""
+    platform = platform or sys.platform
+    if platform == "darwin":
+        import subprocess
+        run = run or subprocess.run
+        for key in ("LocalHostName", "ComputerName"):
+            try:
+                out = run(["/usr/sbin/scutil", "--get", key], capture_output=True, text=True, timeout=2)
+            except (OSError, subprocess.SubprocessError, ValueError):
+                continue
+            name = (out.stdout or "").strip() if getattr(out, "returncode", 1) == 0 else ""
+            if name and not _is_ip_address(name):
+                return name
+        return ""
+    if platform.startswith("win"):
+        name = (os.environ if environ is None else environ).get("COMPUTERNAME", "").strip()
+        return name if name and not _is_ip_address(name) else ""
+    return ""
+
+
+def machine_name(hostname=None, platform=None, run=None, environ=None, fallback="This machine") -> str:
+    """Nome curto desta máquina. Do hostname (até o primeiro ponto), salvo quando ele é um IP (v4/v6) ou
+    vazio: aí o nome do sistema (_system_machine_name). Antes um hostname "192.0.2.89" virava "192".
+    A consulta ao sistema real (sem `run`/`environ` de teste) fica em cache por 60 s: a interface pede o
+    nome a cada atualização."""
+    host = (socket.gethostname() if hostname is None else hostname) or ""
+    host = host.strip()
+    if host and not _is_ip_address(host):
+        short = host.split(".", 1)[0].strip()
+        if short:
+            return short
+    if run is None and environ is None and platform is None:
+        now = time.monotonic()
+        at = _system_name_cache["at"]
+        if at is None or now - at > _SYSTEM_NAME_TTL:
+            _system_name_cache.update(at=now, name=_system_machine_name())
+        name = _system_name_cache["name"]
+    else:
+        name = _system_machine_name(platform, run, environ)
+    return name or fallback
 
 
 def _due(last: dict, host: str, now: float) -> bool:
@@ -2069,7 +2126,16 @@ class PairingService(Discovery):
             except OSError as exc:
                 listener.close()
                 self.tcp_error = str(exc)
-                self.logger.warning("pairing over TCP %s is not available: %s", self.tcp_port, exc)
+                owner = port_owner.find_owner(self.tcp_port, "tcp")
+                if owner is None:
+                    self.logger.warning("pairing over TCP %s is not available: %s", self.tcp_port, exc)
+                else:
+                    self.logger.warning("pairing over TCP %s is not available: %s (used by %s)",
+                                        self.tcp_port, exc, owner.label())
+                    if owner.is_official_beamer():
+                        self.tcp_error = tr("The official Beamer is already using port {port}; close it (its tray icon → Quit)").format(port=self.tcp_port)
+                    else:
+                        self.tcp_error = tr("{program} is already using port {port}").format(program=owner.label(), port=self.tcp_port)
                 return
             self.tcp_port = listener.getsockname()[1]
             self.tcp_error = None
@@ -2190,9 +2256,12 @@ class PairingService(Discovery):
             beacon = self.host.beacon(self.port_getter())
             beacon["pair_port"] = self.bind_port
             beacon["pair_modes"] = PAIR_MODES.copy()
+            # The machine id always rides the beacon: a paired machine finds this one again by it,
+            # at whatever address, with no code on screen. It makes no one eligible for nearby
+            # pairing (that takes the `nearby` window) and is no sign of a shown code (`pair`).
+            beacon["id"] = _b64(self.identity)
             if self._nearby is not None and self._nearby.active:
                 beacon["nearby"] = self._nearby.window
-                beacon["id"] = _b64(self.identity)
             return encode(beacon)
 
     def _announce(self, sock) -> None:

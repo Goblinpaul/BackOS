@@ -24,6 +24,7 @@ from PyObjCTools import AppHelper
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import bridge
+import capture_hotkey
 from instance_signal import InstanceSignalServer, instance_socket_path, request_running_instance
 import config as config_module
 import crossing
@@ -32,6 +33,8 @@ import desktop_mac
 from frame_clock import FrameClock, set_divisor
 import dock_visibility
 from core import crash_log
+from core import clipboard_history
+import clipboard_mac
 from core import effects
 from core.i18n import matches_translation, LANGUAGES, N_, tr, trc, install
 import effects_overlay
@@ -40,7 +43,10 @@ import gestures
 import hardware_mac
 import ignored_titles
 import keyboard_layout
+import screen_watch
 import notch_beam
+import windowsos_mac
+import pilha_mac
 import previews
 import diagram
 import ledger
@@ -55,6 +61,7 @@ import login_item
 import machines
 import notices
 import pages
+import nativo_mac
 from core import updates
 from core import protocol
 from core import pairing
@@ -62,6 +69,7 @@ from core import peerlist
 from core import settings_sync
 from core import ways as core_ways
 from core import crossing_state
+from core import file_bridge
 from core import profiles
 from settings_store import (
     SettingsError,
@@ -76,7 +84,7 @@ from windows_input import WindowsInput
 from core.receiver import ServerState
 
 
-LOG_DIRECTORY = Path.home() / "Library" / "Logs" / "Beamer"
+LOG_DIRECTORY = Path.home() / "Library" / "Logs" / "WindowsOS"
 LOG_PATH = LOG_DIRECTORY / "Beamer.log"
 CAPTURE_RETRY_INTERVAL_SECONDS = 5.0
 # The repo-root VERSION file is the one place the version is set; py2app copies it into Resources.
@@ -100,6 +108,11 @@ CORNER_NAMES = {
 }
 # The menu's one Send input item, by the key rumps files it under, its first title.
 TOGGLE_ITEM = "Send input"
+
+
+def view_pages():
+    """As páginas na ordem da lateral: o menu Ver (⌘1…) e showPage_ seguem a mesma lista que ela."""
+    return nativo_mac.nativo_pages(pages.PAGES) if nativo_mac.enabled() else pages.PAGES
 
 
 def menu_bar_glyph(state):
@@ -180,7 +193,7 @@ def input_monitoring_granted():
 
 
 def acquire_instance_lock():
-    lock_path = Path.home() / "Library" / "Application Support" / "Beamer" / "Beamer.lock"
+    lock_path = Path.home() / "Library" / "Application Support" / "WindowsOS" / "Beamer.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     handle = lock_path.open("a", encoding="utf-8")
     try:
@@ -903,10 +916,10 @@ def install_main_menu(control_window):
     main_menu = AppKit.NSMenu.alloc().init()
 
     application_item = main_menu.addItemWithTitle_action_keyEquivalent_("Beamer", None, "")
-    application_menu = AppKit.NSMenu.alloc().initWithTitle_("Beamer")
-    item(application_menu, tr("About Beamer"), "showAbout:", "", target=control_window)
+    application_menu = AppKit.NSMenu.alloc().initWithTitle_("BackOS")
+    item(application_menu, tr("About BackOS"), "showAbout:", "", target=control_window)
     application_menu.addItem_(AppKit.NSMenuItem.separatorItem())
-    item(application_menu, tr("Hide Beamer"), "hide:", "h")
+    item(application_menu, tr("Hide BackOS"), "hide:", "h")
     item(
         application_menu,
         tr("Hide Others"),
@@ -915,7 +928,7 @@ def install_main_menu(control_window):
         AppKit.NSEventModifierFlagCommand | AppKit.NSEventModifierFlagOption,
     )
     application_menu.addItem_(AppKit.NSMenuItem.separatorItem())
-    item(application_menu, tr("Quit Beamer"), "quitApp:", "q", target=control_window)
+    item(application_menu, tr("Quit BackOS"), "quitApp:", "q", target=control_window)
     main_menu.setSubmenu_forItem_(application_menu, application_item)
 
     edit_item = main_menu.addItemWithTitle_action_keyEquivalent_(tr("Edit"), None, "")
@@ -937,7 +950,7 @@ def install_main_menu(control_window):
 
     view_item = main_menu.addItemWithTitle_action_keyEquivalent_(tr("View"), None, "")
     view_menu = AppKit.NSMenu.alloc().initWithTitle_(tr("View"))
-    for index, page in enumerate(pages.PAGES):
+    for index, page in enumerate(view_pages()):
         title = tr(page[1])
         item(view_menu, title, "showPage:", str(index + 1), target=control_window).setTag_(index)
     main_menu.setSubmenu_forItem_(view_menu, view_item)
@@ -986,6 +999,23 @@ def settings_normal_frame(saved, work):
     x = min(max(x, work.origin.x), work.origin.x + work.size.width - width)
     y = min(max(y, work.origin.y), work.origin.y + work.size.height - height)
     return x, y, width, height
+
+
+def nativo_restore_frame(saved):
+    """Janela compacta (pedido 22/11 06:53, D-KEY-2): quadro salvo no monitor que ainda existe e mais o
+    cobre; sem quadro, 960x640 (L.WINDOW_DEFAULT) centrada na área útil do monitor do cursor; monitor sumiu, centraliza de
+    novo com o tamanho salvo. A regra pura está em nativo_layout.restore_window_frame."""
+    def rect(f):
+        return (f.origin.x, f.origin.y, f.size.width, f.size.height)
+
+    screens = list(AppKit.NSScreen.screens() or [])
+    works = [rect(s.visibleFrame()) for s in screens]
+    mouse = AppKit.NSEvent.mouseLocation()
+    fallback = next((rect(s.visibleFrame()) for s in screens if AppKit.NSMouseInRect(mouse, s.frame(), False)), None)
+    if fallback is None:
+        main = AppKit.NSScreen.mainScreen()
+        fallback = rect(main.visibleFrame()) if main else (0, 0, 1728, 1084)
+    return nativo_mac.L.restore_window_frame(saved, works, fallback)
 
 
 def ordinary_window_frame(window):
@@ -1070,9 +1100,11 @@ class SettingsWindow(AppKit.NSWindow):
     def titlebar_background(self, point):
         content = self.contentView()
         height = content.bounds().size.height
-        in_top = (0 <= point.x <= content.bounds().size.width
-                  and height - 18 <= point.y <= self.frame().size.height)
         delegate = self.delegate()
+        # Nativo: a barra 52 do painel (sob os semáforos) é a faixa de arrastar/duplo clique.
+        strip = nativo_mac.L.TOOLBAR_HEIGHT if getattr(delegate, "nativo", False) else 18
+        in_top = (0 <= point.x <= content.bounds().size.width
+                  and height - strip <= point.y <= self.frame().size.height)
         header = getattr(getattr(delegate, "sidebar", None), "header", None)
         in_header = header is not None and AppKit.NSPointInRect(
             header.convertPoint_fromView_(point, None), header.bounds()
@@ -1083,7 +1115,7 @@ class SettingsWindow(AppKit.NSWindow):
         # their own clicks even when they lie inside one of the draggable backgrounds.
         hit = content.superview().hitTest_(point)
         while hit is not None:
-            if isinstance(hit, (AppKit.NSButton, widgets.Pressable)):
+            if isinstance(hit, (AppKit.NSButton, AppKit.NSSegmentedControl, widgets.Pressable)):
                 return False
             if isinstance(hit, AppKit.NSTextField) and hit.isEditable():
                 return False
@@ -1242,7 +1274,7 @@ class ControlWindow(AppKit.NSObject):
         self.opened = False
         self.side_by_side = []
         self.window = SettingsWindow.alloc().initWithContentRect_styleMask_backing_defer_(
-            ((0, 0), (900, 640)),
+            ((0, 0), nativo_mac.L.WINDOW_DEFAULT if nativo_mac.enabled() else (900, 640)),
             AppKit.NSWindowStyleMaskTitled
             | AppKit.NSWindowStyleMaskClosable
             | AppKit.NSWindowStyleMaskMiniaturizable
@@ -1250,20 +1282,39 @@ class ControlWindow(AppKit.NSObject):
             AppKit.NSBackingStoreBuffered,
             False,
         )
-        self.window.setTitle_("Beamer")
+        self.nativo = nativo_mac.enabled()
+        # Janelas: a mesma flag do Nativo escolhe a TimelineSwitcherUI (timeline_mac.switcher_class),
+        # que tem o modo clique; sem o Nativo a lateral antiga nem tem itens de tela cheia.
+        self.nativo_actions = ("windows", "capture")
+        self.on_capture = None  # a bandeja liga ao HUD de captura (_open_capture)
+        self.on_windows = None  # a bandeja liga a tela Janelas (WindowsInput.open_windows_screen)
+        if self.nativo:
+            # Visual Nativo: a lateral sobe até o topo da janela, sob os semáforos (Ajustes do Sistema).
+            self.window.setStyleMask_(self.window.styleMask() | AppKit.NSWindowStyleMaskFullSizeContentView)
+        self.window.setTitle_("BackOS")
         self.window.setReleasedWhenClosed_(False)
-        self.window.setMinSize_((640, 540))
+        # Nativo (janela compacta, 22/11 06:53): mínimo de conteúdo 560x400, com a lateral em trilho de 56.
+        if self.nativo:
+            self.window.setContentMinSize_(nativo_mac.min_window_size())
+        else:
+            self.window.setMinSize_((640, 540))
         self.window.keyboard_navigation = False
         # The window always carries the palette's own appearance, never nil: the title bar's
         # buttons and text then match the palette whatever the Mac is set to, and the transparent
         # title bar takes the window's ground.
         self.window.setAppearance_(theme.appearance_named(theme.is_dark()))
-        self.window.setBackgroundColor_(theme.colour("ground"))
+        # Nativo (rodada 13:45, item 1): o fundo é a cor de janela do sistema, que segue o NSAppearance da
+        # janela; o "ground" da paleta antiga só segue theme.set_dark e deixava o painel escuro no Claro.
+        self.window.setBackgroundColor_(AppKit.NSColor.windowBackgroundColor() if self.nativo
+                                        else theme.colour("ground"))
         self.window.setTitlebarAppearsTransparent_(True)
         screen = self.window.screen() or AppKit.NSScreen.mainScreen()
-        x, y, width, height = settings_normal_frame(
-            self.settings_store.current().get("settings_window_frame"),
-            screen.visibleFrame() if screen else AppKit.NSMakeRect(0, 0, 1728, 1084))
+        if self.nativo:
+            x, y, width, height = nativo_restore_frame(self.settings_store.current().get("settings_window_frame"))
+        else:
+            x, y, width, height = settings_normal_frame(
+                self.settings_store.current().get("settings_window_frame"),
+                screen.visibleFrame() if screen else AppKit.NSMakeRect(0, 0, 1728, 1084))
         self.window.setFrame_display_(((x, y), (width, height)), False)
         self._normal_frame = [x, y, width, height]
         self._frame_transition = False
@@ -1276,44 +1327,100 @@ class ControlWindow(AppKit.NSObject):
         top.setTranslatesAutoresizingMaskIntoConstraints_(False)
         top.setWantsLayer_(True)
         theme.tint(top.layer(), background="ground")
+        # Iter 28 (item 1 conferido de novo): no Nativo o fundo do conteúdo é a cor de conteúdo do sistema
+        # (textBackgroundColor, #ffffff/#1e1e1e; o "win" do mockup é #ffffff/#1c1c1c), não o "ground" da
+        # paleta antiga (#f2f1ec/#141512 medidos). Pintado na camada (o print offscreen não vê o fundo da
+        # janela) e de novo a cada troca de tema (_apply_appearance).
+        self._nativo_ground_layers = (content.layer(), top.layer()) if self.nativo else ()
+        self._paint_nativo_ground()
         top_rule = widgets.box("rule")
         top.addSubview_(top_rule)
-        self.sidebar = widgets.Sidebar(
-            pages.PAGES,
-            self._select_page,
-            # Words rather than the address, which wraps mid-path at the sidebar's narrowest; the
-            # address is in the tooltip.
-            footer_text=tr("Beamer {version}\nBeamer's website").format(version=VERSION),
-            footer_label=tr("Open Beamer's website, kalkmancode.co.uk/beamer"),
-            on_footer=self._open_beamer_site,
-        )
+        footer_text = tr("BackOS {version}\nBackOS's website").format(version=VERSION)
+        footer_label = tr("Open BackOS's website, kalkmancode.co.uk/beamer")
+        if self.nativo:
+            # Nativo ganha a página Aparência e Idioma (antes de Conexão), como no mockup.
+            # Captura abre o HUD real (on_capture, posto pela bandeja). Janelas só entra quando a
+            # sobreposição ⌥Tab existir em AppKit (timeline_mac): item sem tela real não entra.
+            # Rodada 13:45, item 5: Design e Permissões saem da lateral (sidebar_pages), não do app: o
+            # menu Ver e ⌘N (view_pages) ainda as abrem, e a dica da lateral diz o ⌘N do menu.
+            nativo_pages = nativo_mac.sidebar_pages(nativo_mac.nativo_pages(pages.PAGES, self.nativo_actions))
+            titles = {key: nativo_mac.page_title(key, name, tr, trc) for key, name, *_rest in nativo_pages}
+            titles["search"] = tr("Search")
+            # Translators: {name} is a settings page name.
+            titles["attention"] = tr("{name}, needs attention")
+            self.sidebar = nativo_mac.NativeSidebar(nativo_pages, self._select_page, titles,
+                                                    footer_text=footer_text, footer_label=footer_label,
+                                                    on_footer=self._open_beamer_site,
+                                                    shortcuts=nativo_mac.view_shortcuts([p[0] for p in view_pages()]))
+        else:
+            self.sidebar = widgets.Sidebar(
+                pages.PAGES,
+                self._select_page,
+                # Words rather than the address, which wraps mid-path at the sidebar's narrowest; the
+                # address is in the tooltip.
+                footer_text=footer_text,
+                footer_label=footer_label,
+                on_footer=self._open_beamer_site,
+            )
         self.sidebar.footer_icon.setImage_(menu_bar_glyph("local"))
         divider = widgets.box("rule")
         pane = widgets.stack(spacing=0)
         pane.setDetachesHiddenViews_(True)
         for view in (top, self.sidebar.view, divider, pane):
             content.addSubview_(view)
-        self.sidebar_width = self.sidebar.view.widthAnchor().constraintEqualToConstant_(theme.SIDEBAR_WIDTH[1])
+        self.sidebar_width = self.sidebar.view.widthAnchor().constraintEqualToConstant_(
+            nativo_mac.L.SIDEBAR_WIDTH if self.nativo else theme.SIDEBAR_WIDTH[1])
+        # Nativo: conteúdo de altura cheia; a faixa do topo vira a barra 52 do painel (cápsula
+        # voltar/avançar no x dos cartões + título da página), na altura dos semáforos, sem filete.
+        self.page_history = nativo_mac.PageHistory()
+        self.toolbar_nav = self.toolbar_title = self.toolbar_bar = self.message_label = None
+        if self.nativo:
+            bar, self.toolbar_nav, self.toolbar_title = nativo_mac.build_toolbar(
+                900 - nativo_mac.L.SIDEBAR_WIDTH, "", self, "navigateHistory:")
+            self.toolbar_bar = bar
+            # Cápsula e título centram na vertical da barra, então a orientação de `top` não importa.
+            bar.setFrame_(((0, 0), (900 - nativo_mac.L.SIDEBAR_WIDTH, nativo_mac.L.TOOLBAR_HEIGHT)))
+            self.toolbar_title.setAutoresizingMask_(AppKit.NSViewWidthSizable)
+            # `top` nasce com 900 e encolhe por constraint: a barra presa por constraint às bordas de
+            # `top` (com autoresizing ela perderia os 232 da lateral duas vezes).
+            bar.setTranslatesAutoresizingMaskIntoConstraints_(False)
+            top.addSubview_(bar)
+            AppKit.NSLayoutConstraint.activateConstraints_([
+                bar.topAnchor().constraintEqualToAnchor_(top.topAnchor()),
+                bar.bottomAnchor().constraintEqualToAnchor_(top.bottomAnchor()),
+                bar.leadingAnchor().constraintEqualToAnchor_(top.leadingAnchor()),
+                bar.trailingAnchor().constraintEqualToAnchor_(top.trailingAnchor()),
+            ])
+            self.window.setTitleVisibility_(AppKit.NSWindowTitleHidden)
+            top_rule.setHidden_(True)
+            self._refresh_toolbar()
         AppKit.NSLayoutConstraint.activateConstraints_([
             top.topAnchor().constraintEqualToAnchor_(content.topAnchor()),
-            top.leadingAnchor().constraintEqualToAnchor_(content.leadingAnchor()),
+            (top.leadingAnchor().constraintEqualToAnchor_(self.sidebar.view.trailingAnchor()) if self.nativo
+             else top.leadingAnchor().constraintEqualToAnchor_(content.leadingAnchor())),
             top.trailingAnchor().constraintEqualToAnchor_(content.trailingAnchor()),
-            top.heightAnchor().constraintEqualToConstant_(18),
+            top.heightAnchor().constraintEqualToConstant_(nativo_mac.L.TOOLBAR_HEIGHT if self.nativo else 18),
             top_rule.leadingAnchor().constraintEqualToAnchor_(top.leadingAnchor()),
             top_rule.trailingAnchor().constraintEqualToAnchor_(top.trailingAnchor()),
             top_rule.bottomAnchor().constraintEqualToAnchor_(top.bottomAnchor()),
             top_rule.heightAnchor().constraintEqualToConstant_(1),
             self.sidebar_width,
-            self.sidebar.view.topAnchor().constraintEqualToAnchor_(top.bottomAnchor()),
+            (self.sidebar.view.topAnchor().constraintEqualToAnchor_(content.topAnchor()) if self.nativo
+             else self.sidebar.view.topAnchor().constraintEqualToAnchor_(top.bottomAnchor())),
             self.sidebar.view.bottomAnchor().constraintEqualToAnchor_(content.bottomAnchor()),
             self.sidebar.view.leadingAnchor().constraintEqualToAnchor_(content.leadingAnchor()),
             divider.widthAnchor().constraintEqualToConstant_(1),
-            divider.topAnchor().constraintEqualToAnchor_(top.bottomAnchor()),
+            # Nativo: o filete fica sobre a última coluna da lateral (altura cheia), para o painel
+            # começar em x=232 e cápsula/cartões caírem no x da spec (232 + 24), sem o +1.
+            (divider.topAnchor().constraintEqualToAnchor_(content.topAnchor()) if self.nativo
+             else divider.topAnchor().constraintEqualToAnchor_(top.bottomAnchor())),
             divider.bottomAnchor().constraintEqualToAnchor_(content.bottomAnchor()),
-            divider.leadingAnchor().constraintEqualToAnchor_(self.sidebar.view.trailingAnchor()),
+            (divider.trailingAnchor().constraintEqualToAnchor_(self.sidebar.view.trailingAnchor()) if self.nativo
+             else divider.leadingAnchor().constraintEqualToAnchor_(self.sidebar.view.trailingAnchor())),
             pane.topAnchor().constraintEqualToAnchor_(top.bottomAnchor()),
             pane.bottomAnchor().constraintEqualToAnchor_(content.bottomAnchor()),
-            pane.leadingAnchor().constraintEqualToAnchor_(divider.trailingAnchor()),
+            (pane.leadingAnchor().constraintEqualToAnchor_(self.sidebar.view.trailingAnchor()) if self.nativo
+             else pane.leadingAnchor().constraintEqualToAnchor_(divider.trailingAnchor())),
             pane.trailingAnchor().constraintEqualToAnchor_(content.trailingAnchor()),
         ])
         self.update_notice = widgets.Module()
@@ -1344,8 +1451,19 @@ class ControlWindow(AppKit.NSObject):
         )
         widgets.add(pane, host)
         self.page_host = host
-        widgets.add(pane, widgets.hairline())
-        widgets.add(pane, self._commit())
+        if self.nativo:
+            # Mensagem do _say num rodapé do painel que só aparece com aviso (23/11 16:07: fora da barra 52,
+            # onde ficam só as setas, o título da página e a marca centrada).
+            self.message_label = nativo_mac.ToolbarMessage(pages.footer(None))
+            widgets.add(pane, self.message_label.bar)
+            # Pedido 23/11 14:50: ícone BackOS + nome centrados na janela (o título do sistema segue
+            # escondido; a faixa 52 é a barra de título no estilo Ajustes).
+            self.toolbar_brand = nativo_mac.ToolbarBrand("BackOS")
+            self.toolbar_bar.addSubview_(self.toolbar_brand.view)
+            self._layout_toolbar()
+        else:
+            widgets.add(pane, widgets.hairline())
+            widgets.add(pane, self._commit())
 
         self.page_titles = {}
         # Same on all machines: each shared page's scope line, and the notes on this Mac's own rows.
@@ -1373,6 +1491,45 @@ class ControlWindow(AppKit.NSObject):
             scroll.setHidden_(True)
             self.pages[key] = scroll
             builders[key](body)
+            # Nativo: os módulos que saíram da Visão Geral (_overview_page) entram no fim desta página.
+            for module in getattr(self, "_nativo_relocated", {}).get(key, ()):
+                widgets.add(body, module.view)
+        self.appearance_page = None
+        self.overview_page = None
+        if self.nativo:
+            # Aparência e Idioma em cartões nos frames do layout (nativo_mac.NativeAppearancePage),
+            # montada na largura do painel quando abre (windowDidResize_). Barra de rolagem
+            # sobreposta: a legada tiraria largura e a margem direita deixaria de ser 24.
+            scroll = AppKit.NSScrollView.alloc().init()
+            scroll.setTranslatesAutoresizingMaskIntoConstraints_(False)
+            scroll.setDrawsBackground_(False)
+            scroll.setHasVerticalScroller_(True)
+            scroll.setHasHorizontalScroller_(False)
+            scroll.setAutohidesScrollers_(True)
+            scroll.setScrollerStyle_(AppKit.NSScrollerStyleOverlay)
+            host.addArrangedSubview_(scroll)
+            scroll.setHidden_(True)
+            self.pages[nativo_mac.APPEARANCE_PAGE[0]] = scroll
+            self._appearance_width = None
+            self._nativo_overview_document(host)
+            # Permissões em cartões (nativo_mac.NativePermissionsPage) no lugar da página antiga; o
+            # módulo antigo segue montado fora da janela (refresh escreve nele, ninguém vê).
+            old = self.pages["permissions"]
+            if old.superview() is not None:
+                host.removeArrangedSubview_(old)
+                old.removeFromSuperview()
+            scroll = AppKit.NSScrollView.alloc().init()
+            scroll.setTranslatesAutoresizingMaskIntoConstraints_(False)
+            scroll.setDrawsBackground_(False)
+            scroll.setHasVerticalScroller_(True)
+            scroll.setHasHorizontalScroller_(False)
+            scroll.setAutohidesScrollers_(True)
+            scroll.setScrollerStyle_(AppKit.NSScrollerStyleOverlay)
+            host.addArrangedSubview_(scroll)
+            scroll.setHidden_(True)
+            self.pages["permissions"] = scroll
+            self.permissions_page = None
+            self._permissions_key = None
 
         self._load(config_to_raw(controller.cfg))
         self._select_page(pages.opening_page(None, accessibility_granted(), input_monitoring_granted()))
@@ -1387,9 +1544,16 @@ class ControlWindow(AppKit.NSObject):
         if width == getattr(self, "_last_resize_width", None):
             return
         self._last_resize_width = width
-        sidebar = 56 if width < 640 else 144 if width < 800 else 176
-        self.sidebar_width.setConstant_(sidebar)
-        self.sidebar.set_collapsed(width < 640)
+        if getattr(self, "nativo", False):
+            # Janela compacta: 200 a partir de 760, 184 de 720 a 759, trilho de 56 abaixo de 720.
+            sidebar = nativo_mac.L.sidebar_width_for(width)
+            self.sidebar_width.setConstant_(sidebar)
+            self.sidebar.set_width(sidebar)
+            self._layout_toolbar(width - sidebar)
+        else:
+            sidebar = 56 if width < 640 else 144 if width < 800 else 176
+            self.sidebar_width.setConstant_(sidebar)
+            self.sidebar.set_collapsed(width < 640)
         page_width = width - sidebar - 1 - 16
         self._apply_width(page_width)
         body_width = page_column_width(page_width)
@@ -1408,6 +1572,15 @@ class ControlWindow(AppKit.NSObject):
                         self.tick_steps_pair):
                 if not row.isHiddenOrHasHiddenAncestor():
                     row.field_owner.arrange(inner_width)
+        if self.page == nativo_mac.APPEARANCE_PAGE[0]:
+            # Página Nativa: frames fixos do layout, sem as constraints de coluna das antigas.
+            self._layout_appearance_page(width - sidebar)
+            return
+        if self.nativo and self.page == "permissions":
+            self._layout_permissions_page(width - sidebar)
+            return
+        if self.nativo and self.page == "overview":
+            self._layout_overview_page(width - sidebar)
         self.page_width_constraints[self.page].setConstant_(body_width)
         self.page_width_constraints[self.page].setPriority_(499)
         for pair in self.side_by_side:
@@ -1434,7 +1607,10 @@ class ControlWindow(AppKit.NSObject):
 
     def windowDidExitFullScreen_(self, _notification):
         screen = self.window.screen() or AppKit.NSScreen.mainScreen()
-        x, y, width, height = settings_normal_frame(self._normal_frame, screen.visibleFrame())
+        if getattr(self, "nativo", False):
+            x, y, width, height = nativo_restore_frame(self._normal_frame)
+        else:
+            x, y, width, height = settings_normal_frame(self._normal_frame, screen.visibleFrame())
         self.window.setFrame_display_(((x, y), (width, height)), False)
         self._frame_transition = False
 
@@ -1464,7 +1640,7 @@ class ControlWindow(AppKit.NSObject):
 
     @objc.python_method
     def _apply_page_width(self, key, wide):
-        if key == "design":
+        if key == "design" or key not in self.page_paddings:  # Nativa (Aparência e Idioma): frames fixos
             return
         narrow = not wide
         top, leading, bottom, trailing = (24, 24, 24, 24)
@@ -1498,6 +1674,15 @@ class ControlWindow(AppKit.NSObject):
 
     @objc.python_method
     def _select_page(self, key):
+        if key in nativo_mac.ACTION_ITEMS:
+            # Item de tela cheia: abre a tela e a lateral volta a marcar a página aberta.
+            if key == "capture" and self.on_capture is not None:
+                AppHelper.callAfter(self.on_capture)
+            elif key == "windows" and self.on_windows is not None:
+                AppHelper.callAfter(self.on_windows)
+            if getattr(self, "page", None) in self.pages:
+                self.sidebar.select(self.page)
+            return
         self.page = key
         for name, scroll in self.pages.items():
             scroll.setHidden_(name != key)
@@ -1510,6 +1695,9 @@ class ControlWindow(AppKit.NSObject):
         self.windowDidResize_(None)
         self._apply_page_width(key, self.wide)
         self.sidebar.select(key)
+        if self.nativo:
+            self.page_history.visit(key)
+            self._refresh_toolbar()
         self._say(pages.footer(key))
         # Both recorders listen application-wide; left armed, they would take the first key typed on
         # another page.
@@ -1520,6 +1708,321 @@ class ControlWindow(AppKit.NSObject):
         if key != "keyboard":
             self.ignored_recorder.cancel()
         self._run_previews()
+
+    def navigateHistory_(self, sender):
+        """Cápsula da barra 52 (Nativo): segmento 0 volta, 1 avança; nas pontas não faz nada."""
+        direction = nativo_mac.toolbar_segment_direction(sender.selectedSegment())
+        key = self.page_history.move(direction)
+        if key is not None and key in self.pages:
+            self._select_page(key)
+            return
+        if key is not None:
+            self.page_history.move(-direction)  # página que sumiu: o histórico volta para onde estava
+        self._refresh_toolbar()
+
+    @objc.python_method
+    def _refresh_toolbar(self):
+        if self.toolbar_nav is None:
+            return
+        self.toolbar_nav.setEnabled_forSegment_(self.page_history.can_back(), 0)
+        self.toolbar_nav.setEnabled_forSegment_(self.page_history.can_forward(), 1)
+        for segment, words in ((0, tr("Back")), (1, tr("Forward"))):
+            self.toolbar_nav.setToolTip_forSegment_(words, segment)
+        page = getattr(self, "page", None)
+        title = next((nativo_mac.page_title(key, name, tr, trc)
+                      for key, name, *_rest in nativo_mac.nativo_pages(pages.PAGES, ()) if key == page), "")
+        if self.toolbar_title.stringValue() != title:
+            self.toolbar_title.setStringValue_(title)
+        self._layout_toolbar()
+
+    @objc.python_method
+    def _layout_toolbar(self, detail_width=None):
+        """Nativo: título medido e mensagem do _say no resto da barra 52."""
+        if self.toolbar_title is None or getattr(self, "message_label", None) is None:
+            return
+        # A barra precisa já ter a largura nova: no windowDidResize as constraints ainda não
+        # rodaram e o autoresizing somaria o delta depois (mensagem fora do lugar, iter 14).
+        self.window.contentView().layoutSubtreeIfNeeded()
+        width = self.toolbar_bar.frame().size.width
+        sidebar = self.sidebar.view.frame().size.width if getattr(self, "sidebar", None) is not None else 0
+        nativo_mac.layout_toolbar(width if width > 0 else detail_width or 0, self.toolbar_title, self.message_label,
+                                  getattr(self, "toolbar_brand", None), sidebar)
+
+    @objc.python_method
+    def _layout_appearance_page(self, detail_width):
+        """Monta (ou remonta, se a largura mudou) a página Aparência e Idioma do Nativo. Os valores vêm
+        dos controles antigos, que continuam sendo a fonte (salvar, _load, sincronizar)."""
+        if self._appearance_width == detail_width and self.appearance_page is not None:
+            return
+        from core.i18n import language as shown_language
+        self._appearance_width = detail_width
+        page = nativo_mac.NativeAppearancePage(
+            detail_width, self.appearance_select.value or self.controller.cfg.appearance,
+            self.language_select.value, shown_language(), LANGUAGES, self.login_switch.value,
+            self._nativo_theme_chosen, self._nativo_language_chosen, self._nativo_login_chosen, tr, trc)
+        form = page.view
+        # Os frames do layout contam a barra 52 (o painel começa sob ela): o documento corta essa faixa.
+        bar = nativo_mac.L.TOOLBAR_HEIGHT
+        document = nativo_mac.FlippedView.alloc().initWithFrame_(
+            ((0, 0), (detail_width, max(form.frame().size.height - bar, 0))))
+        form.setFrameOrigin_((0, -bar))
+        if document.respondsToSelector_("setClipsToBounds:"):
+            document.setClipsToBounds_(True)  # macOS 14+ não recorta: a faixa de -52 vazaria na rolagem elástica
+        document.addSubview_(form)
+        self.pages[nativo_mac.APPEARANCE_PAGE[0]].setDocumentView_(document)
+        self.appearance_page = page
+
+    @objc.python_method
+    def _nativo_overview_document(self, host):
+        """Nativo: a Visão Geral vira um documento flipped com os cartões (herói, Máquinas, Este Mac)
+        nos frames do layout e, abaixo, a pilha antiga com o que ainda não virou cartão (controles
+        de cada máquina e Parear por perto/telefone, folha de pareamento, Dock, link, teclado,
+        "igual em todas", login, atualizações), presa a 24 dos dois lados. Sem tirar função."""
+        body = self.overview_body
+        header = body.arrangedSubviews()[0]  # título + propósito: a barra 52 e o herói dizem
+        for view in (header, self._own_name_view):
+            body.removeArrangedSubview_(view)
+            view.removeFromSuperview()
+        # Print real 22/11 10:19: o módulo antigo MÁQUINAS (Parear por perto, Parear uma máquina, cartão
+        # de cada máquina) repetia o cartão Máquinas logo abaixo dele. Fica na pilha, escondido; o ⓘ da
+        # linha da máquina o mostra (Parear de novo, Esquecer, nome), sem tirar função.
+        body.setDetachesHiddenViews_(True)
+        self.panel.machines_module.view.setHidden_(True)
+        old = self.pages["overview"]
+        if old.superview() is not None:
+            host.removeArrangedSubview_(old)
+            old.removeFromSuperview()
+        body.removeFromSuperview()  # leva junto as constraints com a página antiga
+        scroll = AppKit.NSScrollView.alloc().init()
+        scroll.setTranslatesAutoresizingMaskIntoConstraints_(False)
+        scroll.setDrawsBackground_(False)
+        scroll.setHasVerticalScroller_(True)
+        scroll.setHasHorizontalScroller_(False)
+        scroll.setAutohidesScrollers_(True)
+        scroll.setScrollerStyle_(AppKit.NSScrollerStyleOverlay)
+        document = nativo_mac.FlippedView.alloc().init()
+        document.setTranslatesAutoresizingMaskIntoConstraints_(False)
+        scroll.setDocumentView_(document)
+        clip = scroll.contentView()
+        body.setTranslatesAutoresizingMaskIntoConstraints_(False)
+        # As larguras próprias da coluna antiga (≤ 880 obrigatória, 640/499) brigariam com os 24/24
+        # numa janela larga: aqui a largura vem só das margens.
+        AppKit.NSLayoutConstraint.deactivateConstraints_([
+            c for c in body.constraints() if c.firstItem() == body and c.secondItem() is None
+            and c.firstAttribute() == AppKit.NSLayoutAttributeWidth])
+        document.addSubview_(body)
+        margin = nativo_mac.L.CONTENT_MARGIN
+        self.overview_legacy_top = body.topAnchor().constraintEqualToAnchor_constant_(document.topAnchor(), 0)
+        bridge = [
+            document.topAnchor().constraintEqualToAnchor_(clip.topAnchor()),
+            document.leadingAnchor().constraintEqualToAnchor_(clip.leadingAnchor()),
+            document.widthAnchor().constraintEqualToAnchor_(clip.widthAnchor()),
+        ]
+        for constraint in bridge:
+            constraint.setPriority_(490)  # como em _page: o documento não impõe tamanho à janela
+        # Janela larga (iter 15, MEDIDO a 1920: rolagem 1220 contra host 1720, cartões cortados): os
+        # rótulos da pilha antiga abraçam a largura própria (750) e ganhavam das pontes de 490. Largura
+        # acima do abraço e abaixo de obrigatória: o documento e a rolagem enchem o host.
+        fill = [document.widthAnchor().constraintEqualToAnchor_(clip.widthAnchor()),
+                scroll.widthAnchor().constraintEqualToAnchor_(host.widthAnchor())]
+        for constraint in fill:
+            constraint.setPriority_(760)
+        AppKit.NSLayoutConstraint.activateConstraints_(bridge + [
+            self.overview_legacy_top,
+            body.leadingAnchor().constraintEqualToAnchor_constant_(document.leadingAnchor(), margin),
+            document.trailingAnchor().constraintEqualToAnchor_constant_(body.trailingAnchor(), margin),
+            document.bottomAnchor().constraintEqualToAnchor_constant_(body.bottomAnchor(), margin),
+        ])
+        host.addArrangedSubview_(scroll)
+        AppKit.NSLayoutConstraint.activateConstraints_(fill)  # a rolagem já está no host
+        scroll.setHidden_(True)
+        self.pages["overview"] = scroll
+        self.overview_document = document
+        self._overview_key = None
+
+    @objc.python_method
+    def _overview_rows(self):
+        """`nativo_mac.overview_page_rows` com o estado de agora (linhas do painel, nome, link, atalho)."""
+        cfg = self.controller.cfg
+        own = self._own_name()
+        word = self._shown(link_state.describe(self.controller).word)
+        keys = ("⌥", "Tab") if cfg.window_switcher and cfg.window_switcher_local else None
+        # Rodada 13:45, item 3: "Compartilhar teclado e mouse" como no PC (ligado = travessia não pausada).
+        return nativo_mac.overview_page_rows(self.panel.rows(), own, word, timeline_keys=keys,
+                                             sharing=not self.controller.crossing_paused, shown=self._shown,
+                                             sides=nativo_mac.peer_sides(self.settings_store.current()))
+
+    @objc.python_method
+    def _own_name(self):
+        return (self.settings_store.current().get("name", "") or pairing.machine_name(fallback="")
+                or tr("Mac"))
+
+    @objc.python_method
+    def _nativo_sharing(self, on):
+        """Switch da Visão Geral: o mesmo estado do Pausar travessia (togglePause_), sem outra chave."""
+        if bool(on) == self.controller.crossing_paused:
+            AppHelper.callAfter(self.togglePause_, None)
+
+    @objc.python_method
+    def _layout_overview_page(self, detail_width):
+        """Monta os cartões da Visão Geral quando a largura ou o conteúdo mudam (refresh chama a cada
+        volta: a chave evita refazer a árvore e tirar o foco à toa)."""
+        if getattr(self, "overview_document", None) is None:
+            return
+        page_rows = self._overview_rows()
+        from core.i18n import language as shown_language
+        key = (detail_width, repr(page_rows), shown_language())
+        if key == self._overview_key:
+            return
+        self._overview_key = key
+        old = self.overview_page
+        if old is not None:
+            old.view.removeFromSuperview()
+        page = nativo_mac.NativeOverviewPage(detail_width, page_rows, tr, on_pair=self._nativo_pair,
+                                             on_rename=self._nativo_rename_own, on_info=self._nativo_machine_info,
+                                             on_sharing=self._nativo_sharing, on_nearby=self._nativo_nearby)
+        form = page.view
+        bar = nativo_mac.L.TOOLBAR_HEIGHT
+        margin = nativo_mac.L.CONTENT_MARGIN
+        # O form termina com a margem de 24; sem ela ele acaba no pé do último cartão/botão e não cobre
+        # (transparente, mas engolindo cliques) o alto da pilha antiga, que começa 16 abaixo.
+        end = form.frame().size.height - margin
+        form.setFrameSize_((form.frame().size.width, end))
+        form.setFrameOrigin_((0, -bar))  # os frames contam a barra 52; o documento começa sob ela
+        self.overview_document.addSubview_(form)
+        self.overview_legacy_top.setConstant_(max(end - bar + 16, 0))
+        self.overview_page = page
+
+    @objc.python_method
+    def _permissions_rows(self):
+        """`nativo_mac.permissions_page_rows` com o estado de agora (o mesmo que o refresh antigo lê)."""
+        controller = self.controller
+        return nativo_mac.permissions_page_rows(
+            accessibility_granted(), input_monitoring_granted(), self.granted_at_launch,
+            controller.input_ready, controller.input_error or "",
+            note=getattr(self, "_permissions_note", None))
+
+    @objc.python_method
+    def _layout_permissions_page(self, detail_width):
+        """Monta os cartões de Permissões quando a largura, o estado ou o idioma mudam."""
+        if getattr(self, "_permissions_key", False) is False:
+            return  # caminho antigo
+        page_rows = self._permissions_rows()
+        from core.i18n import language as shown_language
+        key = (detail_width, repr(page_rows), shown_language())
+        if key == self._permissions_key:
+            return
+        page = nativo_mac.NativePermissionsPage(detail_width, page_rows, tr, on_grant=self._nativo_grant,
+                                                on_relaunch=self._nativo_relaunch)
+        self._permissions_key = key  # depois de montar: se a montagem falhar, a próxima volta tenta de novo
+        form = page.view
+        bar = nativo_mac.L.TOOLBAR_HEIGHT
+        # Como na Aparência: os frames contam a barra 52 e o documento corta essa faixa.
+        document = nativo_mac.FlippedView.alloc().initWithFrame_(
+            ((0, 0), (detail_width, max(form.frame().size.height - bar, 0))))
+        form.setFrameOrigin_((0, -bar))
+        if document.respondsToSelector_("setClipsToBounds:"):
+            document.setClipsToBounds_(True)
+        document.addSubview_(form)
+        self.pages["permissions"].setDocumentView_(document)
+        self.permissions_page = page
+
+    @objc.python_method
+    def _relayout_permissions(self):
+        if self.nativo and self.page == "permissions":
+            self._layout_permissions_page(self.window.contentView().frame().size.width - self.sidebar_width.constant())
+
+    @objc.python_method
+    def _nativo_grant(self, which):
+        """Conceder do cartão: os mesmos pedidos ao macOS do módulo antigo. Fora da ação do botão
+        (callAfter): o refresh pode refazer a página e soltar o alvo que ainda está executando."""
+        AppHelper.callAfter(self.requestAccessibility_ if which == "accessibility" else self.requestInputMonitoring_, None)
+
+    @objc.python_method
+    def _nativo_relaunch(self):
+        """Reabrir do cartão. Sem .app (rodando do código-fonte) o relaunch_ antigo só escreve o recado no
+        módulo antigo, fora da janela no Nativo: o recado vai para o cartão da captura."""
+        bundle = AppKit.NSBundle.mainBundle().bundlePath()
+        if not bundle.endswith(".app"):
+            self._permissions_note = N_("Quit BackOS and start it again.")
+            AppHelper.callAfter(self._relayout_permissions)
+            return
+        AppHelper.callAfter(self.relaunch_, None)
+
+    @objc.python_method
+    def _nativo_pair(self):
+        """Parear uma máquina… do cartão: a mesma folha do módulo antigo, que fica na pilha abaixo dos
+        cartões; rola até ela para que se veja."""
+        self.panel._toggle_sheet()
+        if self.panel.open:
+            sheet = self.panel.sheet.view
+            sheet.layoutSubtreeIfNeeded()
+            sheet.scrollRectToVisible_(sheet.bounds())
+
+    @objc.python_method
+    def _nativo_nearby(self):
+        """Parear por Perto… do cartão Computadores: o mesmo pair_nearby do módulo antigo (abre a folha e
+        procura); rola até a folha para que se veja."""
+        self.panel.pair_nearby()
+        if self.panel.open:
+            sheet = self.panel.sheet.view
+            sheet.layoutSubtreeIfNeeded()
+            sheet.scrollRectToVisible_(sheet.bounds())
+
+    @objc.python_method
+    def _nativo_machine_info(self, _token):
+        """ⓘ da linha da máquina: mostra (ou esconde de novo) o módulo antigo com as ações de cada
+        máquina, escondido sob os cartões para não repetir a lista; rola até ele."""
+        view = self.panel.machines_module.view
+        view.setHidden_(not view.isHidden())
+        if not view.isHidden():
+            view.layoutSubtreeIfNeeded()
+            view.scrollRectToVisible_(view.bounds())
+
+    @objc.python_method
+    def _relayout_overview(self):
+        """Refaz os cartões se algo mudou (refresh, renomear), na largura atual do painel."""
+        if self.nativo and self.page == "overview":
+            self._layout_overview_page(self.window.contentView().frame().size.width - self.sidebar_width.constant())
+
+    @objc.python_method
+    def _nativo_rename_own(self):
+        """Renomear… do cartão Este Mac: folha com o campo, como os Ajustes do Sistema; salva pelo
+        mesmo caminho do módulo antigo (_rename_own)."""
+        alert = AppKit.NSAlert.alloc().init()
+        alert.setMessageText_(tr("Rename this Mac"))
+        alert.addButtonWithTitle_(tr("Rename"))
+        alert.addButtonWithTitle_(tr("Cancel"))
+        field = AppKit.NSTextField.alloc().initWithFrame_(((0, 0), (240, 24)))
+        field.setStringValue_(self.settings_store.current().get("name", ""))
+        field.setAccessibilityLabel_(tr("Name for this Mac"))
+        alert.setAccessoryView_(field)
+        alert.window().setInitialFirstResponder_(field)
+
+        def done(response):
+            if response == AppKit.NSAlertFirstButtonReturn:
+                self._rename_own(field.stringValue())
+                self._relayout_overview()
+
+        alert.beginSheetModalForWindow_completionHandler_(self.window, done)
+
+    @objc.python_method
+    def _nativo_theme_chosen(self, key):
+        self.appearance_select.value = key
+        self._appearance_chosen()
+
+    @objc.python_method
+    def _nativo_language_chosen(self, code):
+        self.language_select.value = code
+        self._set_language(code)
+
+    @objc.python_method
+    def _nativo_login_chosen(self, enabled):
+        self.login_switch.value = enabled
+        self._set_login(enabled)
+        # _set_login pode recusar (fora de Aplicativos) e voltar o switch antigo: o Nativo acompanha.
+        if self.appearance_page is not None:
+            self.appearance_page.set_login(self.login_switch.value)
 
     @objc.python_method
     def _open_beamer_site(self):
@@ -1540,7 +2043,7 @@ class ControlWindow(AppKit.NSObject):
 
     def showPage_(self, sender):
         self.opened = True
-        self._select_page(pages.KEYS[sender.tag()])
+        self._select_page(view_pages()[sender.tag()][0])
         self.show()
     @objc.python_method
     def _load(self, raw):
@@ -1558,9 +2061,19 @@ class ControlWindow(AppKit.NSObject):
         self.mouse_only_box.value = raw["mouse_only"]
         self.appearance_select.value = raw["appearance"]
         self.language_select.value = raw["language"]
+        if getattr(self, "appearance_page", None) is not None:
+            self.appearance_page.set_theme(raw["appearance"])
+            self.appearance_page.set_language(raw["language"])
         self._apply_appearance(raw["appearance"])
         self.updates_switch.value = raw["check_updates"]
         self.pointer_box.value = raw["hide_idle_pointer"]
+        self.capture_hotkey_box.value = bool(raw.get("capture_hotkey", ""))
+        self.window_switcher_box.value = bool(raw.get("window_switcher", False))
+        self.window_switcher_local_box.value = bool(raw.get("window_switcher_local", False))
+        self.files_box.value = bool(raw.get("files", False))
+        self.clipboard_history_box.value = raw.get("clipboard_history", True) is not False
+        self.lock_all_box.value = raw.get("lock_all", True) is not False
+        self.keep_awake_box.value = raw.get("keep_awake", True) is not False
         self.modifier_select.value = raw["key_map"] if isinstance(raw["key_map"], str) else "custom"
         crossing_raw = raw["crossing"]
         self._load_ways(crossing_raw)
@@ -1835,7 +2348,7 @@ class ControlWindow(AppKit.NSObject):
         self.atlas_canvas.show_layout(
             tiles, {own: {"state": "this", "platform": ("macOS" if not self._editing_other()
                          or profiles.view_platform(self.settings_store.current(), own) == "mac" else "PC"), "notch_span": notch,
-                         "machine_name": settings.get("name", "") or socket.gethostname().split(".")[0]}, **states},
+                         "machine_name": settings.get("name", "") or pairing.machine_name(fallback="")}, **states},
             names, own, own if profiles.same_ways_on(self.settings_store.current()) else self.chosen_peer or own,
             cycle={peer: entry.get("shortcut_cycle") is not False for peer, entry in entries.items()},
             cycle_enabled=not self._editing_other() and (self.shortcut_goes_to.value or "last") == "ticked", older=older,
@@ -2353,14 +2866,22 @@ class ControlWindow(AppKit.NSObject):
         # Pairing stays at the top even when machines are already paired.
         self.overview_body = body
         widgets.add(body, self.panel.machines_module.view)
-        widgets.add(body, self.panel.own_name_module().view)
+        # Nativo: o cartão "Este Mac" faz o Nome/Renomear; o módulo segue construído (_rename_own
+        # escreve em panel._own_rename_views) e sai da pilha em _nativo_overview_document.
+        self._own_name_view = self.panel.own_name_module().view
+        widgets.add(body, self._own_name_view)
         widgets.add(body, self.panel.sheet.view)
-        widgets.add(body, self._dock_module().view)
-        widgets.add(body, self._status_module().view)
-        widgets.add(body, self._keyboard_module().view)
-        widgets.add(body, self._same_module().view)
-        widgets.add(body, self._login_module().view)
-        widgets.add(body, self._updates_module().view)
+        modules = (("connection", self._dock_module()), ("connection", self._status_module()),
+                   ("keyboard", self._keyboard_module()), ("connection", self._same_module()),
+                   ("connection", self._login_module()), ("connection", self._updates_module()))
+        # Rodada 13:45, item 2: no Nativo a Visão Geral é só o mockup (herói, Computadores, Este Mac).
+        # Os módulos antigos não somem: vão para o fim de Teclado (Enviar entrada/pausar borda) e
+        # de Conexão (Dock e barra de menus, Vínculo com endereço, Igual em todas, Ao iniciar,
+        # Atualizações). A SPEC não lhes dá outra casa; o loop de páginas os acrescenta lá.
+        self._nativo_relocated = nativo_mac.relocated_overview_modules(modules, self.nativo)
+        for target, module in modules:
+            if target not in self._nativo_relocated:
+                widgets.add(body, module.view)
 
     @objc.python_method
     def _rename_own(self, text):
@@ -2376,7 +2897,7 @@ class ControlWindow(AppKit.NSObject):
             return
         cfg = self.settings_store._config(saved)
         self.controller.apply_settings(cfg)
-        display = saved.get("name", "") or socket.gethostname().split(".")[0] or tr("Mac")
+        display = saved.get("name", "") or pairing.machine_name(fallback="") or tr("Mac")
         self.panel._own_rename_views[0].setStringValue_(display)
         if settings_sync.group_on(cfg, "names"):
             self._send_same()
@@ -2405,6 +2926,10 @@ class ControlWindow(AppKit.NSObject):
         if self._machines_first is True:
             return
         self._machines_first = True
+        if self.nativo:
+            # Sem o cabeçalho antigo (tirado em _nativo_overview_document) as máquinas já são o topo
+            # da pilha; o índice 1 as poria abaixo da folha de pareamento.
+            return
         body = self.overview_body
         views = (self.panel.machines_module.view, self.panel.sheet.view)
         for view in views:
@@ -2447,7 +2972,7 @@ class ControlWindow(AppKit.NSObject):
         self.same_checks["everything"] = button
         self.same_everything_note = widgets.note(tr("Shares every group and can replace local values on this machine."))
         module.add(self.same_everything_note.view)
-        self.same_old_note = widgets.note(tr("Older Beamer versions share known Crossing and Design settings without group choices."))
+        self.same_old_note = widgets.note(tr("Older BackOS versions share known Crossing and Design settings without group choices."))
         module.add(self.same_old_note.view)
         self.same_revert = widgets.Button(tr("Revert"), self, "revertSame:", scale="small")
         module.add(self.same_revert.view)
@@ -2730,7 +3255,7 @@ class ControlWindow(AppKit.NSObject):
             self.controller.apply_settings(self.settings_store._config(saved))
             self.panel.refresh()
             if own_name is not None and hasattr(self.panel, "_own_rename_views"):
-                display = own_name or socket.gethostname().split(".")[0] or tr("Mac")
+                display = own_name or pairing.machine_name(fallback="") or tr("Mac")
                 self.panel._own_rename_views[0].setStringValue_(display)
         cfg = self.controller.cfg
         layout_applied = self._receive_layout(data, peer_id)
@@ -2842,7 +3367,7 @@ class ControlWindow(AppKit.NSObject):
     def _login_module(self):
         module = widgets.Module()
         module.add(widgets.eyebrow(tr("At login")))
-        self.login_switch = widgets.Switch(tr("Start Beamer when you log in"), on_change=self._set_login)
+        self.login_switch = widgets.Switch(tr("Start BackOS when you log in"), on_change=self._set_login)
         module.add(self.login_switch.view)
         self.login_note = widgets.note()
         module.add(self.login_note.view)
@@ -2865,7 +3390,7 @@ class ControlWindow(AppKit.NSObject):
         module.add(self.tray_switch.view)
         module.add(widgets.note(tr(
             "For menu-bar-only use, turn off Show in Dock and close this window. "
-            "Beamer stays in the menu bar. Its Dock icon appears while this window is open."
+            "BackOS stays in the menu bar. Its Dock icon appears while this window is open."
         )).view)
         self._reflect_visibility()
         return module
@@ -2955,10 +3480,10 @@ class ControlWindow(AppKit.NSObject):
         self._manual_update = manual
         self._update = found
         self.update_url = found[1] if found else None
-        self.update_status.set(tr("Beamer {version} is available.").format(version=found[0]) if found else "")
+        self.update_status.set(tr("BackOS {version} is available.").format(version=found[0]) if found else "")
         motion.set_hidden(self.update_page_notes.view, found is None)
         if found:
-            self.update_button.set_title(tr("Download Beamer {version}").format(version=found[0]))
+            self.update_button.set_title(tr("Download BackOS {version}").format(version=found[0]))
         motion.set_hidden(self.update_button.view, found is None)
         self._refresh_update_notice()
 
@@ -2971,7 +3496,7 @@ class ControlWindow(AppKit.NSObject):
     def show_update_check(self, state, found):
         self.check_updates_button.set_enabled(state != "checking")
         text = {"checking": tr("Checking for updates…"),
-                "current": tr("Beamer is up to date."),
+                "current": tr("BackOS is up to date."),
                 "available": tr("Update available."),
                 "failed": tr("Could not check for updates. Check your connection and try again.")}[state]
         self.update_status.set(text)
@@ -2986,7 +3511,7 @@ class ControlWindow(AppKit.NSObject):
                                        self.settings_store.current().get("dismissed_update_version", ""),
                                        requested=getattr(self, "_manual_update", False))
         if found:
-            self.update_notice_text.set(tr("Beamer {version} is available.").format(version=found[0]))
+            self.update_notice_text.set(tr("BackOS {version} is available.").format(version=found[0]))
         self.update_notice_width.setActive_(bool(found))
         self.update_notice.view.setHidden_(not bool(found))
 
@@ -3026,29 +3551,31 @@ class ControlWindow(AppKit.NSObject):
         elif state == login_item.REQUIRES_APPROVAL:
             if in_applications:
                 self.login_note.set(
-                    tr("Login item status: Requires approval. Allow Beamer in System Settings, General, Login Items.")
+                    tr("Login item status: Requires approval. Allow BackOS in System Settings, General, Login Items.")
                 )
             else:
                 self.login_note.set(
-                    tr("Login item status: Requires approval. Move Beamer to Applications and reopen it before allowing it in Login Items.")
+                    tr("Login item status: Requires approval. Move BackOS to Applications and reopen it before allowing it in Login Items.")
                 )
         elif not in_applications:
             self.login_note.set(
-                tr("Login item status: {status}. Move Beamer to Applications and open it there to start at login.").format(status=login_item.status_text(state))
+                tr("Login item status: {status}. Move BackOS to Applications and open it there to start at login.").format(status=login_item.status_text(state))
             )
         elif state == login_item.NOT_FOUND:
             self.login_note.set(
-                tr("Login item status: Not found. Check Beamer is installed in Applications, then turn it on again.")
+                tr("Login item status: Not found. Check BackOS is installed in Applications, then turn it on again.")
             )
         elif state == login_item.ENABLED:
-            self.login_note.set(tr("Login item status: Enabled. Beamer will start when you log in."))
+            self.login_note.set(tr("Login item status: Enabled. BackOS will start when you log in."))
         elif state == login_item.NOT_REGISTERED:
             self.login_note.set(
-                tr("Login item status: Not registered. Turn on Start Beamer when you log in.")
+                tr("Login item status: Not registered. Turn on Start BackOS when you log in.")
             )
         else:
             self.login_note.set(tr("Login item status: {status}.").format(status=login_item.status_text(state)))
         self.login_approval_button.view.setHidden_(state != login_item.REQUIRES_APPROVAL)
+        if getattr(self, "appearance_page", None) is not None:
+            self.appearance_page.set_login(self.login_switch.value, self.login_switch.enabled)
 
     def openLoginItemsSettings_(self, _sender):
         try:
@@ -3213,6 +3740,25 @@ class ControlWindow(AppKit.NSObject):
         self._changed()
 
     @objc.python_method
+    def _paint_nativo_ground(self):
+        """Nativo: as camadas de fundo com textBackgroundColor resolvida na aparência da janela (o tint
+        sai antes, senão o repaint da paleta escreveria o "ground" por cima). Sem Nativo, nada."""
+        layers = getattr(self, "_nativo_ground_layers", ())
+        if not layers:
+            return
+        appearance = self.window.appearance() or self.window.effectiveAppearance()
+        previous = AppKit.NSAppearance.currentAppearance()
+        AppKit.NSAppearance.setCurrentAppearance_(appearance)
+        try:
+            colour = AppKit.NSColor.textBackgroundColor().colorUsingColorSpace_(AppKit.NSColorSpace.sRGBColorSpace())
+            cg = colour.CGColor()
+        finally:
+            AppKit.NSAppearance.setCurrentAppearance_(previous)
+        for layer in layers:
+            theme.tint(layer, background=None)
+            layer.setBackgroundColor_(cg)
+
+    @objc.python_method
     def _apply_appearance(self, choice=None):
         """Brings the window to the palette the appearance setting and the Mac ask for, cross-faded
         while it is on screen. Called for the setting and whenever the Mac switches."""
@@ -3227,6 +3773,7 @@ class ControlWindow(AppKit.NSObject):
         theme.set_dark(dark)
         self.window.setAppearance_(theme.appearance_named(dark))
         theme.repaint(content)
+        self._paint_nativo_ground()
         # _select_page takes every page but the open one out of the window, so the walk above
         # never reaches them; their layers would keep the old palette's CGColors while their text,
         # which resolves as it draws, took the new one (05-10-2026, Light over dark cards).
@@ -3346,7 +3893,73 @@ class ControlWindow(AppKit.NSObject):
             "This Mac's pointer always hides while it drives another machine. On, it also hides after another "
             "machine stops driving it, until its own mouse or trackpad moves."
         )).view)
+        self.capture_hotkey_box = widgets.Switch(tr("Screen capture shortcut (Cmd+Shift+2)"), on_change=self._set_capture_hotkey)
+        self.capture_hotkey_box.value = bool(self.controller.cfg.capture_hotkey)
+        module.add(self.capture_hotkey_box.view)
+        self.window_switcher_box = widgets.Switch(
+            tr("The PC's Alt+Tab opens this Mac's window switcher"),
+            on_change=lambda on: self._set_own_flag("window_switcher", on, self.window_switcher_box))
+        self.window_switcher_box.value = bool(self.controller.cfg.window_switcher)
+        module.add(self.window_switcher_box.view)
+        self.window_switcher_local_box = widgets.Switch(
+            tr("This Mac's Option+Tab opens it too (needs the switch above)"),
+            on_change=lambda on: self._set_own_flag("window_switcher_local", on, self.window_switcher_local_box))
+        self.window_switcher_local_box.value = bool(self.controller.cfg.window_switcher_local)
+        module.add(self.window_switcher_local_box.view)
+        self.files_box = widgets.Switch(
+            tr("Copied files cross with the clipboard"),
+            on_change=lambda on: self._set_own_flag("files", on, self.files_box))
+        self.files_box.value = bool(self.controller.cfg.files)
+        module.add(self.files_box.view)
+        self.clipboard_history_box = widgets.Switch(
+            tr("Keep clipboard history"),
+            on_change=lambda on: self._set_own_flag("clipboard_history", on, self.clipboard_history_box))
+        self.clipboard_history_box.value = bool(self.controller.cfg.clipboard_history)
+        module.add(self.clipboard_history_box.view)
+        self.lock_all_box = widgets.Switch(
+            tr("Lock the other machines when this one locks"),
+            on_change=lambda on: self._set_own_flag("lock_all", on, self.lock_all_box))
+        self.lock_all_box.value = bool(self.controller.cfg.lock_all)
+        module.add(self.lock_all_box.view)
+        module.add(widgets.note(tr(
+            "Off, this Mac also ignores a lock from another machine. Esc three times always works."
+        )).view)
+        self.keep_awake_box = widgets.Switch(
+            tr("Keep this Mac awake while another machine drives it"),
+            on_change=lambda on: self._set_own_flag("keep_awake", on, self.keep_awake_box))
+        self.keep_awake_box.value = bool(self.controller.cfg.keep_awake)
+        module.add(self.keep_awake_box.view)
+        module.add(widgets.note(tr(
+            "These are this Mac's own choice, never shared with other machines."
+        )).view)
         return module
+
+    @objc.python_method
+    def _local_window_switch(self, action, arg):
+        windows_input = self.windows_input
+        if windows_input is not None:
+            windows_input.window_switcher.local_action(action, arg)
+
+    @objc.python_method
+    def _set_own_flag(self, name, on, box):
+        try:
+            cfg = self.settings_store.save(config_to_raw(replace(self.controller.cfg, **{name: bool(on)})))
+        except SettingsError as exc:
+            self.logger.warning("%s not saved: %s", name, exc)
+            box.value = bool(getattr(self.controller.cfg, name))
+            return
+        self.controller.update_config(cfg)
+
+    @objc.python_method
+    def _set_capture_hotkey(self, on):
+        try:
+            text = capture_hotkey.DEFAULT if on else ""
+            cfg = self.settings_store.save(config_to_raw(replace(self.controller.cfg, capture_hotkey=text)))
+        except SettingsError as exc:
+            self.logger.warning("capture shortcut not saved: %s", exc)
+            self.capture_hotkey_box.value = bool(self.controller.cfg.capture_hotkey)
+            return
+        self.controller.update_config(cfg)
 
     @objc.python_method
     def _set_hide_idle_pointer(self, on):
@@ -3404,7 +4017,7 @@ class ControlWindow(AppKit.NSObject):
         module.add(self.ways_off_note.view)
         self.older_ways_notice = widgets.note()
         if self.settings_store.take_profile_load_note("older_version"):
-            self.older_ways_notice.set(tr("This machine kept the ways set while it ran an older Beamer."))
+            self.older_ways_notice.set(tr("This machine kept the ways set while it ran an older BackOS."))
         self.older_ways_notice.view.setHidden_(not bool(self.older_ways_notice.text))
         self.atlas_canvas = diagram.AtlasCanvas.alloc().init().setup()
         self.arrangement_diagram = self.atlas_canvas
@@ -3780,7 +4393,7 @@ class ControlWindow(AppKit.NSObject):
                 self.earlier_host.removeArrangedSubview_(view)
                 view.removeFromSuperview()
             self.earlier_buttons = {}
-            reasons = {"upgrade": tr("Before Beamer 1.5.5"), "older_version": tr("From an older Beamer"),
+            reasons = {"upgrade": tr("Before BackOS 1.5.5"), "older_version": tr("From an older BackOS"),
                 "sync_off": tr("When Same ways went off"), "seeded": tr("When Same ways went on"),
                 "edited": tr("Before you changed it"), "restored": tr("Before a restore")}
             for entry in saved:
@@ -4079,7 +4692,7 @@ class ControlWindow(AppKit.NSObject):
     @objc.python_method
     def _add_ignored(self, entry):
         if entry is None:
-            self._ignored_said(tr("That key is the shortcut; it always stays with Beamer."))
+            self._ignored_said(tr("That key is the shortcut; it always stays with BackOS."))
             return
         if entry in self.ignored_entries:
             return
@@ -4360,7 +4973,7 @@ class ControlWindow(AppKit.NSObject):
             module.body.setCustomSpacing_afterView_(18, row.view)
             rows.append(row)
         self.glow_colour_select = widgets.Linked(rows, on_change=self._changed, host=module.body)
-        module.add(widgets.note(tr("Any colour works with any style. The notch's Outline uses it too; Island keeps Beamer's own cyan.")).view)
+        module.add(widgets.note(tr("Any colour works with any style. The notch's Outline uses it too; Island keeps BackOS's own cyan.")).view)
         return module
 
     @objc.python_method
@@ -4426,10 +5039,10 @@ class ControlWindow(AppKit.NSObject):
             [("auto", tr("Automatic")), *LANGUAGES.items()], on_change=self._set_language
         )
         module.add(widgets.field_row(tr("Language"), self.language_select.view)[0])
-        self.language_note = widgets.note(tr("Beamer changes language when it next opens."))
+        self.language_note = widgets.note(tr("BackOS changes language when it next opens."))
         self.language_note.view.setHidden_(True)
         module.add(self.language_note.view)
-        self.language_relaunch_button = widgets.Button(tr("Relaunch Beamer"), self, "relaunch:",
+        self.language_relaunch_button = widgets.Button(tr("Relaunch BackOS"), self, "relaunch:",
                                                        style="primary", full_width=True)
         self.language_relaunch_button.view.setHidden_(True)
         module.add(self.language_relaunch_button.view)
@@ -4462,22 +5075,22 @@ class ControlWindow(AppKit.NSObject):
     def _access_module(self):
         module = widgets.Module()
         self.access_status, self.access_button = self._permission_row(
-            module, tr("Accessibility"), tr("Lets Beamer move this Mac's pointer and type on it when another machine drives."),
+            module, tr("Accessibility"), tr("Lets BackOS move this Mac's pointer and type on it when another machine drives."),
             "requestAccessibility:",
         )
         module.add(widgets.hairline())
         self.input_status, self.input_button = self._permission_row(
-            module, tr("Input Monitoring"), tr("Lets Beamer read this keyboard and trackpad, to send them to another machine."),
+            module, tr("Input Monitoring"), tr("Lets BackOS read this keyboard and trackpad, to send them to another machine."),
             "requestInputMonitoring:",
         )
         module.add(widgets.hairline())
         module.add(widgets.eyebrow(tr("At login")))
         module.add(widgets.note(tr(
-            "On Overview, turn on Start Beamer when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
+            "On Overview, turn on Start BackOS when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
         )).view)
         self.capture_status = widgets.note()
         module.add(self.capture_status.view)
-        self.relaunch_button = widgets.Button(tr("Relaunch Beamer"), self, "relaunch:", style="primary", full_width=True)
+        self.relaunch_button = widgets.Button(tr("Relaunch BackOS"), self, "relaunch:", style="primary", full_width=True)
         self.relaunch_button.view.setHidden_(True)
         module.add(self.relaunch_button.view)
         return module
@@ -4539,15 +5152,20 @@ class ControlWindow(AppKit.NSObject):
     @objc.python_method
     def _say(self, message, ink="ink_2"):
         self.message_label.set(self._shown(message), ink=ink)
+        if self.nativo:
+            self._layout_toolbar()
 
     @objc.python_method
     def show(self):
         self._refresh_update_notice()
         if self.activation_policy_handler is not None:
             self.activation_policy_handler(window_open=True)
-        self._select_page(pages.opening_page(
-            self.page if self.opened else None, accessibility_granted(), input_monitoring_granted()
-        ))
+        if self.opened and self.page == nativo_mac.APPEARANCE_PAGE[0]:
+            self._select_page(self.page)  # só existe no Nativo; pages.KEYS não a conhece
+        else:
+            self._select_page(pages.opening_page(
+                self.page if self.opened else None, accessibility_granted(), input_monitoring_granted()
+            ))
         self.opened = True
         # Closed, the window stopped refreshing; bring it up to date before it is seen.
         self.refresh()
@@ -4786,7 +5404,7 @@ class ControlWindow(AppKit.NSObject):
         then quits. Run from source there is no bundle to reopen, so it only says what to do."""
         bundle = AppKit.NSBundle.mainBundle().bundlePath()
         if not bundle.endswith(".app"):
-            self.capture_status.set(tr("Quit Beamer and start it again."), ink="amber")
+            self.capture_status.set(tr("Quit BackOS and start it again."), ink="amber")
             return
         subprocess.Popen(
             ["/bin/sh", "-c", 'while kill -0 "$0" 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open "$1"', str(os.getpid()), bundle],
@@ -4913,7 +5531,7 @@ class ControlWindow(AppKit.NSObject):
         needs_relaunch = access and listening and not self.granted_at_launch
         self.relaunch_button.view.setHidden_(not needs_relaunch)
         if needs_relaunch:
-            self.capture_status.set(tr("Both granted. Relaunch Beamer so macOS passes it the keyboard."), ink="amber")
+            self.capture_status.set(tr("Both granted. Relaunch BackOS so macOS passes it the keyboard."), ink="amber")
         elif controller.input_ready:
             self.capture_status.set(tr("Input capture ready."), ink="signal")
         elif access and listening:
@@ -4922,19 +5540,31 @@ class ControlWindow(AppKit.NSObject):
             self.capture_status.set(tr("Retrying input capture… {detail}").format(detail=detail) if detail else tr("Retrying input capture…"), ink="fault")
         else:
             self.capture_status.set(
-                tr("Beamer needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch Beamer once you have given them."),
+                tr("BackOS needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch BackOS once you have given them."),
                 ink="ink_2",
             )
+        self._relayout_permissions()
 
         # Names arrive with each link's hello, and the pairings a zone needs with its `paired`.
         self._show_machines()
         self._show_arrangement()
         self._place_machines(not rows)
-        refused = any(row.state.key == "token" for row in rows)
+        self._relayout_overview()
+        refused =any(row.state.key == "token" for row in rows)
         response_peer, response_time, response_connected = response
-        self.sidebar.set_link(replace(state, word=self._shown(state.word)),
-                              self._shown(response_peer if response_connected else self._machine_label()) if rows else "—",
-                              response_time_ms=response_time, connected=response_connected)
+        if self.nativo:
+            # Rodada 13:45, item 4: nome deste Mac e "Ligado a …"/"Não ligado", como o cabeçalho do PC.
+            self.sidebar.set_account(*nativo_mac.sidebar_account(
+                self._own_name(), self._shown(response_peer or self._machine_label()) if rows else "",
+                bool(rows) and response_connected, tr))
+            # Item 6: o selo e a contagem de Janelas usam o mesmo nome da outra maquina.
+            ui = getattr(getattr(self, "windows_input", None), "_switcher_ui", None)
+            if ui is not None and hasattr(ui, "peer_name"):
+                ui.peer_name = self._shown(response_peer or self._machine_label()) if rows else None
+        else:
+            self.sidebar.set_link(replace(state, word=self._shown(state.word)),
+                                  self._shown(response_peer if response_connected else self._machine_label()) if rows else "—",
+                                  response_time_ms=response_time, connected=response_connected)
         dormant = any(peerlist.dormant_reason(entry) for entry in controller.book.peers())
         dots = pages.dots(access, listening, "token" if refused else state.key, dormant)
         self.sidebar.set_dots(dots)
@@ -5090,10 +5720,16 @@ class TrayApp(rumps.App):
         self.apply_activation_policy(window_open=False)
         # Before anything reads or posts a key: the table follows this Mac's layout from here on.
         self.layout_observer = keyboard_layout.watch()
-        self.control_window = ControlWindow.alloc().initWithController_settingsStore_logger_(
+        # 1b (on unless BEAMER_AVISO_TRANCADO=0): follow macOS's lock-screen notices from the main thread.
+        windowsos_mac.watch_screen_lock()
+        # Redesign 07: the zone follows a change of screens at once, and a waiting link dials on wake.
+        self.screen_observer = screen_watch.watch(controller.crossing_displays_changed,
+                                                  getattr(controller, "wake_links", None))
+        self.control_window =ControlWindow.alloc().initWithController_settingsStore_logger_(
             controller, settings_store, logger
         )
         self.control_window.activation_policy_handler = self.apply_activation_policy
+        self.control_window.on_capture = self._open_capture  # item Captura da lateral Nativa
         global _reopen_window
         _reopen_window = self.control_window.show
         self.control_window.quit_handler = self.quit_app
@@ -5113,6 +5749,11 @@ class TrayApp(rumps.App):
         self.control_window.haptics = self.haptics
         self.controller.on_user_alert = self.notify_user
         self.controller.on_crossing = self.crossing_feedback
+        self.controller.on_capture_hotkey = lambda: AppHelper.callAfter(self._open_capture)
+        # The Mac's own Option+Tab: the tap hands (action, arg); windows are listed and the panel
+        # shown on the main thread, in order (callAfter is first in, first out).
+        self.controller.on_window_switch = lambda action, arg: AppHelper.callAfter(
+            self.control_window._local_window_switch, action, arg)
         self.controller.on_arrangement = self._arrangement
         self.controller.on_mac_learned = lambda peer, mac: AppHelper.callAfter(self.control_window._persist_hardware, peer, mac)
         # The other direction, listening from the moment Beamer opens: the PC
@@ -5126,6 +5767,7 @@ class TrayApp(rumps.App):
             arrival_callback=self._driven_arrival,
         )
         self.control_window.windows_input = self.windows_input
+        self.control_window.on_windows = self.windows_input.open_windows_screen  # item Janelas da lateral Nativa
         # Same on all machines, over either link: applied on the main thread, and announced
         # with the arrangement the moment either link comes up.
         controller.announce = self._announce
@@ -5163,12 +5805,19 @@ class TrayApp(rumps.App):
         # One tick per direction, so either can be switched off while the other keeps working.
         self.send_item = _tray_item(tr("This Mac drives other machines"), callback=self.toggle_send_to_windows)
         self.receive_item = _tray_item(tr("Other machines drive this Mac"), callback=self.toggle_windows_drives)
+        # File transfers (Fase 4, peça 6): hidden until one is moving; refreshed by status_timer (main thread).
+        self.files_item = _tray_item(tr("Cancel transfer"), callback=None)
+        self.files_cancel_item = _tray_item(tr("Cancel transfer"), callback=self.cancel_file_transfers)
+        self.files_item.hidden = self.files_cancel_item.hidden = True
         self.dock_item = _tray_item(tr("Show in Dock"), callback=self.toggle_dock)
         self.dock_item.state = self.settings_store.current().get("show_in_dock", True)
+        # Submenu rebuilt by _clip_items on the status tick (main thread), only when the rows change.
+        self.clip_item = _tray_item(tr("Clipboard history"), callback=None)
+        self._clip_key = None
         self._symbol = None
         super().__init__(
             "Beamer",
-            title=tr("Beamer • Local"),
+            title=tr("BackOS • Local"),
             menu=[
                 self.status_item,
                 rumps.separator,
@@ -5176,17 +5825,20 @@ class TrayApp(rumps.App):
                 rumps.separator,
                 self.toggle_item,
                 self.pause_item,
+                self.files_item,
+                self.files_cancel_item,
                 rumps.separator,
                 self.send_item,
                 self.receive_item,
                 rumps.separator,
                 _tray_item(tr("Settings…"), callback=self.open_window),
                 self.dock_item,
+                self.clip_item,
                 _tray_item(tr("Reload configuration"), callback=self.reload_config),
                 _tray_item(tr("Open log folder"), callback=self.open_log_folder),
                 rumps.separator,
-                _tray_item(tr("About Beamer"), callback=self.show_about),
-                _tray_item(tr("Quit Beamer"), callback=self.quit_app),
+                _tray_item(tr("About BackOS"), callback=self.show_about),
+                _tray_item(tr("Quit BackOS"), callback=self.quit_app),
             ],
             quit_button=None,
         )
@@ -5209,10 +5861,10 @@ class TrayApp(rumps.App):
                                        self.control_window.settings_store.current().get("dismissed_update_version", ""),
                                        requested=manual)
         if notice:
-            _set_tray_title(self.header_item, tr("Beamer {version} is available…").format(version=notice[0]))
+            _set_tray_title(self.header_item, tr("BackOS {version} is available…").format(version=notice[0]))
             self.header_item.set_callback(self.open_update)
         else:
-            _set_tray_title(self.header_item, tr("Beamer {version}").format(version=VERSION))
+            _set_tray_title(self.header_item, tr("BackOS {version}").format(version=VERSION))
             self.header_item.set_callback(None)
         self.control_window.show_update(found, manual=manual)
 
@@ -5255,6 +5907,23 @@ class TrayApp(rumps.App):
         button.setTarget_(self.click_handler)
         button.setAction_("clicked:")
         button.sendActionOn_(AppKit.NSEventMaskLeftMouseUp | AppKit.NSEventMaskRightMouseUp)
+        # WindowsOS: the capture item of its own, beside Beamer's. A failure here leaves Beamer as it was.
+        try:
+            import capture_mac
+            self.capture = capture_mac.Capture(self.logger, self.notify_user)
+        except Exception:
+            self.capture = None
+            self.logger.exception("capture: menu bar item not created")
+
+    def _open_capture(self):
+        """The capture shortcut, on the main thread (scheduled by the tap, never run in it)."""
+        capture = getattr(self, "capture", None)
+        if capture is None:
+            return
+        try:
+            capture.start()
+        except Exception:
+            self.logger.exception("capture: shortcut could not open it")
 
     def refresh_status(self, _timer):
         self.windows_input.sync(self.controller.cfg)
@@ -5279,8 +5948,31 @@ class TrayApp(rumps.App):
         _set_tray_title(self.pause_item, tr("Resume crossing") if controller.crossing_paused else tr("Pause crossing"))
         self._machine_items()
         self._profile_items()
+        self._clip_items()
         self._direction_items()
+        self._files_items()
         self._refresh_tray_state()
+
+    def _files_items(self):
+        """The progress line and Cancel transfer: shown only while a transfer moves bytes. Main thread
+        only (rumps item titles are AppKit); the caller is status_timer, which runs there."""
+        try:
+            text = file_bridge.menu_text(self.controller.files.progress())
+        except Exception:
+            self.logger.exception("file progress could not be read")
+            text = None
+        if text is not None:
+            _set_tray_title(self.files_item, pages.redact(text[0], self.controller.cfg.hide_addresses))
+            _set_tray_title(self.files_cancel_item, text[1])
+        self.files_item.hidden = self.files_cancel_item.hidden = text is None
+
+    def cancel_file_transfers(self, _sender=None):
+        """Cancel transfer: tells the peer, keeps partials as `.falhou`, deletes nothing."""
+        try:
+            self.controller.files.cancel()
+        except Exception:
+            self.logger.exception("file transfers could not be cancelled")
+        self._files_items()
 
     def _machine_items(self):
         """With more than one machine to send to, Send input to each of them in place of the one
@@ -5304,6 +5996,47 @@ class TrayApp(rumps.App):
             # rumps dims an item with no callback.
             item.set_callback((lambda _sender, ident=ident: self._send_to(ident)) if enabled else None)
         self.toggle_item.hidden = bool(keys)
+
+    def _clip_items(self):
+        """The Clipboard history submenu: hidden while the setting is off, otherwise the newest
+        copies (labels from core.clipboard_history.menu_rows), then Clear history. Sensitive copies
+        are never in the history. Rebuilt only when the rows change, so an open menu is left alone."""
+        history = clipboard_history.shared()
+        enabled = bool(history.enabled) and bool(getattr(self.controller.cfg, "clipboard_history", True))
+        rows = tuple(clipboard_history.menu_rows(history.entries())) if enabled else ()
+        key = (enabled, rows)
+        if key == self._clip_key:
+            return
+        self._clip_key = key
+        self.clip_item.hidden = not enabled
+        self.clip_item.clear()
+        if not enabled:
+            return
+        if not rows:
+            self.clip_item.add(_tray_item(tr("Nothing copied yet"), callback=None))
+            return
+        for index, label in rows:
+            child = _tray_item("clip-%d" % index, callback=lambda _sender, i=index: self._pick_clip(i))
+            self.clip_item.add(child)
+            _set_tray_title(child, label)
+        self.clip_item.add(rumps.separator)
+        self.clip_item.add(_tray_item(tr("Clear history"), callback=self._clear_clip))
+
+    def _pick_clip(self, index):
+        entry = clipboard_history.shared().pick(index)
+        if entry is None:
+            return
+        try:
+            # The raw module, as the PC does: the Observed wrapper would record it again as a peer copy,
+            # and clipboard_mac.set_contents marks the write as synced, so it is not sent back.
+            clipboard_mac.set_contents(entry.text, entry.data)
+        except Exception:
+            self.logger.exception("Could not put the history entry back on the clipboard")
+
+    def _clear_clip(self, _sender=None):
+        clipboard_history.shared().clear()
+        self._clip_key = None
+        self._clip_items()
 
     def _profile_items(self):
         settings = self.settings_store.current()
@@ -5338,7 +6071,7 @@ class TrayApp(rumps.App):
         "Moving input"), or home when it is already there."""
         controller = self.controller
         if not controller.input_ready:
-            self.notify_user("Beamer", tr("Grant both Mac permissions first."))
+            self.notify_user("BackOS", tr("Grant both Mac permissions first."))
             return
         if controller.redirecting and controller.owner.on == peer:
             controller.set_redirecting(False)
@@ -5444,7 +6177,7 @@ class TrayApp(rumps.App):
         except (SettingsError, OSError, KeyError) as exc:
             self.logger.warning("layout state not saved: %s", exc)
             # Translators: {error} is the system error message.
-            self.notify_user("Beamer", tr("Could not save the change: {error}").format(error=exc))
+            self.notify_user("BackOS", tr("Could not save the change: {error}").format(error=exc))
             self.control_window.panel.invalidate()
             self.control_window.peers_changed()
             return
@@ -5461,7 +6194,7 @@ class TrayApp(rumps.App):
         except SettingsError as exc:
             self.logger.warning("direction not saved: %s", exc)
             # Translators: {error} is the system error message.
-            self.notify_user("Beamer", tr("Could not save the change: {error}").format(error=exc))
+            self.notify_user("BackOS", tr("Could not save the change: {error}").format(error=exc))
             # Some machines may have been saved before this one failed, and a switch the person
             # flipped shows a state that is not saved: read it all again.
             self.control_window.panel.invalidate()
@@ -5494,7 +6227,7 @@ class TrayApp(rumps.App):
         # The controller first: the window's address fields read Hide addresses from it.
         self.controller.update_config(cfg)
         self.control_window._load(config_to_raw(cfg))
-        self.notify_user(tr("Configuration reloaded"), tr("Beamer is using the config on disk."))
+        self.notify_user(tr("Configuration reloaded"), tr("BackOS is using the config on disk."))
 
     def show_about(self, _sender):
         show_about_panel()
@@ -5725,7 +6458,7 @@ def parse_args(argv=None):
     parser.add_argument(
         "--config",
         default=None,
-        help="settings path; defaults to ~/Library/Application Support/Beamer/settings.json",
+        help="settings path; defaults to ~/Library/Application Support/WindowsOS/settings.json",
     )
     parser.add_argument("--hidden", action="store_true", help="start in the menu bar without opening the window")
     return parser.parse_args(argv)
@@ -5754,6 +6487,8 @@ def main(argv=None):
     theme.init_fonts()
     logger = configure_logging()
     crash_log.install(LOG_DIRECTORY, logger)
+    if pilha_mac.install(LOG_DIRECTORY, logger):
+        pilha_mac.iniciar_vigia(AppHelper.callLater, logger)
     # Which faces actually carried the window: the only way to tell the bundled copies failed to
     # register is to say what was used instead.
     logger.info("type: %s / %s", theme.sans(), theme.mono())

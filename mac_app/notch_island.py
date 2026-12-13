@@ -354,7 +354,8 @@ class NotchIsland:
             self.segments.append(bar)
         percent = Quartz.CATextLayer.layer()
         percent.setFrame_(((self.centre + 98.0 - 40.0, bar_top - 5.0), (40.0, 14.0)))
-        percent.setFont_(tokens.MONO_FAMILY)
+        # The system's monospaced digits (SF Mono); no bundled face.
+        percent.setFont_(AppKit.NSFont.monospacedSystemFontOfSize_weight_(10.0, AppKit.NSFontWeightMedium))
         percent.setFontSize_(10.0)
         percent.setForegroundColor_(_colour("ink"))
         percent.setAlignmentMode_(Quartz.kCAAlignmentRight)

@@ -12,6 +12,7 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])]
 
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication
 import app_config
 import kvm_bridge_win as kvm
@@ -48,8 +49,17 @@ class UpdateNoticeTest(unittest.TestCase):
         window = kvm.WindowsApplication(self.path)
         window.refresh_timer.stop()
         window.full_screen_timer.stop()
-        self.addCleanup(window.deleteLater)
+        self.addCleanup(self.dispose, window)
         return window
+
+    @staticmethod
+    def dispose(window):
+        # deleteLater alone waits for an event loop the suite never runs: each test left a whole
+        # WindowsApplication alive and a later app-wide setStyleSheet repolished them all
+        # (superlinear; 22 windows took test_nativo_glass past 90 s per test).
+        window.close()
+        window.deleteLater()
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
     def test_quiet_patch_is_available_on_updates_page_without_a_banner_or_tray_alert(self):
         quiet = updates.newer_release("1.5.10", {"tag_name": "v1.5.12"})
@@ -199,10 +209,11 @@ class UpdateNoticeTest(unittest.TestCase):
     def test_linux_start_checks_for_updates_without_waiting_for_a_toggle(self):
         events = []
         owner = SimpleNamespace(update_checker=SimpleNamespace(start=lambda: events.append("check")),
+                                _lock_all=SimpleNamespace(start=lambda: events.append("lock-all")),
                                 _listen=lambda: events.append("listen"))
         with patch.object(kvm.sys, "platform", "linux"), patch.object(kvm.sys, "frozen", False, create=True):
             kvm.WindowsApplication.start(owner)
-        self.assertEqual(events, ["check", "listen"])
+        self.assertEqual(events, ["check", "lock-all", "listen"])
 
     def test_unreadable_settings_do_not_block_opening_the_panel(self):
         self.window._on_update(FOUND)

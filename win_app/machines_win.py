@@ -28,7 +28,7 @@ from PySide6.QtWidgets import (
 import peers_view
 import theme
 import widgets
-from core import feature_flags, pairing, peerlist
+from core import feature_flags, pairing, peerlist, protocol
 
 KEEP_NOTE = "It stays paired on that machine until you remove this one there too."
 EMPTY = "No machines paired yet."
@@ -774,7 +774,7 @@ class PairingSheet(widgets.Module):
         self.heard_layout.setContentsMargins(0, 0, 0, 0)
         self.heard_layout.setSpacing(6)
         self.body.addLayout(self.heard_layout)
-        self.none_heard = widgets.label(tr("No other machine is showing a code yet."), "note", wrap=True)
+        self.none_heard = widgets.label(tr("No other machine heard on this network yet."), "note", wrap=True)
         self.body.addWidget(self.none_heard)
         self.group = QButtonGroup(self)
         self.group.setExclusive(True)
@@ -923,16 +923,19 @@ class PairingSheet(widgets.Module):
 
     # The requester half.
 
-    def set_machines(self, machines: list, shown: Callable[[str], str] = lambda text: text) -> None:
-        """What discovery hears: dicts with name, address, platform and pairing, and `pair_id` while a
-        code is up. Only a machine showing a code is worth choosing, but one that speaks the old exchange
-        is listed too, as Older Beamer, so it is not mistaken for missing. A machine heard on two
-        interfaces is two rows of one name, so where names are shared each row says its address, as
-        `shown` (the window's Hide addresses) lets it."""
-        listed = [item for item in machines if item.get("pair_id") or item.get("pairing") != pairing.PAIRING_V3]
+    def set_machines(self, machines: list, shown: Callable[[str], str] = lambda text: text,
+                     paired_ids: frozenset = frozenset(), own_id: Optional[bytes] = None) -> None:
+        """What discovery hears: dicts with name, address, platform and pairing, `pair_id` while a code
+        is up and, when the beacon carries it, `id`. Every machine heard is listed but this one, each
+        with its state: showing a code (the only one worth choosing), Older Beamer, Already paired (its
+        `id` is in `paired_ids`, the saved peers' machine ids as bytes) or Open pairing on it. A machine
+        heard on two interfaces is two rows of one name, so where names are shared each row says its
+        address, as `shown` (the window's Hide addresses) lets it."""
+        listed = [item for item in machines if own_id is None or protocol.read_id(item.get("id")) != own_id]
+        states = [self._row_state(item, paired_ids) for item in listed]
         wheres = [shown(item["address"]) if shared else "" for item, shared in zip(listed, peerlist.sharing_a_name(listed))]
-        key = tuple((pairing.discovery_endpoint(item), item["name"], item.get("platform"), item.get("pairing"), item.get("pair_id"), where)
-                    for item, where in zip(listed, wheres))
+        key = tuple((pairing.discovery_endpoint(item), item["name"], item.get("platform"), item.get("pairing"), item.get("pair_id"), where, state)
+                    for item, where, state in zip(listed, wheres, states))
         if key == self._listed:
             return
         self._listed = key
@@ -944,9 +947,8 @@ class PairingSheet(widgets.Module):
             button.hide()
             button.setParent(None)
             button.deleteLater()
-        for item, where in zip(listed, wheres):
-            version = item.get("pairing") == pairing.PAIRING_V3
-            parts = (item["name"], peers_view.platform_name(item), where, "showing a code" if version else OLDER)
+        for item, where, state in zip(listed, wheres, states):
+            parts = (item["name"], peers_view.platform_name(item), where, self.STATE_TEXT[state]())
             text = "  ·  ".join(part for part in parts if part)
             button = widgets.ElidingButton(text)
             button.setProperty("vernier", "choice")
@@ -954,6 +956,8 @@ class PairingSheet(widgets.Module):
             button.set_elision_suffix("  ·  " + "  ·  ".join(part for part in parts[1:] if part))
             button.setCheckable(True)
             button.setMinimumHeight(widgets.MIN_TARGET)
+            button.setEnabled(state in ("code", "older"))
+            button.setProperty("state", state)
             # A list of machines reads down its left edge; the theme centres a choice.
             button.setStyleSheet("text-align: left; padding-left: 12px;")
             button.setProperty("address", item["address"])
@@ -968,6 +972,22 @@ class PairingSheet(widgets.Module):
             self._on_pick(None)
         self.none_heard.setVisible(not listed)
         self._refresh_pair_button()
+
+    STATE_TEXT = {
+        "code": lambda: tr("showing a code"),
+        "older": lambda: tr("Older BackOS"),
+        "paired": lambda: tr("Already paired"),
+        "closed": lambda: tr("Open pairing on it"),
+    }
+
+    @staticmethod
+    def _row_state(item: dict, paired_ids: frozenset) -> str:
+        ident = protocol.read_id(item.get("id"))
+        if ident is not None and ident in paired_ids:
+            return "paired"
+        if item.get("pairing") != pairing.PAIRING_V3:
+            return "older"
+        return "code" if item.get("pair_id") else "closed"
 
     def chosen_machine(self) -> Optional[dict]:
         for button in self.group.buttons():

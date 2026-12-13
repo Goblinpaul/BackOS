@@ -12,7 +12,7 @@ from unittest import mock
 
 try:
     from PySide6.QtTest import QTest
-    from PySide6.QtCore import Qt
+    from PySide6.QtCore import Qt, QEvent
     from PySide6.QtWidgets import QApplication
 
     import kvm_bridge_win
@@ -49,6 +49,12 @@ class SameOnBothTest(unittest.TestCase):
             "host": "192.168.1.20", "port": harness.free_port(), "auth_token": "synthetic", "paired_with": "MacBook Pro",
             "mac_host": "192.168.1.10", "mac_return_edge": "left", "edge_glow": True,
         }))
+        # No page here reads the firewall; a real PowerShell per window cost seconds and,
+        # under load, outlived the test (thread still running at teardown).
+        status = kvm_bridge_win.firewall_win.FirewallStatus(24820, True, False, (), (), True, (), False)
+        patcher = mock.patch.object(kvm_bridge_win.firewall_win, "status", return_value=status)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.window = kvm_bridge_win.WindowsApplication(self.path)
         self.sent = []
         self.peers = {harness.B: {"settings"}, harness.C: {"settings"}}
@@ -59,6 +65,9 @@ class SameOnBothTest(unittest.TestCase):
     def tearDown(self):
         self.window.server.stop()
         self.window.deleteLater()
+        # deleteLater alone never ran: every window stayed alive and its Sidebar kept an
+        # application-wide event filter, so each test slowed every later one.
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
     def pair_peer(self, peer: str) -> None:
         settings = app_config.load_settings(self.path)

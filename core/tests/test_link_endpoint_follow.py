@@ -4,7 +4,7 @@ import socket
 import threading
 import unittest
 
-from core import pairing, peerlist
+from core import pairing, peerlist, protocol
 from core.tests.responder_harness import B, C, HERE, TOKENS, Machine, entry, wait_for
 from core.tests.test_link import FakeClock, Side
 
@@ -163,6 +163,93 @@ class EndpointFollowTests(unittest.TestCase):
                 link.follow([{"name": "Far", "address": "127.0.0.1", "port": port}])
                 self.assertIsNone(link._try_host)
                 self.assertIsNone(link._followed_at)
+
+    def test_pinned_and_legacy_entries_follow_only_a_beacon_with_their_own_id(self):
+        side, clock = Side(None), FakeClock()
+        link = self.link(side, clock=clock)
+        own = side.peer()["id"]
+        stranger = protocol.id_text(C)
+        clock.now += 11
+        for pinned in (True, None):
+            if pinned is None:
+                side.peer().pop("host_pinned", None)
+            else:
+                side.peer()["host_pinned"] = pinned
+            with self.subTest(pinned=pinned):
+                # Same name, no id, or another machine's id: never.
+                for beacon in ({"name": "Far"}, {"name": "Far", "id": stranger}, {"id": None, "name": "Far"}):
+                    link.follow([{"address": "127.0.0.9", "port": 41001, **beacon}])
+                    self.assertIsNone(link._try_host)
+                    self.assertIsNone(link._followed_at)
+                # The entry's own id, at any address and under any name.
+                link.follow([{"name": "Renamed", "id": own, "address": "127.0.0.9", "port": 41001}])
+                self.assertEqual((link._try_host, link._try_port, link._try_by_id), ("127.0.0.9", 41001, True))
+                link._try_host = link._try_port = link._followed_at = None
+                link._try_by_id = False
+
+    def test_pinned_entry_without_an_id_never_follows(self):
+        side, clock = Side(None), FakeClock()
+        link = self.link(side, clock=clock)
+        side.peer().update(host_pinned=True, id="")
+        clock.now += 11
+        link.follow([{"name": "Far", "id": "", "address": "127.0.0.9", "port": 41001}])
+        self.assertIsNone(link._try_host)
+
+    def test_unpinned_entry_still_follows_by_name_and_a_different_id_excludes(self):
+        side, clock = Side(None), FakeClock()
+        side.peer()["host_pinned"] = False
+        link = self.link(side, clock=clock)
+        clock.now += 11
+        link.follow([{"name": "Far", "id": protocol.id_text(C), "address": "127.0.0.9", "port": 41001}])
+        self.assertIsNone(link._try_host)
+        link.follow([{"name": "Far", "address": "127.0.0.9", "port": 41001}])
+        self.assertEqual((link._try_host, link._try_by_id), ("127.0.0.9", False))
+
+    def test_pinned_peer_that_changed_address_is_found_by_id_and_saved_after_authenticating(self):
+        machine = self.machine()
+        side, clock = Side(machine), FakeClock()
+        side.peer().update(host="127.0.0.2", host_pinned=True)
+        attempted = []
+
+        def factory(endpoint, timeout=None):
+            attempted.append(endpoint)
+            if endpoint[0] == "127.0.0.2":
+                raise OSError("synthetic old address gone")
+            return socket.create_connection(endpoint, timeout=timeout)
+
+        link = self.link(side, clock=clock, socket_factory=factory)
+        link.start()
+        self.assertTrue(wait_for(lambda: attempted))
+        clock.now += 11
+        link.follow([{"name": "Far", "address": "127.0.0.1", "port": machine.port}])
+        self.assertEqual(side.peer()["host"], "127.0.0.2", "a name alone does not move a pinned entry")
+        self.assertFalse(link.live())
+        link.follow([{"name": "Far", "id": side.peer()["id"], "address": "127.0.0.1", "port": machine.port}])
+        self.assertTrue(wait_for(link.live), side.states)
+        self.assertEqual((side.peer()["host"], side.peer()["port"]), ("127.0.0.1", machine.port))
+        self.assertIs(side.peer()["host_pinned"], True)
+
+    def test_an_unauthenticated_id_beacon_never_changes_a_pinned_entry(self):
+        wrong = self.machine(token=TOKENS[C], own=C)
+        side, clock = Side(None), FakeClock()
+        side.peer().update(host="127.0.0.2", port=24820, host_pinned=True)
+        saved = dict(side.peer())
+        attempted = []
+
+        def factory(endpoint, timeout=None):
+            attempted.append(endpoint)
+            if endpoint[1] != wrong.port:
+                raise OSError("synthetic old address gone")
+            return socket.create_connection(endpoint, timeout=timeout)
+
+        link = self.link(side, clock=clock, socket_factory=factory)
+        link.start()
+        self.assertTrue(wait_for(lambda: attempted))
+        clock.now += 11
+        link.follow([{"id": side.peer()["id"], "address": "127.0.0.1", "port": wrong.port}])
+        self.assertTrue(wait_for(lambda: ("127.0.0.1", wrong.port) in attempted))
+        self.assertFalse(wait_for(link.live, 1.0))
+        self.assertEqual(side.peer(), saved)
 
     def test_missing_beacon_port_uses_saved_port_after_authentication(self):
         machine = self.machine()

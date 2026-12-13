@@ -28,6 +28,7 @@ import time
 from typing import Callable, Optional
 
 from core import ignored
+from core.clipboard_history import write_contents
 from core import keytable
 from core import owner as owner_module
 from core import peerlist
@@ -247,8 +248,12 @@ class LinkSender:
         self.arrangement_callback: Optional[Callable] = None
         self.settings_callback: Optional[Callable] = None
         self.identify_callback: Optional[Callable] = None
+        self.lock_callback: Optional[Callable] = None
+        self.file_callback: Optional[Callable] = None  # Fase 4: wos_file_* from the link this PC opened
+        self.files_offer: Optional[Callable] = None    # Fase 4: called with the peer when the clipboard is synced to it
         self.paired_callback: Optional[Callable] = None
         self.link_callback: Optional[Callable[[bytes, bool], None]] = None
+        self.windows_callback: Optional[Callable] = None  # front 09: windows_ask / windows (no cap)
 
         self.links = links(self) if links is not None else _default_links(self)
 
@@ -953,7 +958,7 @@ class LinkSender:
                     peer,
                     on_captured=lambda: self._go(peer, edge, offset, display, side),
                     on_failed=lambda: self._alert(tr(
-                        "Cannot switch — the desktop did not let Beamer send input to {name}"
+                        "Cannot switch — the desktop did not let BackOS send input to {name}"
                     ).format(name=self._name(peer))),
                 ):
                     return True
@@ -1055,7 +1060,7 @@ class LinkSender:
             read = protocol.read_clipboard(message)
             if read is not None:
                 # Rebuilt from what was read: the owner sends it on to the machine input is on.
-                clean = protocol.clipboard_msg(read["text"], read["image"])
+                clean = protocol.clipboard_msg(read["text"], read["image"], sensivel=read.get("sensivel") is True)
                 with self._lock:
                     actions = self._owner.clipboard_arrived(peer, began_at if began_at is not None else self._clock(), clean)
                     self._queue(actions)
@@ -1071,6 +1076,15 @@ class LinkSender:
             labels = protocol.read_identify_screens(message)
             if labels is not None and self.identify_callback is not None and "identify_screens" in self.links.caps(peer):
                 self._call(self.identify_callback, peer, labels)
+        elif kind == protocol.MSG_LOCK:
+            if protocol.read_lock(message) and self.lock_callback is not None and "lock" in self.links.caps(peer):
+                self._call(self.lock_callback, peer)
+        elif isinstance(kind, str) and kind.startswith("wos_file_"):
+            if self.file_callback is not None and "wos_files" in self.links.caps(peer):
+                self._call(self.file_callback, peer, message)
+        elif kind in (protocol.MSG_WINDOWS_ASK, protocol.MSG_WINDOWS):
+            if self.windows_callback is not None:
+                self._call(self.windows_callback, peer, message)
         elif kind == protocol.MSG_PAIRED:
             read = protocol.read_paired(message)
             if read is not None and self.paired_callback is not None:
@@ -1282,6 +1296,10 @@ class LinkSender:
                     break
         finally:
             if sent is False:
+                # Never silent: a change during the read, a visit that ended or a failed read all
+                # end here, and the owner sends it again on the next change (section 5).
+                LOGGER.info("The clipboard was not sent to %s (it changed, the visit ended or it could not be read)",
+                            self._name(peer))
                 with self._lock:
                     self._owner.clipboard_failed(peer)
         while True:
@@ -1453,6 +1471,8 @@ class LinkSender:
         with self._clip_lock:
             if self._clip_wait.get(peer) is not waiting:
                 return False
+        if self.files_offer is not None:
+            self._call(self.files_offer, peer)
         caps = self.links.caps(peer)
         if text and len(text.encode("utf-8")) > protocol.CLIPBOARD_MAX_BYTES:
             LOGGER.warning("Local clipboard text is too large; skipping the text")
@@ -1466,7 +1486,17 @@ class LinkSender:
             image = None
         if not text and image is None:
             return None
-        return self.links.post(peer, protocol.clipboard_msg(text or None, image))
+        sensivel = False
+        check = getattr(clipboard, "last_read_sensitive", None)
+        if callable(check):
+            try:
+                sensivel = check() is True
+            except Exception:
+                sensivel = False
+        posted = self.links.post(peer, protocol.clipboard_msg(text or None, image, sensivel=sensivel))
+        if posted:
+            LOGGER.info("Clipboard sent to %s (%s)", self._name(peer), protocol.clipboard_summary(text, image))
+        return posted
 
     def _set_clipboard(self, message: dict) -> None:
         read = protocol.read_clipboard(message)
@@ -1480,7 +1510,7 @@ class LinkSender:
                 if started_stamp is None or self._clipboard_stamp_now() != started_stamp:
                     break
             try:
-                written = clipboard.set_contents(read["text"], read["image"])
+                written = write_contents(clipboard, read["text"], read["image"], sensivel=read.get("sensivel") is True)
             except Exception:
                 written = False
                 if attempt == 2:
@@ -1490,6 +1520,7 @@ class LinkSender:
                 with self._lock:
                     self._clipboard_stamp = stamp
                     self._clipboard_written_stamp = stamp
+                LOGGER.info("Clipboard from a peer set here (%s)", protocol.clipboard_summary(read["text"], read["image"]))
                 return
         LOGGER.warning("Failed to set the local clipboard from an inbound message")
         with self._lock:
@@ -1713,7 +1744,7 @@ class LinkSender:
         if self.on_alert is None:
             return
         try:
-            self.on_alert("Beamer", message)
+            self.on_alert("BackOS", message)
         except Exception:
             LOGGER.exception("Alert callback failed")
 
@@ -1911,6 +1942,11 @@ class LinkSet:
         link = self._links.get(key)
         return link.status if link is not None else ""
 
+    def locked(self, key) -> bool:
+        """Whether the machine at `key` told us, in its last ACK, that its screen is locked."""
+        link = self._links.get(key)
+        return bool(link is not None and link.peer_locked)
+
     def kind(self, key) -> str:
         """What the link to the entry at `key` last reported (core.link's kinds), "" when none is dialled."""
         link = self._links.get(key)
@@ -1921,6 +1957,15 @@ class LinkSet:
             links = list(self._links.values())
         for link in links:
             link.follow(machines)
+
+    def wake(self) -> None:
+        """The PC woke from sleep (redesign 07): every link dials at once, its backoff back at 2 s."""
+        with self._lock:
+            links = list(self._links.values())
+        for link in links:
+            wake_now = getattr(link, "wake_now", None)
+            if wake_now is not None:
+                wake_now()
 
     def _state(self, link, up, text) -> None:
         if not up:

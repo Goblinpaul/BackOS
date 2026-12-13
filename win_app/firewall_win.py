@@ -20,18 +20,18 @@ from core.i18n import tr
 
 LOGGER = logging.getLogger(__name__)
 
-RULE_NAME = "Beamer Receiver (TCP-In)"
+RULE_NAME = "WindowsOS Receiver (TCP-In)"
 # The pairing beacon's UDP port, written alongside the TCP rule by repair() and the installer.
 # It is judged separately from the TCP rule because the two fail differently: without TCP no
 # other machine can reach Beamer at all, while without UDP everything works except that a new
 # machine never sees this PC in its list and this PC never hears theirs -- and an install that
 # predates the pairing rule has the first and not the second, so reporting only the TCP rule
 # tells that user everything is fine.
-PAIRING_RULE_NAME = "Beamer Pairing (UDP-In)"
+PAIRING_RULE_NAME = "WindowsOS Pairing (UDP-In)"
 PAIRING_PORT = protocol.PAIRING_PORT
 # Pairing version 3 also hosts the pairing exchange over TCP on the same number while a code is
 # on screen. Judged on its own: without it another machine still finds this PC, then fails to finish pairing.
-PAIRING_TCP_RULE_NAME = "Beamer Pairing (TCP-In)"
+PAIRING_TCP_RULE_NAME = "WindowsOS Pairing (TCP-In)"
 _IS_WINDOWS = sys.platform == "win32"
 
 
@@ -199,28 +199,28 @@ def advise(status: FirewallStatus) -> Advice:
     pairing_tcp = status.pairing_tcp_allowed and status.pairing_tcp_covered
     if status.error:
         if status.error == "permission-denied" and not status.elevated:
-            sentence = tr("Beamer cannot check Windows Firewall without administrator permission; run the Beamer installer again to repair its rules.")
+            sentence = tr("BackOS cannot check Windows Firewall without administrator permission; run the BackOS installer again to repair its rules.")
         else:
-            sentence = tr("Beamer could not check Windows Firewall. Check again; if the problem continues, run the Beamer installer again to repair its rules.")
+            sentence = tr("BackOS could not check Windows Firewall. Check again; if the problem continues, run the BackOS installer again to repair its rules.")
         return Advice(sentence, tr("Check again"), "check")
     if status.blocked:
         return Advice(
-            tr("Windows Firewall has a block rule affecting Beamer's input or pairing traffic; ask your administrator "
-               "to review Beamer's inbound block rules in Windows Firewall."),
+            tr("Windows Firewall has a block rule affecting BackOS's input or pairing traffic; ask your administrator "
+               "to review BackOS's inbound block rules in Windows Firewall."),
             tr("Check again"), "check",
         )
     healthy = status.allowed and status.covered and pairing_udp and pairing_tcp
     if healthy:
         where = tr("this private network") if "Private" in status.lan_profiles else tr("this network")
         return Advice(
-            tr("Windows Firewall lets your other machines reach Beamer on port {port} on {where}, and lets a new machine "
+            tr("Windows Firewall lets your other machines reach BackOS on port {port} on {where}, and lets a new machine "
             "discover this PC.").format(port=port, where=where),
             tr("Check again"),
             "check",
         )
     if "DomainAuthenticated" in status.lan_profiles:
         return Advice(
-            tr("This managed network needs Windows Firewall rules for Beamer; ask your administrator to allow its receiver "
+            tr("This managed network needs Windows Firewall rules for BackOS; ask your administrator to allow its receiver "
                "on TCP {port} and pairing on UDP and TCP {pairing_port} for the Domain profile.").format(
                    port=port, pairing_port=PAIRING_PORT),
             tr("Check again"), "check",
@@ -228,9 +228,9 @@ def advise(status: FirewallStatus) -> Advice:
     if status.allowed and status.public_interfaces:
         sentence = tr("Windows treats this network as public; if you trust it, change its network profile to Private in Windows Settings.")
     else:
-        sentence = tr("Beamer's firewall rules need attention; run the Beamer installer again to repair them for private networks.")
+        sentence = tr("BackOS's firewall rules need attention; run the BackOS installer again to repair them for private networks.")
         if port != protocol.DEFAULT_PORT:
-            sentence = tr("Beamer uses custom port {port}; ask your administrator to allow that port for Beamer on trusted networks.").format(port=port)
+            sentence = tr("BackOS uses custom port {port}; ask your administrator to allow that port for BackOS on trusted networks.").format(port=port)
     return Advice(sentence, tr("Check again"), "check")
 
 

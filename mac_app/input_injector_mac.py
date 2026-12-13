@@ -20,6 +20,7 @@ on a machine without it.
 import ctypes
 import functools
 import logging
+import os
 import sys
 import threading
 import time
@@ -27,6 +28,7 @@ import unicodedata
 from typing import Dict, List, Optional, Set, Tuple
 
 import keyboard_layout
+import pointer_hide
 from key_codes import KEY_NAME_TO_CODE, US_KEY_CODES
 
 try:
@@ -125,6 +127,132 @@ _KEYPAD_CODES = {code for name, code in KEY_NAME_TO_CODE.items() if name.startsw
 _FN_CODES = _ARROW_CODES | {KEY_NAME_TO_CODE[name] for name in ("home", "end", "page_up", "page_down", "delete")}
 _FN_CODES |= {KEY_NAME_TO_CODE[f"f{number}"] for number in range(1, 21)}
 
+# Caps Lock is a lock, not a held modifier. A posted Caps Lock key event never flips the Mac's own
+# lock, and keeping AlphaShift only while the PC's key was down made the PC's Caps Lock a no-op
+# here: the PC swallows that press, keeps sending small letters, and expects this side to latch.
+CAPS_LOCK_KEY_CODE = 0x39
+_IOHID_CAPS_LOCK_STATE = 1  # kIOHIDCapsLockState
+_IOHID_PARAM_CONNECT_TYPE = 1  # kIOHIDParamConnectType
+
+
+class CapsLockLatch:
+    """The Caps Lock state injected keys type under. `read_system` gives the Mac's real lock (None
+    when it cannot be read) and `write_system(on)` sets it, returning whether it took. A press flips
+    the lock once, however long the key is held; until the real lock agrees, the state written is
+    the one keys use, so a failed or slow write still capitalises, and once it agrees the real lock
+    leads again, so the Mac's own Caps Lock key counts too."""
+
+    def __init__(self, read_system, write_system):
+        self._read = read_system
+        self._write = write_system
+        self._expected: Optional[bool] = None
+        self._key_down = False
+
+    def _system(self) -> Optional[bool]:
+        try:
+            value = self._read()
+        except Exception:
+            return None
+        return None if value is None else bool(value)
+
+    def is_on(self) -> bool:
+        system = self._system()
+        if self._expected is None:
+            return bool(system)
+        if system == self._expected:
+            self._expected = None
+            return system
+        return self._expected
+
+    def press(self, down: bool) -> Optional[bool]:
+        """The new lock state on a first press; None for a repeat or a release."""
+        if not down:
+            self._key_down = False
+            return None
+        if self._key_down:
+            return None
+        self._key_down = True
+        on = not self.is_on()
+        try:
+            self._write(on)
+        except Exception:
+            LOGGER.exception("Could not set Caps Lock on this Mac")
+        self._expected = on
+        return on
+
+    def release(self) -> None:
+        self._key_down = False
+
+
+class _IOHIDCapsLock:
+    """The Mac's real Caps Lock through IOKit's IOHIDSystem, opened on first use. Unavailable
+    (another platform, or a fake Quartz in a test) reads None and writes nothing."""
+
+    def __init__(self) -> None:
+        self._iokit = None
+        self._connect: Optional[int] = None
+        self._failed = False
+
+    def _open(self) -> Optional[int]:
+        if self._connect is not None or self._failed:
+            return self._connect
+        try:
+            if sys.platform != "darwin":
+                raise OSError("IOKit is only available on macOS")
+            iokit = ctypes.CDLL("/System/Library/Frameworks/IOKit.framework/IOKit")
+            libsystem = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+            iokit.IOServiceMatching.restype = ctypes.c_void_p
+            iokit.IOServiceMatching.argtypes = [ctypes.c_char_p]
+            iokit.IOServiceGetMatchingService.restype = ctypes.c_uint32
+            iokit.IOServiceGetMatchingService.argtypes = [ctypes.c_uint32, ctypes.c_void_p]
+            iokit.IOServiceOpen.restype = ctypes.c_int
+            iokit.IOServiceOpen.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+                                            ctypes.POINTER(ctypes.c_uint32)]
+            iokit.IOObjectRelease.restype = ctypes.c_int
+            iokit.IOObjectRelease.argtypes = [ctypes.c_uint32]
+            iokit.IOHIDGetModifierLockState.restype = ctypes.c_int
+            iokit.IOHIDGetModifierLockState.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.POINTER(ctypes.c_bool)]
+            iokit.IOHIDSetModifierLockState.restype = ctypes.c_int
+            iokit.IOHIDSetModifierLockState.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_bool]
+            service = iokit.IOServiceGetMatchingService(0, iokit.IOServiceMatching(b"IOHIDSystem"))
+            if not service:
+                raise OSError("IOHIDSystem not found")
+            task = ctypes.c_uint32.in_dll(libsystem, "mach_task_self_").value
+            connect = ctypes.c_uint32(0)
+            result = iokit.IOServiceOpen(service, task, _IOHID_PARAM_CONNECT_TYPE, ctypes.byref(connect))
+            iokit.IOObjectRelease(service)
+            if result != 0:
+                raise OSError(f"IOServiceOpen(IOHIDSystem) returned {result:#x}")
+            self._iokit, self._connect = iokit, connect.value
+        except Exception as exc:
+            self._failed = True
+            LOGGER.warning("Caps Lock from the peer stays in Beamer only: %s", exc)
+        return self._connect
+
+    def read(self) -> Optional[bool]:
+        if Quartz is None or Quartz is not _HID_QUARTZ:
+            return None
+        connect = self._open()
+        if connect is None:
+            return None
+        state = ctypes.c_bool(False)
+        if self._iokit.IOHIDGetModifierLockState(connect, _IOHID_CAPS_LOCK_STATE, ctypes.byref(state)) != 0:
+            return None
+        return bool(state.value)
+
+    def write(self, on: bool) -> bool:
+        if Quartz is None or Quartz is not _HID_QUARTZ:
+            return False
+        connect = self._open()
+        if connect is None:
+            return False
+        result = self._iokit.IOHIDSetModifierLockState(connect, _IOHID_CAPS_LOCK_STATE, bool(on))
+        if result != 0:
+            LOGGER.warning("IOHIDSetModifierLockState returned %#x", result)
+            return False
+        return True
+
+
 _mods_down: Set[str] = set()
 _held_codes: Dict[str, int] = {}
 _keys_down: Set[str] = set()
@@ -140,6 +268,8 @@ _scroll_remainders: Dict[str, List[float]] = {"line": [0.0, 0.0], "pixel": [0.0,
 # otherwise press a key that nothing then remembers to release.
 _state_lock = threading.RLock()
 _HID_QUARTZ = Quartz
+_system_caps_lock = _IOHIDCapsLock()
+_caps_lock = CapsLockLatch(_system_caps_lock.read, _system_caps_lock.write)
 _power_api = None
 _power_assertion_id = ctypes.c_uint32(0)
 _power_last_activity = float("-inf")
@@ -349,6 +479,27 @@ def _inject_shortcut(modifier: str, key: str) -> None:
         _post(event)
 
 
+def caps_lock_flag() -> int:
+    """AlphaShift while Caps Lock is on, for a key posted by its code: a fresh CGEvent's flags are
+    only what is set on it, so without this a small letter stays small with the lock on."""
+    return _require().kCGEventFlagMaskAlphaShift if _caps_lock.is_on() else 0
+
+
+def _inject_caps_lock(down: bool) -> None:
+    """One flagsChanged per toggle, as the Mac's own Caps Lock key makes; a repeat or the release
+    posts nothing, and the lock itself is set through IOKit by the latch."""
+    quartz = _require()
+    on = _caps_lock.press(down)
+    if on is None:
+        return
+    event = quartz.CGEventCreateKeyboardEvent(None, CAPS_LOCK_KEY_CODE, True)
+    if event is None:
+        raise RuntimeError("CGEventCreateKeyboardEvent failed for 'caps_lock'")
+    quartz.CGEventSetType(event, quartz.kCGEventFlagsChanged)
+    quartz.CGEventSetFlags(event, current_flags(_mods_down) | (quartz.kCGEventFlagMaskAlphaShift if on else 0))
+    _post(event)
+
+
 @_locked
 def inject_key(name: str, down: bool, us: Optional[str] = None) -> None:
     quartz = _require()
@@ -367,6 +518,9 @@ def inject_key(name: str, down: bool, us: Optional[str] = None) -> None:
         return
     if lowered == "dictation":
         name = lowered = "f5"
+    if lowered == "caps_lock":
+        _inject_caps_lock(bool(down))
+        return
     plan = plan_key_event(name, down, _mods_down, _held_codes, us)
     if plan is None:
         return
@@ -378,7 +532,7 @@ def inject_key(name: str, down: bool, us: Optional[str] = None) -> None:
     quartz.CGEventSetIntegerValueField(event, quartz.kCGKeyboardEventAutorepeat,
                                      int(down and name in _keys_down))
     if text is None:
-        quartz.CGEventSetFlags(event, current_flags(_mods_down) | key_flags(key_code))
+        quartz.CGEventSetFlags(event, current_flags(_mods_down) | key_flags(key_code) | caps_lock_flag())
     else:
         quartz.CGEventKeyboardSetUnicodeString(event, len(text), text)
         # Flags are deliberately cleared: the string says what to type, and
@@ -516,12 +670,50 @@ def _mouse_event(event_name: str, x: int, y: int, button_name: Optional[str]):
     return event
 
 
+_MOVE_PROBE = {"target": None, "at": 0.0, "kind": None, "streak": 0}
+# Desligada desde 17/11 (volta 1, M0a). Religar: BEAMER_SONDA_MOV=1 no ambiente do app.
+_MOVE_PROBE_ON = os.environ.get("BEAMER_SONDA_MOV") == "1"
+
+
+def _probe_move(before, target, dx, dy, monitors) -> None:
+    """Diagnostic (WindowsOS «colado»): logs streaks where the pointer is not where the last
+    injected move put it ("miss") or where a nonzero move is clamped in place ("clamp")."""
+    now = time.monotonic()
+    probe = _MOVE_PROBE
+    kind = None
+    if probe["target"] is not None and now - probe["at"] < 0.5 and tuple(before) != tuple(probe["target"]):
+        kind = "miss"
+    elif (dx or dy) and tuple(target) == tuple(before):
+        kind = "clamp"
+    if kind is not None:
+        if kind != probe["kind"]:
+            probe["streak"] = 0
+        probe["streak"] += 1
+        if probe["streak"] == 1 or probe["streak"] % 50 == 0:
+            LOGGER.info("sonda-mov %s #%d before %s last_target %s delta %s,%s target %s displays %s",
+                        kind, probe["streak"], before, probe["target"], dx, dy, target,
+                        [(m.x, m.y, m.right, m.bottom) for m in (monitors or [])])
+    elif probe["kind"] is not None:
+        LOGGER.info("sonda-mov fim %s depois de %d", probe["kind"], probe["streak"])
+        probe["streak"] = 0
+    probe["kind"] = kind
+    probe["target"] = tuple(target)
+    probe["at"] = now
+
+
 def inject_mouse_move(dx: int, dy: int) -> None:
     import desktop_mac
 
     quartz = _require()
     x, y = desktop_mac.cursor_position()
-    x, y = clamp_to_displays(x + int(dx), y + int(dy), desktop_mac.monitors())
+    before = (x, y)
+    monitors = desktop_mac.monitors()
+    x, y = clamp_to_displays(x + int(dx), y + int(dy), monitors)
+    if _MOVE_PROBE_ON:
+        try:
+            _probe_move(before, (x, y), int(dx), int(dy), monitors)
+        except Exception:
+            LOGGER.exception("sonda-mov falhou")
     held = _held_button()
     event = _mouse_event(MOVE_EVENTS[held], x, y, None if held is None else BUTTON_EVENTS[held][2])
     # The deltas as well as the point: anything reading raw mouse movement --
@@ -529,6 +721,12 @@ def inject_mouse_move(dx: int, dy: int) -> None:
     quartz.CGEventSetIntegerValueField(event, quartz.kCGMouseEventDeltaX, int(dx))
     quartz.CGEventSetIntegerValueField(event, quartz.kCGMouseEventDeltaY, int(dy))
     _post(event)
+    # A posted move does not always bring back a pointer the system hid; the real window server only.
+    if quartz is _HID_QUARTZ:
+        try:
+            pointer_hide.reveal_if_hidden(quartz, LOGGER)
+        except Exception:
+            LOGGER.exception("could not check whether the driven pointer is hidden")
 
 
 @_locked
@@ -637,6 +835,7 @@ def release_all() -> None:
         except Exception:
             LOGGER.exception("Could not release the %s mouse button", button)
     _mods_down.clear()
+    _caps_lock.release()
     _held_codes.clear()
     _keys_down.clear()
     _buttons_down.clear()

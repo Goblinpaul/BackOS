@@ -1,0 +1,6346 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Beamer\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Beamer-Status: draft, awaiting check\n"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Rectangle"
+msgstr "사각형"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Ellipse"
+msgstr "타원"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Line"
+msgstr "선"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Arrow"
+msgstr "화살표"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pen"
+msgstr "펜"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pixelate"
+msgstr "모자이크"
+
+#: core/annotation.py mac_app/capture_mac.py mac_app/timeline_mac.py win_app/screenshot_win.py
+msgid "Text"
+msgstr "텍스트"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Eyedropper"
+msgstr "스포이트"
+
+#: core/annotation.py mac_app/annotate_mac.py win_app/nativo/settings_window.py
+msgid "Red"
+msgstr "빨강"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Orange"
+msgstr "주황"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Yellow"
+msgstr "노랑"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Green"
+msgstr "초록"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Cyan"
+msgstr "청록"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Blue"
+msgstr "파랑"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Purple"
+msgstr "보라"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Pink"
+msgstr "분홍"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Black"
+msgstr "검정"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py
+msgid "White"
+msgstr "화이트"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thin"
+msgstr "얇게"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py mac_app/pages.py
+msgid "Medium"
+msgstr "보통"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thick"
+msgstr "굵게"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Light"
+msgstr "라이트"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Mono"
+msgstr "모노"
+
+#: core/effects.py
+msgid "Bright"
+msgstr "밝게"
+
+#: core/effects.py mac_app/pages.py
+msgid "Quiet"
+msgstr "차분하게"
+
+#: core/effects.py mac_app/pages.py
+msgid "Showpiece"
+msgstr "쇼피스"
+
+#: core/effects.py mac_app/pages.py
+msgid "Ring"
+msgstr "링"
+
+#: core/effects.py
+msgid "A ring in the chosen colours closes onto the pointer."
+msgstr "선택한 색상의 링이 포인터 쪽으로 좁혀져요."
+
+#: core/effects.py
+msgid "Membrane"
+msgstr "멤브레인"
+
+#: core/effects.py
+msgid "Sparks"
+msgstr "스파크"
+
+#: core/effects.py
+msgid "Instrument"
+msgstr "인스트루먼트"
+
+#: core/effects.py
+msgid "Folio"
+msgstr "폴리오"
+
+#: core/effects.py
+msgid "Selvedge"
+msgstr "셀비지"
+
+#: core/effects.py
+msgid "Ink"
+msgstr "잉크"
+
+#: core/effects.py
+msgid "Warp"
+msgstr "워프"
+
+#: core/effects.py
+msgid "Silver"
+msgstr "실버"
+
+#: core/effects.py
+msgid "Graphite"
+msgstr "그래파이트"
+
+#: core/effects.py
+msgid "Warm grey"
+msgstr "웜 그레이"
+
+#: core/effects.py
+msgid "Citron"
+msgstr "시트론"
+
+#: core/effects.py
+msgid "Laser"
+msgstr "레이저"
+
+#: core/effects.py
+msgid "Electric"
+msgstr "일렉트릭"
+
+#: core/effects.py
+msgid "Fuchsia"
+msgstr "푸크시아"
+
+#: core/effects.py
+msgid "Ultraviolet"
+msgstr "울트라바이올렛"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Glow"
+msgstr "글로우"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A band of light that deepens the harder you push."
+msgstr "세게 밀수록 짙어지는 빛의 띠예요."
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Beam"
+msgstr "빔"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A thin line with a comet of light running along it."
+msgstr "가는 선 위로 빛의 혜성이 흘러가요."
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Aperture"
+msgstr "조리개"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A fine lens of light opens under pressure and closes softly behind the arriving pointer."
+msgstr "누르면 가느다란 빛의 렌즈가 열리고, 포인터가 도착하면 부드럽게 닫혀요."
+
+#: core/effects.py
+msgid "Short"
+msgstr "짧게"
+
+#: core/effects.py
+msgid "Normal"
+msgstr "보통"
+
+#: core/effects.py
+msgid "Long"
+msgstr "길게"
+
+#: core/effects.py
+msgid "Small"
+msgstr "작게"
+
+#: core/effects.py
+msgid "Large"
+msgstr "크게"
+
+#: core/effects.py
+msgid "Match display"
+msgstr "디스플레이에 맞춤"
+
+#: core/effects.py
+msgid "Half"
+msgstr "절반"
+
+#: core/effects.py
+msgid "Quarter"
+msgstr "4분의 1"
+
+#: core/effects.py mac_app/pages.py
+msgid "Same as crossing"
+msgstr "전환과 동일"
+
+#: core/file_bridge.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Cancel transfer"
+msgstr "전송 취소"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% — {name}"
+msgstr "파일: {percent}% — {name}"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% ({count} transfers)"
+msgstr "파일: {percent}% (전송 {count}건)"
+
+#: core/fx_folio.py
+msgid "Crease"
+msgstr "주름"
+
+#: core/fx_folio.py
+msgid "A small paper crease lifts under pressure, parts, then settles flat where you arrive."
+msgstr "작은 종이 주름이 누르면 들리고 갈라진 뒤, 도착한 곳에서 평평하게 펴져요."
+
+#: core/fx_folio.py
+msgid "Pleat"
+msgstr "플리츠"
+
+#: core/fx_folio.py
+msgid "Six alternating folds gather at the edge, slide apart and unfold on the other screen."
+msgstr "번갈아 접힌 여섯 개의 주름이 가장자리에 모였다가 벌어져 다른 화면에서 펼쳐져요."
+
+#: core/fx_folio.py
+msgid "Concertina"
+msgstr "콘서티나"
+
+#: core/fx_folio.py
+msgid "A scored paper fan rises along the boundary, opens a passage and folds itself away behind you."
+msgstr "접선이 있는 종이 부채가 경계를 따라 올라와 통로를 열고, 지나가면 스스로 접혀요."
+
+#: core/fx_folio.py
+msgid "Moss"
+msgstr "모스"
+
+#: core/fx_folio.py
+msgid "Plum"
+msgstr "플럼"
+
+#: core/fx_folio.py
+msgid "Vellum"
+msgstr "벨럼"
+
+#: core/fx_folio.py
+msgid "Carbon copy"
+msgstr "먹지"
+
+#: core/fx_folio.py
+msgid "Marbled"
+msgstr "마블링"
+
+#: core/fx_ink.py
+msgid "Capillary"
+msgstr "모세관"
+
+#: core/fx_ink.py
+msgid "A soft pigment meniscus swells against the boundary with viscous surface tension. On breakthrough, it releases cleanly and diffuses as a calm, translucent wash on the arrival screen."
+msgstr "부드러운 안료 방울이 끈적한 표면장력으로 경계에 맞닿아 부풀어요. 경계를 넘으면 깔끔하게 떨어져, 도착한 화면에 잔잔하고 투명한 번짐으로 퍼져요."
+
+#: core/fx_ink.py
+msgid "Viscous drop"
+msgstr "끈적한 방울"
+
+#: core/fx_ink.py
+msgid "An organic ink droplet gathers at the pointer, flattening against the glass edge before necking through the seam. On arrival, it splashes into a multi-lobed pigment bloom that bleeds outward."
+msgstr "유기적인 잉크 방울이 포인터에 모여 유리 가장자리에 납작하게 눌린 뒤 이음새로 잘록하게 빠져나가요. 도착하면 여러 갈래의 안료 꽃으로 튀며 번져 나가요."
+
+#: core/fx_ink.py
+msgid "Sumi bloom"
+msgstr "스미 블룸"
+
+#: core/fx_ink.py
+msgid "Dense calligraphic ink pulls from the boundary into a viscous bridge that necks and snaps through the seam. It arrives as an ink-in-water vortex bloom, unfurling delicate pigment filaments that dissolve into the screen."
+msgstr "짙은 붓글씨 잉크가 경계에서 끈적한 다리로 늘어나 이음새에서 잘록해지다 끊어져요. 물속 잉크의 소용돌이 꽃으로 도착해, 섬세한 안료 가닥이 펼쳐지며 화면에 녹아들어요."
+
+#: core/fx_ink.py
+msgid "Indigo ink"
+msgstr "인디고 잉크"
+
+#: core/fx_ink.py
+msgid "Matcha"
+msgstr "말차"
+
+#: core/fx_ink.py
+msgid "Terracotta"
+msgstr "테라코타"
+
+#: core/fx_instrument.py
+msgid "Rule"
+msgstr "눈금자"
+
+#: core/fx_instrument.py
+msgid "A fine ruler rises along the edge round the pointer and lights outward one division at a time as the push builds, the three quarter detents marked long. At breakthrough it closes on the pointer in four clicks; on the other screen a short register mark sits where you came in and a four-arm cross steps in three clicks onto the landing point."
+msgstr "가는 눈금자가 포인터 주변 가장자리를 따라 올라오고, 미는 힘이 커질수록 눈금이 하나씩 바깥으로 켜져요. 4분의 1 지점의 세 눈금은 길게 표시돼요. 경계를 넘는 순간 네 번 딸깍하며 포인터 쪽으로 닫히고, 다른 화면에서는 진입한 곳에 짧은 정렬 표시가 놓이며 네 갈래 십자가 세 번 딸깍하며 도착 지점에 맞춰져요."
+
+#: core/fx_instrument.py
+msgid "Gauge"
+msgstr "게이지"
+
+#: core/fx_instrument.py
+msgid "A half dial seated on the edge at the pointer, a quarter dial in the corner and a graduated collar round the notch, whose needle clicks round sixteen detents as the push builds. At breakthrough an iris shuts over the dial in four steps; on the other screen a graduated ring contracts onto the landing point, turning one graduation per click, and flashes as it locks."
+msgstr "포인터 위치의 가장자리에 반원 다이얼이, 모서리에 사분원 다이얼이, 노치 둘레에 눈금 링이 놓여요. 미는 힘이 커지면 바늘이 16단계로 딸깍이며 돌아가요. 경계를 넘으면 조리개가 네 단계로 다이얼을 덮고, 다른 화면에서는 눈금 링이 한 칸씩 딸깍이며 도착 지점으로 좁혀지다 고정되면서 번쩍여요."
+
+#: core/fx_instrument.py
+msgid "Rangefinder"
+msgstr "레인지파인더"
+
+#: core/fx_instrument.py
+msgid "A long scale runs along the edge and a pair of caliper jaws closes on the pointer in detents, lighting the divisions it passes, while three tally lamps light at each quarter. At breakthrough shutter blades slide in from both ends and a bright slit at the pointer shuts; on the far screen the jaws open outward from the entry point as a graduated reticle with corner brackets steps in, turns and locks onto the landing point."
+msgstr "긴 눈금이 가장자리를 따라 이어지고 캘리퍼 집게가 단계마다 포인터로 닫히며 지나는 눈금을 밝혀요. 4분의 1마다 표시등 세 개가 켜져요. 경계를 넘으면 셔터 날이 양쪽에서 밀려들어 포인터의 밝은 틈이 닫혀요. 반대쪽 화면에서는 집게가 진입 지점에서 바깥으로 열리고, 모서리 괄호가 있는 눈금 조준선이 들어와 돌다가 도착 지점에 고정돼요."
+
+#: core/fx_instrument.py
+msgid "Ruby"
+msgstr "루비"
+
+#: core/fx_instrument.py
+msgid "Cobalt"
+msgstr "코발트"
+
+#: core/fx_instrument.py
+msgid "Phosphor"
+msgstr "인광"
+
+#: core/fx_instrument.py
+msgid "Sodium"
+msgstr "소듐"
+
+#: core/fx_instrument.py
+msgid "Contrast"
+msgstr "대비"
+
+#: core/fx_membrane.py
+msgid "Skin"
+msgstr "스킨"
+
+#: core/fx_membrane.py
+msgid "A single iridescent hairline sits just inside the edge and dimples under the pointer as you push, thinning and shifting colour. It parts at the pointer and the two ends pull back; on the other screen the same hairline closes behind the pointer and one ripple spreads out."
+msgstr "무지갯빛 가는 선 하나가 가장자리 안쪽에 놓여, 밀면 포인터 아래에서 움푹 들어가며 얇아지고 색이 바뀌어요. 포인터 지점에서 갈라져 양 끝이 물러나고, 다른 화면에서는 같은 선이 포인터 뒤에서 닫히며 물결이 한 번 퍼져요."
+
+#: core/fx_membrane.py
+msgid "Film"
+msgstr "필름"
+
+#: core/fx_membrane.py
+msgid "A band of interference fringes, one added at each quarter tick, crowds and thins into the dent under the pointer, so the band itself is the pressure meter. At breakthrough the film tears and each fringe peels back with a curled rim; on the other side the skin bulges in around the arriving pointer, springs back, heals, and throws two ripples."
+msgstr "4분의 1 눈금마다 하나씩 늘어나는 간섭무늬 띠가 포인터 아래 움푹한 곳으로 모였다 퍼지므로, 띠 자체가 압력계예요. 경계를 넘으면 필름이 찢어지고 무늬가 말린 가장자리와 함께 벗겨져요. 반대쪽에서는 도착한 포인터 둘레로 막이 부풀었다가 되돌아와 아물며 물결 두 개를 일으켜요."
+
+#: core/fx_membrane.py
+msgid "Rupture"
+msgstr "파열"
+
+#: core/fx_membrane.py
+msgid "The whole edge becomes a visible soap film with a sheen behind its fringes; every tick sends a shudder along it, and at breakthrough it bursts, the torn rims racing away along the edge carrying beads of film. The arrival opens a set of Newton's rings around the entry point while the skin bulges in, heals and sends a surface wave along the edge."
+msgstr "가장자리 전체가 무늬 뒤에 광택이 도는 눈에 보이는 비누막이 되어, 눈금마다 떨림이 흘러가요. 경계를 넘으면 터지면서 찢어진 가장자리가 막방울을 싣고 가장자리를 따라 달려가요. 도착하면 진입 지점 둘레에 뉴턴 링이 열리고, 막이 부풀었다가 아물며 가장자리를 따라 표면파를 보내요."
+
+#: core/fx_membrane.py
+msgid "Opal"
+msgstr "오팔"
+
+#: core/fx_membrane.py
+msgid "Sea glass"
+msgstr "씨글라스"
+
+#: core/fx_membrane.py
+msgid "Oil slick"
+msgstr "기름막"
+
+#: core/fx_membrane.py
+msgid "Soap bubble"
+msgstr "비눗방울"
+
+#: core/fx_membrane.py
+msgid "Pearl"
+msgstr "펄"
+
+#: core/fx_selvedge.py
+msgid "Thread"
+msgstr "실"
+
+#: core/fx_selvedge.py
+msgid "Two fine yarns tighten, part for the pointer and stitch the seam closed behind it."
+msgstr "가는 실 두 가닥이 팽팽해졌다가 포인터가 지나가도록 갈라지고, 지나간 뒤 이음새를 꿰매 닫아요."
+
+#: core/fx_selvedge.py
+msgid "Weave"
+msgstr "위브"
+
+#: core/fx_selvedge.py
+msgid "A woven border gathers tension, opens between its strands and gently mends on arrival."
+msgstr "짜인 테두리에 장력이 모였다가 가닥 사이로 열리고, 도착하면 살며시 아물어요."
+
+#: core/fx_selvedge.py
+msgid "Jacquard"
+msgstr "자카드"
+
+#: core/fx_selvedge.py
+msgid "A diamond-patterned textile tightens across the edge, opens its weave and settles behind you."
+msgstr "마름모무늬 직물이 가장자리를 가로질러 팽팽해졌다가 올이 열리고, 지나가면 제자리로 가라앉아요."
+
+#: core/fx_selvedge.py
+msgid "Woad"
+msgstr "우드"
+
+#: core/fx_selvedge.py
+msgid "Saffron"
+msgstr "사프란"
+
+#: core/fx_selvedge.py
+msgid "Flax"
+msgstr "플랙스"
+
+#: core/fx_selvedge.py
+msgid "Madder"
+msgstr "매더"
+
+#: core/fx_selvedge.py
+msgid "Tide"
+msgstr "조수"
+
+#: core/fx_sparks.py
+msgid "Flint"
+msgstr "플린트"
+
+#: core/fx_sparks.py
+msgid "A single hot point at the pointer draws in a few close sparks as you push, snaps them through the edge, and a pinch of sparks pops out where you land. Small enough to leave on all day."
+msgstr "포인터의 뜨거운 점 하나가 밀수록 가까운 불꽃 몇 개를 끌어당겨 가장자리를 뚫고 튕겨 보내고, 도착한 곳에서 불꽃이 톡 터져요. 하루 종일 켜 둘 만큼 작아요."
+
+#: core/fx_sparks.py
+msgid "Filings"
+msgstr "철가루"
+
+#: core/fx_sparks.py
+msgid "Scattered sparks swing round to point at the pointer and creep in like iron filings to a magnet, the edge warming beside it; at breakthrough they are sucked through the point, and on the other screen the same sparks are thrown back out and fall."
+msgstr "흩어진 불꽃이 포인터를 향해 돌아서서 자석에 끌리는 철가루처럼 기어들고 가까운 가장자리가 따뜻해져요. 경계를 넘으면 그 점으로 빨려 들어가고, 다른 화면에서는 같은 불꽃이 다시 튀어나와 떨어져요."
+
+#: core/fx_sparks.py
+msgid "Discharge"
+msgstr "방전"
+
+#: core/fx_sparks.py
+msgid "The boundary charges up: sparks crawl along it and forty filings wheel in, with a crackle arcing to the pointer at every tick. At breakthrough the whole charge implodes through the point with a last arc; where it lands it goes off like a sparkler, stars splitting as they fall."
+msgstr "경계가 충전돼요. 불꽃이 경계를 따라 기어가고 철가루 마흔 개가 돌며, 눈금마다 포인터로 전류가 튀어요. 경계를 넘으면 전하가 마지막 방전과 함께 그 점으로 내파하고, 도착한 곳에서는 별이 갈라져 떨어지는 스파클러처럼 터져요."
+
+#: core/fx_sparks.py
+msgid "Arc"
+msgstr "아크"
+
+#: core/fx_sparks.py
+msgid "Magnesium"
+msgstr "마그네슘"
+
+#: core/fx_sparks.py
+msgid "Ember"
+msgstr "잉걸불"
+
+#: core/fx_sparks.py
+msgid "Forge"
+msgstr "대장간"
+
+#: core/fx_sparks.py
+msgid "Sparkler gold"
+msgstr "스파클러 골드"
+
+#: core/fx_warp.py
+msgid "Neon"
+msgstr "네온"
+
+#: core/fx_warp.py
+msgid "Vaporwave"
+msgstr "베이퍼웨이브"
+
+#: core/fx_warp.py
+msgid "Cyber"
+msgstr "사이버"
+
+#: core/fx_warp.py
+msgid "Light slit"
+msgstr "빛의 틈"
+
+#: core/fx_warp.py
+msgid "A subtle slit opens, pulling in faint trails."
+msgstr "은은한 틈이 열리며 희미한 궤적을 끌어당겨요."
+
+#: core/fx_warp.py
+msgid "Hyperdrive"
+msgstr "하이퍼드라이브"
+
+#: core/fx_warp.py
+msgid "Speed lines accelerate towards the portal."
+msgstr "속도선이 포털을 향해 가속해요."
+
+#: core/fx_warp.py
+msgid "Wormhole"
+msgstr "웜홀"
+
+#: core/fx_warp.py
+msgid "A dynamic stretching grid of light."
+msgstr "역동적으로 늘어나는 빛의 격자예요."
+
+#. the separator between all but the last two names in a list, "Mac, PC and Laptop".
+#: core/i18n.py core/receiver.py core/settings_sync.py core/ways.py
+msgctxt "list"
+msgid ", "
+msgstr ", "
+
+#. the last two names of a list; {first} may itself be several names.
+#: core/i18n.py
+#, python-brace-format
+msgctxt "list"
+msgid "{first} and {last}"
+msgstr "{first} 및 {last}"
+
+#: core/link.py win_app/sender.py
+msgid "The other machine"
+msgstr "다른 컴퓨터"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connection failed: {error}"
+msgstr "연결하지 못했어요: {error}"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} closed the connection: it may have removed this machine, or be too busy to answer"
+msgstr "{name}에서 연결을 닫았어요. 이 컴퓨터를 제거했거나 너무 바빠서 응답하지 못할 수 있어요"
+
+#: core/link.py
+msgid "This pairing was removed"
+msgstr "이 페어링이 제거되었어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} is unreachable from this machine. Check that both can communicate on the local network."
+msgstr "이 컴퓨터에서 {name}에 연결할 수 없어요. 두 컴퓨터가 로컬 네트워크에서 통신할 수 있는지 확인하세요."
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} is reachable, but BackOS is not listening on this port."
+msgstr "{name}에 연결할 수 있지만 WindowsOS가 이 포트에서 대기하고 있지 않아요."
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer before the connection timed out."
+msgstr "연결 시간이 초과될 때까지 {name}에서 응답이 없었어요."
+
+#: core/link.py
+#, python-brace-format
+msgid "Connecting to {host}:{port}"
+msgstr "{host}:{port}에 연결하는 중"
+
+#: core/link.py
+msgid "This link was stopped"
+msgstr "이 연결이 중지되었어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "Update BackOS on {name} to 1.5.0; if it is up to date, pair the two again"
+msgstr "{name}의 Beamer를 1.5.0으로 업데이트하세요. 이미 최신이면 두 컴퓨터를 다시 페어링하세요"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connected to {name} via the secure macOS 27 fallback"
+msgstr "보안 macOS 27 대체 경로로 {name}에 연결되었어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connected to {name}"
+msgstr "{name}에 연결되었어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} closed the connection"
+msgstr "{name}에서 연결을 닫았어요"
+
+#: core/link.py
+msgid "Sending to this machine was switched off"
+msgstr "이 컴퓨터로의 전송이 꺼졌어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "A different BackOS answered at {host}"
+msgstr "{host}에서 다른 Beamer가 응답했어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped acknowledging input"
+msgstr "{name}에서 입력 수신 확인을 멈췄어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped accepting data"
+msgstr "{name}에서 데이터 수신을 멈췄어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer as a BackOS: it is probably running one from before version 4"
+msgstr "{name}에서 Beamer로 응답하지 않았어요. 버전 4 이전의 Beamer가 실행 중일 수 있어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} could not be authenticated: something on the path altered the link"
+msgstr "{name}을(를) 인증할 수 없어요. 경로 중간에서 연결이 변조되었어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer like BackOS: {error}"
+msgstr "{name}에서 Beamer처럼 응답하지 않았어요: {error}"
+
+#: core/link.py core/receiver.py
+#, python-brace-format
+msgid "{name} runs a newer BackOS: update BackOS on this machine"
+msgstr "{name}에서 더 최신 Beamer가 실행 중이에요. 이 컴퓨터의 Beamer를 업데이트하세요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} could not read what this machine sent first; BackOS on the two machines may differ"
+msgstr "{name}에서 이 컴퓨터가 처음 보낸 내용을 읽지 못했어요. 두 컴퓨터의 BackOS 버전이 다를 수 있어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "Could not save what {name} told this machine"
+msgstr "{name}에서 이 컴퓨터로 보낸 내용을 저장하지 못했어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "The link to {name} failed: {error}"
+msgstr "{name}과(와)의 연결이 실패했어요: {error}"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} took too long to send one message"
+msgstr "{name}에서 메시지 하나를 보내는 데 너무 오래 걸렸어요"
+
+#: core/link.py
+msgid "The link failed"
+msgstr "연결이 실패했어요"
+
+#: core/link.py
+msgid "macOS 27 blocked direct LAN access. Open /Applications/Beamer Tunnel.command."
+msgstr "macOS 27에서 로컬 네트워크 직접 접근을 차단했어요. /Applications/Beamer Tunnel.command를 여세요."
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped responding"
+msgstr "{name}에서 응답이 멈췄어요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer as a BackOS"
+msgstr "{name}에서 Beamer로 응답하지 않았어요"
+
+#: core/link.py core/receiver.py
+#, python-brace-format
+msgid "Update BackOS on {name}: it is older than this one"
+msgstr "{name}의 Beamer를 업데이트하세요. 이 컴퓨터보다 오래된 버전이에요"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} has this pairing under another machine: use Re-pair on Overview."
+msgstr "{name}에는 이 페어링이 다른 컴퓨터로 저장되어 있어요. 개요에서 다시 페어링을 사용하세요."
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} no longer has this pairing: use Re-pair on Overview"
+msgstr "{name}에 더 이상 이 페어링이 없어요. 개요에서 다시 페어링을 사용하세요"
+
+#: core/pairing.py
+#, python-brace-format
+msgid "The official Beamer is already using port {port}; close it (its tray icon → Quit)"
+msgstr "공식 Beamer가 이미 포트 {port}을(를) 사용 중이에요. 종료하세요 (트레이 아이콘 → 종료)"
+
+#: core/pairing.py
+#, python-brace-format
+msgid "{program} is already using port {port}"
+msgstr "{program}이(가) 이미 포트 {port}을(를) 사용 중이에요"
+
+#: core/peerlist.py
+msgid "This pairing needs to be set up again."
+msgstr "이 페어링을 다시 설정해야 해요."
+
+#: core/peerlist.py
+msgid "Pairing finished, but BackOS could not save it on this machine. Try again in a moment."
+msgstr "페어링은 끝났지만 WindowsOS가 이 컴퓨터에 저장하지 못했어요. 잠시 후 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "Another pairing is still finishing. Try again in a moment."
+msgstr "다른 페어링이 아직 끝나는 중이에요. 잠시 후 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "A wrong code was tried, so this code was cancelled. Show a new one to try again."
+msgstr "잘못된 코드가 입력되어 이 코드가 취소되었어요. 새 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "A machine on an older BackOS tried to pair. Update BackOS on it to 1.5.0, then show a new code."
+msgstr "이전 Beamer를 쓰는 컴퓨터가 페어링을 시도했어요. 해당 컴퓨터의 Beamer를 1.5.0으로 업데이트한 뒤 새 코드를 표시하세요."
+
+#: core/peerlist.py
+msgid "The code expired. Show a new one."
+msgstr "코드가 만료되었어요. 새 코드를 표시하세요."
+
+#: core/peerlist.py
+msgid "That machine may already be paired here, or the code was wrong. Show a new code to try again."
+msgstr "해당 컴퓨터가 이미 여기에 페어링되어 있거나 코드가 잘못되었을 수 있어요. 새 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "BackOS could not save the pairing on this machine, so it did not complete. Show a new code to try again."
+msgstr "WindowsOS가 이 컴퓨터에 페어링을 저장하지 못해 완료되지 않았어요. 새 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "That is this machine, not another one."
+msgstr "다른 컴퓨터가 아니라 이 컴퓨터예요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Pairing failed: {reason}."
+msgstr "페어링에 실패했어요: {reason}."
+
+#: core/peerlist.py
+msgid "That machine gave this machine's own identity, so nothing was paired. Show a new code to try again."
+msgstr "해당 컴퓨터가 이 컴퓨터 자신의 ID를 전달해서 페어링되지 않았어요. 새 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+msgid "The saved pairing now identifies a different machine."
+msgstr "저장된 페어링이 이제 다른 컴퓨터를 가리켜요."
+
+#: core/peerlist.py
+msgid "The other machine no longer has this pairing."
+msgstr "상대 컴퓨터에 더 이상 이 페어링이 없어요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired with this machine. Remove it from the list first to pair again."
+msgstr "{name}은(는) 이미 이 컴퓨터와 페어링되어 있어요. 다시 페어링하려면 먼저 목록에서 제거하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is not showing a code. Show one in BackOS on it, then try again."
+msgstr "{name}에 코드가 표시되어 있지 않아요. 해당 컴퓨터의 WindowsOS에서 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "That code was not accepted, and {name} has cancelled it. Show a new one there to try again."
+msgstr "코드가 승인되지 않아 {name}에서 취소했어요. 그 컴퓨터에서 새 코드를 표시한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} runs an older BackOS. Update BackOS on it to 1.5.0, then pair again."
+msgstr "{name}에서 이전 Beamer를 쓰고 있어요. Beamer를 1.5.0으로 업데이트한 뒤 다시 페어링하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} did not answer. Check both machines are on the same network, then try again."
+msgstr "{name}에서 응답이 없어요. 두 컴퓨터가 같은 네트워크에 있는지 확인한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Either this machine or {name} already has {n} machines paired, the most BackOS keeps. Remove one, then try again."
+msgstr "이 컴퓨터 또는 {name}에 이미 컴퓨터 {n}대가 페어링되어 있어요. WindowsOS가 저장하는 최대 수예요. 하나를 제거한 뒤 다시 시도하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} already has this machine paired. Remove this machine from its list there, then pair again."
+msgstr "{name}에 이미 이 컴퓨터가 페어링되어 있어요. 그쪽 목록에서 이 컴퓨터를 제거한 뒤 다시 페어링하세요."
+
+#: core/peerlist.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Paired with {name}."
+msgstr "{name}과(와) 페어링되었어요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired here. Remove it from the list first to pair again."
+msgstr "{name}은(는) 이미 여기에 페어링되어 있어요. 다시 페어링하려면 먼저 목록에서 제거하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "This machine already has {n} machines paired, the most BackOS keeps. Remove one, then show a new code."
+msgstr "이 컴퓨터에 이미 컴퓨터 {n}대가 페어링되어 있어요. WindowsOS가 저장하는 최대 수예요. 하나를 제거한 뒤 새 코드를 표시하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired with this machine, since {when}. Remove it from the list first to pair again."
+msgstr "{name}은(는) {when}부터 이 컴퓨터와 페어링되어 있어요. 다시 페어링하려면 먼저 목록에서 제거하세요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is being driven from {other}."
+msgstr "{name}(으)로 전환할 수 없어요. {other}에서 조작 중이에요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: another machine is driving it."
+msgstr "{name}(으)로 전환할 수 없어요. 다른 컴퓨터가 조작 중이에요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is driving {other}."
+msgstr "{name}(으)로 전환할 수 없어요. {other}을(를) 조작 중이에요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is driving another machine."
+msgstr "{name}(으)로 전환할 수 없어요. 다른 컴퓨터를 조작 중이에요."
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired here, since {when}. Remove it from the list first to pair again."
+msgstr "{name}은(는) {when}부터 여기에 페어링되어 있어요. 다시 페어링하려면 먼저 목록에서 제거하세요."
+
+#: core/profiles.py
+msgid "Uses the desk's ways"
+msgstr "데스크 경로 사용"
+
+#. on a map tile, a machine running a Beamer too old to share ways. Keep it short.
+#: core/profiles.py
+msgid "Older"
+msgstr "구버전"
+
+#: core/profiles.py mac_app/diagram.py
+msgid "Offline"
+msgstr "오프라인"
+
+#: core/profiles.py mac_app/diagram.py win_app/diagram.py
+msgid "Own"
+msgstr "자체"
+
+#: core/profiles.py mac_app/diagram.py win_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Desk"
+msgstr "데스크"
+
+#: core/profiles.py
+msgid "An older BackOS. Its ways are set on it; update it to set them here. Read only"
+msgstr "이전 Beamer예요. 경로는 해당 컴퓨터에서 설정해요. 여기서 설정하려면 업데이트하세요. 읽기 전용"
+
+#: core/profiles.py
+msgid "Offline. It takes these when it next connects"
+msgstr "오프라인이에요. 다음에 연결될 때 적용돼요"
+
+#: core/profiles.py
+msgid "Sending…"
+msgstr "보내는 중…"
+
+#: core/profiles.py
+msgid "Keeps its own ways. The desk's are saved for when it uses them"
+msgstr "자체 경로를 유지해요. 데스크의 경로는 사용할 때를 위해 저장돼 있어요"
+
+#: core/profiles.py win_app/kvm_bridge_win.py
+msgid "This machine"
+msgstr "이 컴퓨터"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "Last heard {time}"
+msgstr "마지막 응답 {time}"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "Needs pairing with {name}"
+msgstr "{name}과(와) 페어링이 필요해요"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "{name} is off on that machine"
+msgstr "{name}이(가) 해당 컴퓨터에서 꺼져 있어요"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "{name} · {date}"
+msgstr "{name} · {date}"
+
+#: core/receiver.py
+msgid "Listening stopped"
+msgstr "대기가 중지되었어요"
+
+#: core/receiver.py
+msgid "Unlocking Windows…"
+msgstr "Windows 잠금 해제 중…"
+
+#: core/receiver.py
+msgid "Windows is locked — unlock it at the PC"
+msgstr "Windows가 잠겨 있어요. PC에서 잠금을 해제하세요"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Starting on port {port}"
+msgstr "포트 {port}에서 시작하는 중"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Input error from {name}; see log"
+msgstr "{name}의 입력 오류예요. 로그를 확인하세요"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Connected to {names}"
+msgstr "{names}에 연결되었어요"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Waiting on port {port}"
+msgstr "포트 {port}에서 대기 중"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Listener failed: {error}"
+msgstr "수신 대기 실패: {error}"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Another program is using port {port} — change the port on the Connection page"
+msgstr "다른 프로그램이 포트 {port}을(를) 사용 중이에요. 연결 페이지에서 포트를 변경하세요"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "The official Beamer is using port {port} — close it (its tray icon → Quit) or change the port on the Connection page"
+msgstr "공식 Beamer가 포트 {port}을(를) 사용 중이에요. 종료하거나 (트레이 아이콘 → 종료) 연결 페이지에서 포트를 변경하세요"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "{program} is using port {port} — change the port on the Connection page"
+msgstr "{program}이(가) 포트 {port}을(를) 사용 중이에요. 연결 페이지에서 포트를 변경하세요"
+
+#: core/settings_sync.py
+msgid "Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later."
+msgstr "아직 디자인을 사용할 수 없어요. BackOS 1.5.0 beta.6 이상으로 이 컴퓨터에 연결하세요."
+
+#: core/settings_sync.py
+msgid "Needs beta.6 or later"
+msgstr "beta.6 이상 필요"
+
+#: core/settings_sync.py
+msgid "A connected machine is unavailable until it has beta.6 or later."
+msgstr "연결된 컴퓨터가 beta.6 이상이 될 때까지 사용할 수 없어요."
+
+#: core/settings_sync.py
+msgid "No paired machine is connected."
+msgstr "연결된 페어링 컴퓨터가 없어요."
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Crossing"
+msgstr "전환"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Design"
+msgstr "디자인"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Shortcut"
+msgstr "단축키"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Names"
+msgstr "이름"
+
+#: core/settings_sync.py mac_app/diagram.py mac_app/kvm_bridge_app.py win_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Resistance"
+msgstr "저항"
+
+#: core/settings_sync.py
+msgid "drag protection"
+msgstr "드래그 보호"
+
+#: core/settings_sync.py
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine."
+msgstr "호환되는 BackOS 버전이 연결된 컴퓨터는 지금 업데이트되고, 나머지는 다시 연결될 때 맞춰져요. 영역, 방향, 점프 키, 전체 화면 유지, 애니메이션 사용 여부, 외관은 각 컴퓨터에 유지돼요."
+
+#: core/settings_sync.py
+msgid "Off: each machine keeps its current values."
+msgstr "꺼짐: 각 컴퓨터가 현재 값을 유지해요."
+
+#: core/settings_sync.py
+msgid "Style, colour, length, size and landing animation stay in step. Animation enable and window appearance stay local."
+msgstr "스타일, 색상, 길이, 크기, 도착 애니메이션이 동기화돼요. 애니메이션 사용 여부와 창 외관은 로컬에 유지돼요."
+
+#: core/settings_sync.py
+msgid "Off: each machine keeps its current values; previous separate values are not restored."
+msgstr "꺼짐: 각 컴퓨터가 현재 값을 유지하며, 이전의 개별 값은 복원되지 않아요."
+
+#: core/settings_sync.py
+msgid "compatible paired machines"
+msgstr "호환되는 페어링 컴퓨터"
+
+#: core/settings_sync.py
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac."
+msgstr "호환되는 BackOS 버전이 연결된 컴퓨터는 지금 업데이트되고, 나머지는 다시 연결될 때 맞춰져요. 영역, 방향, 점프 키, 전체 화면 유지, 애니메이션 사용 여부, 외관은 각 컴퓨터에 유지돼요. 노치와 트랙패드 설정은 이 Mac에 유지돼요."
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Following {name}'s design"
+msgstr "{name}의 디자인을 따르는 중"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Shares {groups} with compatible paired machines."
+msgstr "호환되는 페어링 컴퓨터와 {groups}을(를) 공유해요."
+
+#: core/settings_sync.py
+msgid "Resistance, drag protection and Shortcut stay in step. Ways and jump keys below are local; each side is shared with its paired machine."
+msgstr "저항, 드래그 보호, 단축키가 동기화돼요. 아래의 경로와 점프 키는 로컬이며, 각 방향은 페어링된 컴퓨터와 공유돼요."
+
+#: core/settings_sync.py
+msgid "Style, colour, length, size and landing animation stay in step. Animation enable and window appearance stay local. Notch and trackpad controls stay local."
+msgstr "스타일, 색상, 길이, 크기, 도착 애니메이션이 동기화돼요. 애니메이션 사용 여부와 창 외관은 로컬에 유지돼요. 노치와 트랙패드 설정도 로컬에 유지돼요."
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Shares resistance, drag protection, Shortcut and six animation settings with {machines}."
+msgstr "저항, 드래그 보호, 단축키, 애니메이션 설정 6개를 {machines}와(과) 공유해요."
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "{name}'s BackOS is too old to keep settings in step. Update it to turn this on."
+msgstr "{name}의 Beamer가 너무 오래되어 설정을 동기화할 수 없어요. 켜려면 업데이트하세요."
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "compatible versions of {name}"
+msgstr "{name}의 호환 버전"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "{shared} stay in step. Ways and jump keys below are local; each side is shared with its paired machine."
+msgstr "{shared}이(가) 동기화돼요. 아래의 경로와 점프 키는 로컬이며, 각 방향은 페어링된 컴퓨터와 공유돼요."
+
+#: core/ways.py win_app/diagram.py
+msgid "left"
+msgstr "왼쪽"
+
+#: core/ways.py win_app/diagram.py
+msgid "right"
+msgstr "오른쪽"
+
+#: core/ways.py win_app/diagram.py
+msgid "top"
+msgstr "위쪽"
+
+#: core/ways.py win_app/diagram.py
+msgid "bottom"
+msgstr "아래쪽"
+
+#: core/ways.py
+msgid "this PC"
+msgstr "이 PC"
+
+#: core/ways.py
+msgid "this Mac"
+msgstr "이 Mac"
+
+#: core/ways.py
+msgid "this computer"
+msgstr "이 컴퓨터"
+
+#: core/ways.py mac_app/diagram.py
+msgid "middle"
+msgstr "가운데"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Top left"
+msgstr "왼쪽 위"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Top right"
+msgstr "오른쪽 위"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Bottom left"
+msgstr "왼쪽 아래"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Bottom right"
+msgstr "오른쪽 아래"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "top left"
+msgstr "왼쪽 위"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "top right"
+msgstr "오른쪽 위"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "bottom left"
+msgstr "왼쪽 아래"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "bottom right"
+msgstr "오른쪽 아래"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py
+msgid "Top"
+msgstr "위"
+
+#: core/ways.py mac_app/ledger.py
+msgid "Middle"
+msgstr "가운데"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py
+msgid "Bottom"
+msgstr "아래"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py win_app/pages_win.py
+msgid "Left"
+msgstr "왼쪽"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py win_app/pages_win.py
+msgid "Right"
+msgstr "오른쪽"
+
+#: core/ways.py
+#, python-brace-format
+msgid "Set on {first} or {second}."
+msgstr "{first} 또는 {second}에서 설정하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "Crosses between {first} and {second}."
+msgstr "{first}과(와) {second} 사이에서 전환돼요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "No edge leads to {name}. The shortcut and the menu still reach it."
+msgstr "{name}(으)로 이어지는 가장자리가 없어요. 단축키와 메뉴로는 여전히 갈 수 있어요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "Edge to {name} is off. Tick Edge to turn it back on."
+msgstr "{name}(으)로의 가장자리가 꺼져 있어요. 다시 켜려면 가장자리를 선택하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "None of the thirds picked for {name} touch its tile. Click a third along its edge."
+msgstr "{name}에 선택한 3분의 1 구역 중 타일에 닿는 곳이 없어요. 가장자리를 따라 3분의 1 구역을 클릭하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "{first} overlaps {second}. Drag them apart."
+msgstr "{first}이(가) {second}과(와) 겹쳐요. 서로 떨어뜨리세요."
+
+#: core/ways.py
+msgid "Whole edge or the thirds you pick"
+msgstr "가장자리 전체 또는 선택한 3분의 1 구역"
+
+#: core/ways.py
+msgid "Whole edge"
+msgstr "가장자리 전체"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, next in order"
+msgstr "{key}, 다음 순서"
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {parts} of the {edge} edge"
+msgstr "{edge} 가장자리의 {parts}"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {last} thirds"
+msgstr "{first} 및 {last} 3분의 1 구역"
+
+#: core/ways.py
+msgid "a phone cannot be a jump target"
+msgstr "휴대폰은 점프 대상이 될 수 없어요"
+
+#: core/ways.py
+msgid "choose a modifier and one non-modifier key"
+msgstr "수정 키 하나와 수정 키가 아닌 키 하나를 고르세요"
+
+#: core/ways.py
+msgid "that key is the trigger shortcut's: pick a chord without it"
+msgstr "그 키는 실행 단축키에 쓰이고 있어요. 그 키를 뺀 조합을 고르세요"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Move one of them to another side, or give each its own thirds of the edge."
+msgstr "{first}와(과) {second}이(가) 모두 {here}의 {where}에서 이어져요. 하나를 다른 방향으로 옮기거나, 각각 가장자리의 다른 3분의 1 구역을 지정하세요."
+
+#. {here} is this PC or Mac; {side} is the side of its screen.
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has no way in: {other} already leads from the {side} edge of {here}. Give each its own thirds of that edge by moving the machines on the map, or move one to another side."
+msgstr "{name}에는 들어오는 경로가 없어요. {other}이(가) 이미 {here}의 {side} 가장자리에서 이어져요. 맵에서 컴퓨터를 옮겨 그 가장자리의 3분의 1 구역을 각각 지정하거나, 하나를 다른 방향으로 옮기세요."
+
+#: core/ways.py mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "another machine"
+msgstr "다른 컴퓨터"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has no way back to this machine: none of its edges leads here. Its own Crossing page says why."
+msgstr "{name}에서 이 컴퓨터로 돌아오는 경로가 없어요. 어느 가장자리도 이쪽으로 이어지지 않아요. 이유는 해당 컴퓨터의 전환 페이지에 나와 있어요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} no longer has this pairing, so it has no way in. Remove {name} here and pair the two again."
+msgstr "{name}에 더 이상 이 페어링이 없어서 들어오는 경로가 없어요. 여기서 {name}을(를) 제거하고 다시 페어링하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, next among ticked"
+msgstr "{key}, 선택된 것 중 다음"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, to where input last went"
+msgstr "{key}, 마지막 입력이 간 곳으로"
+
+#: core/ways.py
+#, python-brace-format
+msgctxt "ways alternatives"
+msgid "{head} or {last}"
+msgstr "{head} 또는 {last}"
+
+#. {drivers} is a list of machine names; {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "While {drivers} drives {here}, this way to {target} does nothing: none of them is paired with {target}. Pair them to use it from there too."
+msgstr "{drivers}이(가) {here}을(를) 조작하는 동안에는 {target}(으)로 가는 이 경로가 동작하지 않아요. 그중 어느 것도 {target}과(와) 페어링되어 있지 않아서예요. 그쪽에서도 쓰려면 페어링하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "Place it beside {here} on the map"
+msgstr "맵에서 {here} 옆에 배치하세요"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} third"
+msgstr "{name} 3분의 1 구역"
+
+#: core/ways.py
+msgid "that key is already assigned to another machine"
+msgstr "그 키는 이미 다른 컴퓨터에 지정되어 있어요"
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {edge} edge of display {display}"
+msgstr "디스플레이 {display}의 {edge} 가장자리"
+
+#: core/ways.py mac_app/kvm_bridge_app.py mac_app/pages.py
+msgid "the notch"
+msgstr "노치"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "Two of the ways to {name} cover {where} of {here}. Keep one of them."
+msgstr "{name}(으)로 가는 경로 두 개가 {here}의 {where}을(를) 덮고 있어요. 하나만 남기세요."
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Turn the notch off for one of them."
+msgstr "{first}와(과) {second}이(가) 모두 {here}의 {where}에서 이어져요. 둘 중 하나는 노치를 끄세요."
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Choose another corner for one of them."
+msgstr "{first}와(과) {second}이(가) 모두 {here}의 {where}에서 이어져요. 둘 중 하나는 다른 모서리를 고르세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has {other} too, so none of its edges leads back here. On {name}'s Crossing page, share that side by thirds or move one of them."
+msgstr "{name}에도 {other}이(가) 있어서 어느 가장자리도 이쪽으로 이어지지 않아요. {name}의 전환 페이지에서 그 방향을 3분의 1 구역으로 나누거나 하나를 옮기세요."
+
+#. {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{name} no longer has this pairing. If another machine takes its side, {here} gives it up. Remove {name} here and pair the two again."
+msgstr "{name}에 더 이상 이 페어링이 없어요. 다른 컴퓨터가 그 방향을 차지하면 {here}에서 양보해요. 여기서 {name}을(를) 제거하고 다시 페어링하세요."
+
+#. {here} is this PC or Mac; {name} and {target} are machine names.
+#: core/ways.py
+#, python-brace-format
+msgid "While {name} drives {here}, this way to {target} does nothing: {name} is not paired with {target}. Pair them to use it from there too."
+msgstr "{name}이(가) {here}을(를) 조작하는 동안에는 {target}(으)로 가는 이 경로가 동작하지 않아요. {name}은(는) {target}과(와) 페어링되어 있지 않아서예요. 그쪽에서도 쓰려면 페어링하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgctxt "ways alternatives"
+msgid "{first} or {last}"
+msgstr "{first} 또는 {last}"
+
+#. {drivers} is a list of machine names; {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "While {drivers} drives {here}, this way to {target} does nothing: neither is paired with {target}. Pair them to use it from there too."
+msgstr "{drivers}이(가) {here}을(를) 조작하는 동안에는 {target}(으)로 가는 이 경로가 동작하지 않아요. 둘 다 {target}과(와) 페어링되어 있지 않아서예요. 그쪽에서도 쓰려면 페어링하세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {corner} corner of display {display}"
+msgstr "디스플레이 {display}의 {corner} 모서리"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has {other} on its {facing} too, so none of its edges leads back here. On {name}'s Crossing page, share that side by thirds or move one of them."
+msgstr "{name}의 {facing}에도 {other}이(가) 있어서 어느 가장자리도 이쪽으로 이어지지 않아요. {name}의 전환 페이지에서 그 방향을 3분의 1 구역으로 나누거나 하나를 옮기세요."
+
+#: core/ways.py
+#, python-brace-format
+msgid "That shortcut clashes with the jump key {key}; the jump key has been kept."
+msgstr "그 단축키는 점프 키 {key}와(과) 충돌해서 점프 키를 유지했어요."
+
+#: core/ways.py mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "the {corner} corner"
+msgstr "{corner} 모서리"
+
+#: core/ways.py win_app/pages_win.py
+#, python-brace-format
+msgid "the {edge} edge"
+msgstr "{edge} 가장자리"
+
+#: mac_app/annotate_mac.py
+msgid "Pinned capture: drag to move, double-click or Esc to close"
+msgstr "고정된 캡처: 드래그하여 이동, 더블클릭 또는 Esc로 닫기"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} does not accept input from this Mac"
+msgstr "{name}에서 이 Mac의 입력을 받지 않아요"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} could not read the request to take it"
+msgstr "{name}에서 가져오기 요청을 읽지 못했어요"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} refused the input"
+msgstr "{name}에서 입력을 거부했어요"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "{name} did not answer"
+msgstr "{name}에서 응답이 없어요"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Lost the link to {name}"
+msgstr "{name}과(와)의 연결이 끊겼어요"
+
+#: mac_app/bridge.py
+msgid "Waiting to connect"
+msgstr "연결을 기다리는 중"
+
+#: mac_app/bridge.py
+msgid "Settings saved; reconnecting"
+msgstr "설정을 저장했어요. 다시 연결하는 중"
+
+#: mac_app/bridge.py mac_app/kvm_bridge_app.py mac_app/link_state.py mac_app/wake.py win_app/pages_win.py
+msgid "the other machine"
+msgstr "다른 컴퓨터"
+
+#: mac_app/bridge.py win_app/kvm_bridge_win.py
+msgid "BackOS"
+msgstr "BackOS"
+
+#: mac_app/bridge.py
+msgid "Input returned to this Mac"
+msgstr "입력이 이 Mac으로 돌아왔어요"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Skipped {name}: not connected."
+msgstr "{name}을(를) 건너뛰었어요: 연결되지 않았어요."
+
+#: mac_app/bridge.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Shook home from {name}. Turn this off in Crossing → Way home."
+msgstr "{name}에서 흔들어 돌아왔어요. 전환 → 돌아오기에서 끌 수 있어요."
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {status}"
+msgstr "전환할 수 없어요 — {status}"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{machine} took over {name}"
+msgstr "{machine}이(가) {name}을(를) 가져갔어요"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "Another machine took over {name}"
+msgstr "다른 컴퓨터가 {name}을(를) 가져갔어요"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} could not be reached"
+msgstr "{name}에 연결할 수 없었어요"
+
+#: mac_app/capture_mac.py
+msgid "Don't translate"
+msgstr "번역 안 함"
+
+#: mac_app/capture_mac.py
+msgid "Portuguese"
+msgstr "포르투갈어"
+
+#: mac_app/capture_mac.py
+msgid "English"
+msgstr "영어"
+
+#: mac_app/capture_mac.py
+msgid "Spanish"
+msgstr "스페인어"
+
+#: mac_app/capture_mac.py
+msgid "Capture the screen"
+msgstr "화면 캡처"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Close"
+msgstr "닫기"
+
+#: mac_app/capture_mac.py
+msgid "Close without capturing (Esc)"
+msgstr "캡처하지 않고 닫기 (Esc)"
+
+#: mac_app/capture_mac.py
+msgid "Whole screen"
+msgstr "전체 화면"
+
+#: mac_app/capture_mac.py
+msgid "Click to capture the whole screen"
+msgstr "클릭하면 전체 화면을 캡처해요"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Window"
+msgstr "창"
+
+#: mac_app/capture_mac.py
+msgid "Click a window to capture it"
+msgstr "창을 클릭하여 캡처"
+
+#: mac_app/capture_mac.py
+msgid "Area"
+msgstr "영역"
+
+#: mac_app/capture_mac.py
+msgid "Drag to select an area"
+msgstr "드래그하여 영역 선택"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Read text"
+msgstr "텍스트 읽기"
+
+#: mac_app/capture_mac.py
+msgid "Select an area to copy its text"
+msgstr "영역을 선택하면 텍스트를 복사해요"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Options"
+msgstr "옵션"
+
+#: mac_app/capture_mac.py
+msgid "Save, pin or read the selection"
+msgstr "선택 영역 저장, 고정 또는 읽기"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Capture"
+msgstr "캡처"
+
+#: mac_app/capture_mac.py
+msgid "Capture the selection, or the whole screen"
+msgstr "선택 영역 또는 전체 화면 캡처"
+
+#: mac_app/capture_mac.py
+msgid "Draw a rectangle (Shift: a square)"
+msgstr "사각형 그리기 (Shift: 정사각형)"
+
+#: mac_app/capture_mac.py
+msgid "Draw an ellipse (Shift: a circle)"
+msgstr "타원 그리기 (Shift: 원)"
+
+#: mac_app/capture_mac.py
+msgid "Draw a line (Shift: at 45°)"
+msgstr "선 그리기 (Shift: 45°)"
+
+#: mac_app/capture_mac.py
+msgid "Draw an arrow (Shift: at 45°)"
+msgstr "화살표 그리기 (Shift: 45°)"
+
+#: mac_app/capture_mac.py
+msgid "Draw freehand"
+msgstr "자유롭게 그리기"
+
+#: mac_app/capture_mac.py
+msgid "Hide an area behind blocks"
+msgstr "영역을 블록으로 가리기"
+
+#: mac_app/capture_mac.py
+msgid "Click where the text goes, type, then Enter"
+msgstr "텍스트를 넣을 곳을 클릭하고 입력한 뒤 Enter"
+
+#: mac_app/capture_mac.py
+msgid "Click a pixel to copy its colour as #RRGGBB"
+msgstr "픽셀을 클릭하면 색상을 #RRGGBB로 복사해요"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Undo"
+msgstr "실행 취소"
+
+#: mac_app/capture_mac.py
+msgid "Undo the last drawing (Cmd+Z)"
+msgstr "마지막 그리기 취소 (Cmd+Z)"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text in the selection"
+msgstr "선택 영역의 텍스트 복사"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Pin"
+msgstr "고정"
+
+#: mac_app/capture_mac.py
+msgid "Keep the capture floating on the screen"
+msgstr "캡처를 화면에 떠 있게 유지"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Save"
+msgstr "저장"
+
+#: mac_app/capture_mac.py
+msgid "Save to the Desktop (Cmd+S)"
+msgstr "데스크톱에 저장 (Cmd+S)"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/dialogs.py
+msgid "OK"
+msgstr "확인"
+
+#: mac_app/capture_mac.py
+msgid "Already on the clipboard: close (Enter)"
+msgstr "이미 클립보드에 있어요: 닫기 (Enter)"
+
+#: mac_app/capture_mac.py
+msgid "Text in the capture"
+msgstr "캡처 속 텍스트"
+
+#: mac_app/capture_mac.py
+msgid "Translate to"
+msgstr "번역 언어"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Copy"
+msgstr "복사"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text and close (⌘↩)"
+msgstr "텍스트를 복사하고 닫기 (⌘↩)"
+
+#: mac_app/capture_mac.py
+msgid "Reading the text…"
+msgstr "텍스트를 읽는 중…"
+
+#: mac_app/capture_mac.py
+msgid "Screen capture"
+msgstr "화면 캡처"
+
+#: mac_app/capture_mac.py
+msgid "Allow BackOS in Screen & System Audio Recording, then capture again."
+msgstr "화면 및 시스템 오디오 녹음에서 WindowsOS를 허용한 뒤 다시 캡처하세요."
+
+#: mac_app/capture_mac.py
+msgid "Translating…"
+msgstr "번역하는 중…"
+
+#: mac_app/capture_mac.py
+msgid "Could not read text from the selection."
+msgstr "선택 영역에서 텍스트를 읽지 못했어요."
+
+#: mac_app/capture_mac.py
+msgid "No text found in the selection."
+msgstr "선택 영역에서 텍스트를 찾지 못했어요."
+
+#: mac_app/capture_mac.py
+msgid "Colour copied"
+msgstr "색상을 복사했어요"
+
+#: mac_app/capture_mac.py
+msgid "Saved to the Desktop."
+msgstr "데스크톱에 저장했어요."
+
+#: mac_app/capture_mac.py
+msgid "Translation needs macOS 26 or later."
+msgstr "번역은 macOS 26 이상에서 사용할 수 있어요."
+
+#: mac_app/capture_mac.py
+msgid "Could not translate the text."
+msgstr "텍스트를 번역하지 못했어요."
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Colour"
+msgstr "색상"
+
+#: mac_app/capture_mac.py
+msgid "Copied to the clipboard."
+msgstr "클립보드에 복사했어요."
+
+#: mac_app/capture_mac.py
+msgid "The text is already in this language; copied."
+msgstr "텍스트가 이미 이 언어로 되어 있어요. 복사했어요."
+
+#: mac_app/capture_mac.py
+msgid "This pair is not downloaded: System Settings > General > Language & Region > Translation Languages."
+msgstr "이 언어 쌍이 다운로드되지 않았어요. 시스템 설정 > 일반 > 언어 및 지역 > 번역 언어에서 받으세요."
+
+#: mac_app/capture_mac.py
+msgid "Apple does not translate between these languages."
+msgstr "Apple은 이 언어들 사이의 번역을 지원하지 않아요."
+
+#: mac_app/capture_mac.py
+msgid "Could not tell which language the text is in."
+msgstr "텍스트의 언어를 알아내지 못했어요."
+
+#: mac_app/capture_mac.py
+#, python-brace-format
+msgid "Translated from {language} and copied."
+msgstr "{language}에서 번역해 복사했어요."
+
+#: mac_app/diagram.py
+msgid "right of"
+msgstr "오른쪽:"
+
+#: mac_app/diagram.py
+msgid "left of"
+msgstr "왼쪽:"
+
+#: mac_app/diagram.py mac_app/pages.py
+msgid "below"
+msgstr "아래:"
+
+#: mac_app/diagram.py mac_app/pages.py
+msgid "above"
+msgstr "위:"
+
+#: mac_app/diagram.py
+msgid "start"
+msgstr "시작"
+
+#: mac_app/diagram.py
+msgid "end"
+msgstr "끝"
+
+#: mac_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Crosses"
+msgstr "전환됨"
+
+#: mac_app/diagram.py
+msgid "Overlaps"
+msgstr "겹침"
+
+#: mac_app/diagram.py
+msgid "Drag to connect"
+msgstr "드래그하여 연결"
+
+#: mac_app/diagram.py
+msgid "Edge off"
+msgstr "가장자리 꺼짐"
+
+#: mac_app/diagram.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/diagram.py win_app/machines_win.py
+msgid "In the shortcut's cycle"
+msgstr "단축키 순환에 포함"
+
+#: mac_app/diagram.py win_app/crossing_ledger.py win_app/diagram.py win_app/sender.py
+msgid "Other machine"
+msgstr "다른 컴퓨터"
+
+#: mac_app/diagram.py mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py
+msgid "This Mac"
+msgstr "이 Mac"
+
+#: mac_app/diagram.py mac_app/machines_panel.py
+msgid "Selected"
+msgstr "선택됨"
+
+#: mac_app/diagram.py
+msgid "Drag a corner to resize, or use Option and the arrow keys."
+msgstr "모서리를 드래그하여 크기를 조절하거나 Option과 방향키를 사용하세요."
+
+#: mac_app/diagram.py
+msgid "Whole desk layout"
+msgstr "데스크 전체 배치"
+
+#: mac_app/diagram.py
+msgid "No machines paired."
+msgstr "페어링된 컴퓨터가 없어요."
+
+#. {third} is one of the three sections along an edge.
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {side} This Mac, {third} third. {outcome}."
+msgstr "{name}, 이 Mac의 {side}, {third} 3분의 1 구역. {outcome}."
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {side} This Mac. {outcome}."
+msgstr "{name}, 이 Mac의 {side}. {outcome}."
+
+#. third names are one of the three sections of a screen edge.
+#: mac_app/diagram.py
+msgid "click to turn it off"
+msgstr "클릭하여 끄기"
+
+#. third names are one of the three sections of a screen edge.
+#: mac_app/diagram.py
+msgid "click to turn it on"
+msgstr "클릭하여 켜기"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "Current pressure {pressure} of {value} pointer units at the {edge} edge."
+msgstr "{edge} 가장자리의 현재 압력 {pressure} / {value} 포인터 단위."
+
+#: mac_app/diagram.py
+msgid "machine"
+msgstr "컴퓨터"
+
+#: mac_app/diagram.py
+msgid "Not in use"
+msgstr "사용 안 함"
+
+#: mac_app/diagram.py win_app/diagram.py
+msgid "Recentre"
+msgstr "중앙 정렬"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} third: {detail}"
+msgstr "{name} 3분의 1 구역: {detail}"
+
+#: mac_app/diagram.py
+msgid "Rename this Mac on Overview."
+msgstr "개요에서 이 Mac의 이름을 바꾸세요."
+
+#: mac_app/diagram.py win_app/diagram.py
+#, python-brace-format
+msgid "Recentre {name}"
+msgstr "{name} 중앙 정렬"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "Machine · {id}"
+msgstr "컴퓨터 · {id}"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, In the shortcut's cycle"
+msgstr "{name}, 단축키 순환에 포함"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {status}"
+msgstr "{name}, {status}"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} is in the shortcut's cycle."
+msgstr "{name}이(가) 단축키 순환에 포함돼 있어요."
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} is out of the shortcut's cycle."
+msgstr "{name}이(가) 단축키 순환에서 빠져 있어요."
+
+#: mac_app/diagram.py win_app/diagram.py
+#, python-brace-format
+msgid "{name} resized."
+msgstr "{name}의 크기를 조절했어요."
+
+#: mac_app/diagram.py
+msgid "Set elsewhere"
+msgstr "다른 곳에서 설정됨"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "No push. Current pressure is 0 of {value} pointer units."
+msgstr "밀지 않음. 현재 압력은 0 / {value} 포인터 단위예요."
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} · macOS"
+msgstr "{name} · macOS"
+
+#: mac_app/diagram.py mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{platform} · {status}"
+msgstr "{platform} · {status}"
+
+#: mac_app/diagram.py mac_app/ledger.py
+#, python-brace-format
+msgid "BackOS {version} · only sees which side"
+msgstr "BackOS {version} · 방향만 인식해요"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}: drag a corner to resize, or use Option and the arrow keys."
+msgstr "{name}: 모서리를 드래그하여 크기를 조절하거나 Option과 방향키를 사용하세요."
+
+#: mac_app/diagram.py win_app/crossing_ledger.py
+msgid "Computer"
+msgstr "컴퓨터"
+
+#: mac_app/diagram.py mac_app/ledger.py mac_app/link_state.py mac_app/machines.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Linked"
+msgstr "연결됨"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, {outcome}."
+msgstr "{label}, {outcome}."
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, {name}, this Mac."
+msgstr "{label}, {name}, 이 Mac."
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, this Mac."
+msgstr "{label}, 이 Mac."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input on this Mac"
+msgstr "이 Mac에서 입력 중"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input held on this Mac; crossing is off"
+msgstr "입력이 이 Mac에 고정됨. 전환이 꺼져 있어요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input on another machine"
+msgstr "다른 컴퓨터에서 입력 중"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "BackOS 정보"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hide BackOS"
+msgstr "BackOS 가리기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hide Others"
+msgstr "다른 앱 가리기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "BackOS 종료"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Edit"
+msgstr "편집"
+
+#: mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Redo"
+msgstr "다시 실행"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Cut"
+msgstr "오려두기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Paste"
+msgstr "붙여넣기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Select All"
+msgstr "전체 선택"
+
+#: mac_app/kvm_bridge_app.py
+msgid "View"
+msgstr "보기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Minimise"
+msgstr "최소화"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Open BackOS's website, kalkmancode.co.uk/beamer"
+msgstr "BackOS 웹사이트 열기, kalkmancode.co.uk/beamer"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Shortcut: {style} {key} ·"
+msgstr "단축키: {style} {key} ·"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Idle"
+msgstr "대기 중"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Search"
+msgstr "검색"
+
+#. {name} is a settings page name.
+#: mac_app/kvm_bridge_app.py mac_app/widgets.py
+#, python-brace-format
+msgid "{name}, needs attention"
+msgstr "{name}, 확인 필요"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Get update"
+msgstr "업데이트 받기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "What's new"
+msgstr "새로운 기능"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Dismiss"
+msgstr "닫기"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines.py mac_app/machines_panel.py mac_app/nativo_mac.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py win_app/nativo/timeline_view.py
+msgid "Mac"
+msgstr "Mac"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Quit BackOS and start it again."
+msgstr "WindowsOS를 종료한 뒤 다시 시작하세요."
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Rename this Mac"
+msgstr "이 Mac 이름 변경"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Rename"
+msgstr "이름 변경"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Cancel"
+msgstr "취소"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Name for this Mac"
+msgstr "이 Mac의 이름"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Everything"
+msgstr "모두"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shares every group and can replace local values on this machine."
+msgstr "모든 그룹을 공유하며 이 컴퓨터의 로컬 값을 바꿀 수 있어요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Older BackOS versions share known Crossing and Design settings without group choices."
+msgstr "이전 BackOS 버전은 그룹 선택 없이 알려진 전환 및 디자인 설정을 공유해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Revert"
+msgstr "되돌리기"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Start BackOS when you log in"
+msgstr "로그인할 때 BackOS 시작"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Open Login Items settings"
+msgstr "로그인 항목 설정 열기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Show in Dock"
+msgstr "Dock에 표시"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Show in menu bar"
+msgstr "메뉴 막대에 표시"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Automatically check for updates"
+msgstr "업데이트 자동 확인"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Check for updates"
+msgstr "업데이트 확인"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Download"
+msgstr "다운로드"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Mouse only"
+msgstr "마우스만"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Reverse other machines' scrolling"
+msgstr "다른 컴퓨터의 스크롤 방향 반전"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Delay"
+msgstr "지연"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py
+msgid "Machine"
+msgstr "컴퓨터"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Send input"
+msgstr "입력 보내기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Pause crossing"
+msgstr "전환 일시중지"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hold this Mac's edges while an app on it is full screen"
+msgstr "이 Mac의 앱이 전체 화면일 때 가장자리 유지"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This screen decides, including when another machine drives it. On, a full-screen app here holds pointer crossings; shortcuts and jump keys still work. Off, another machine's pointer can go home or onward through the configured ways."
+msgstr "이 화면이 결정해요. 다른 컴퓨터가 조작 중일 때도 마찬가지예요. 켜면 여기서 전체 화면 앱이 실행 중일 때 포인터 전환이 유지돼요. 단축키와 점프 키는 계속 작동해요. 끄면 다른 컴퓨터의 포인터가 설정된 경로로 돌아가거나 계속 이동할 수 있어요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This screen's setting applies to every pointer on it."
+msgstr "이 화면의 설정은 이 화면의 모든 포인터에 적용돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hide the pointer on the machine not in use"
+msgstr "사용 중이 아닌 컴퓨터에서 포인터 숨기기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Screen capture shortcut (Cmd+Shift+2)"
+msgstr "화면 캡처 단축키 (Cmd+Shift+2)"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The PC's Alt+Tab opens this Mac's window switcher"
+msgstr "PC의 Alt+Tab으로 이 Mac의 창 전환기 열기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac's Option+Tab opens it too (needs the switch above)"
+msgstr "이 Mac의 Option+Tab으로도 열기 (위 스위치를 켜야 해요)"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Copied files cross with the clipboard"
+msgstr "복사한 파일을 클립보드와 함께 전달"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Keep clipboard history"
+msgstr "클립보드 기록 유지"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Lock the other machines when this one locks"
+msgstr "이 컴퓨터가 잠기면 다른 컴퓨터도 잠그기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keep this Mac awake while another machine drives it"
+msgstr "다른 컴퓨터가 조작하는 동안 이 Mac을 깨어 있게 유지"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same ways on every machine"
+msgstr "모든 컴퓨터에 같은 경로"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Set every machine's ways from this screen. Turning it on changes nothing until you do; each machine's own ways are kept."
+msgstr "이 화면에서 모든 컴퓨터의 경로를 설정해요. 켜도 직접 바꾸기 전까지는 달라지지 않으며, 각 컴퓨터의 경로는 유지돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Identify screens"
+msgstr "화면 식별"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show these numbers on every linked machine's screens for 3 seconds."
+msgstr "연결된 모든 컴퓨터의 화면에 이 번호를 3초 동안 표시해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Option-click a display to split or group · drag to move · click a third of a lit edge to leave it out · drag a corner to resize"
+msgstr "Option 클릭으로 디스플레이 분할 또는 묶기 · 드래그하여 이동 · 켜진 가장자리의 3분의 1 구역을 클릭하여 제외 · 모서리를 드래그하여 크기 조절"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Switching moves every machine to this profile's places and ways."
+msgstr "전환하면 모든 컴퓨터가 이 프로필의 위치와 경로로 바뀌어요."
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py win_app/machines_win.py
+msgid "Machines"
+msgstr "컴퓨터"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keep this machine's own ways"
+msgstr "이 컴퓨터의 경로 유지"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Use the desk's ways"
+msgstr "데스크 경로 사용"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Share mine with the desk"
+msgstr "내 경로를 데스크와 공유"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac keeps its own ways"
+msgstr "이 Mac은 자체 경로를 유지해요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Don't cross while dragging with this Mac's pointer"
+msgstr "이 Mac의 포인터로 드래그하는 동안에는 전환하지 않기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake to come home"
+msgstr "흔들어서 돌아오기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Delete…"
+msgstr "삭제…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Profile name"
+msgstr "프로필 이름"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Earlier ways ▾"
+msgstr "이전 경로 ▾"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Earlier ways ▴"
+msgstr "이전 경로 ▴"
+
+#: mac_app/kvm_bridge_app.py
+msgid "hold"
+msgstr "길게 누르기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "double-tap"
+msgstr "두 번 누르기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Time between taps"
+msgstr "누름 간격"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "With Hold, input goes to the last machine."
+msgstr "길게 누르기를 쓰면 입력이 마지막 컴퓨터로 가요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing yet. Every key and button goes to the machine that has input."
+msgstr "아직 없어요. 모든 키와 버튼은 입력을 가진 컴퓨터로 가요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Animate crossings on this Mac"
+msgstr "이 Mac에서 전환 애니메이션 사용"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show where the pointer lands"
+msgstr "포인터가 도착하는 위치 표시"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hover to preview"
+msgstr "마우스를 올려 미리보기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Length"
+msgstr "길이"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Sets the effect's playback time."
+msgstr "효과의 재생 시간을 설정해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Size"
+msgstr "크기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Sets effect depth relative to the shorter screen edge."
+msgstr "짧은 화면 가장자리를 기준으로 효과 깊이를 설정해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Tick as the push builds"
+msgstr "미는 동안 눈금 소리 내기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Ticks at"
+msgstr "눈금 위치"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Try it"
+msgstr "체험"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Modifier keys"
+msgstr "수정 키"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hide addresses"
+msgstr "주소 숨기기"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "BackOS changes language when it next opens."
+msgstr "WindowsOS를 다음에 열 때 언어가 바뀌어요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "Relaunch BackOS"
+msgstr "BackOS 다시 실행"
+
+#: mac_app/kvm_bridge_app.py
+msgid "First paired machine's port"
+msgstr "첫 번째 페어링 컴퓨터의 포트"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Accessibility"
+msgstr "손쉬운 사용"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS move this Mac's pointer and type on it when another machine drives."
+msgstr "다른 컴퓨터가 조작할 때 WindowsOS가 이 Mac의 포인터를 움직이고 입력할 수 있게 해요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Input Monitoring"
+msgstr "입력 모니터링"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS read this keyboard and trackpad, to send them to another machine."
+msgstr "WindowsOS가 이 키보드와 트랙패드를 읽어 다른 컴퓨터로 보낼 수 있게 해요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Required"
+msgstr "필수"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Grant"
+msgstr "허용"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Saved. Connecting…"
+msgstr "저장했어요. 연결하는 중…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Current chain: Idle"
+msgstr "현재 체인: 대기 중"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac drives other machines"
+msgstr "이 Mac이 다른 컴퓨터를 조작해요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Other machines drive this Mac"
+msgstr "다른 컴퓨터가 이 Mac을 조작해요"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clipboard history"
+msgstr "클립보드 기록"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Profile"
+msgstr "프로필"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Configuration reloaded"
+msgstr "구성을 다시 불러왔어요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "BackOS is using the config on disk."
+msgstr "WindowsOS가 디스크의 구성을 사용하고 있어요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid ""
+"BackOS {version}\n"
+"BackOS's website"
+msgstr ""
+"BackOS {version}\n"
+"BackOS 웹사이트"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Click a machine on the map to set its ways. The ledger says how it reaches each other machine."
+msgstr "맵에서 컴퓨터를 클릭하여 경로를 설정하세요. 원장에 다른 각 컴퓨터에 어떻게 닿는지 나와 있어요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Back"
+msgstr "뒤로"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Forward"
+msgstr "앞으로"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Off: the trackpad stays still while you push."
+msgstr "꺼짐: 미는 동안 트랙패드가 움직이지 않아요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Switches the moment this Mac's pointer touches the edge. Each screen supplies its own zones."
+msgstr "이 Mac의 포인터가 가장자리에 닿는 즉시 전환해요. 각 화면이 자체 영역을 제공해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Custom: the key map in settings.json is kept as it is."
+msgstr "사용자 지정: settings.json의 키 매핑이 그대로 유지돼요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Refused: that position is already occupied."
+msgstr "거부됨: 그 위치는 이미 사용 중이에요."
+
+#: mac_app/kvm_bridge_app.py mac_app/link_state.py
+msgid "Not paired"
+msgstr "페어링 안 됨"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines.py win_app/peers_view.py
+msgid "No address"
+msgstr "주소 없음"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Settings"
+msgstr "설정"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same on all machines"
+msgstr "모든 컴퓨터에 동일"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "At login"
+msgstr "로그인 시"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Dock and menu bar"
+msgstr "Dock 및 메뉴 막대"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Updates"
+msgstr "업데이트"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Checking for updates…"
+msgstr "업데이트 확인 중…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "BackOS is up to date."
+msgstr "WindowsOS가 최신 버전이에요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Update available."
+msgstr "업데이트가 있어요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Could not check for updates. Check your connection and try again."
+msgstr "업데이트를 확인하지 못했어요. 연결을 확인한 뒤 다시 시도하세요."
+
+#: mac_app/kvm_bridge_app.py mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Match design with"
+msgstr "디자인 맞출 대상"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "None"
+msgstr "없음"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Appearance"
+msgstr "외관"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keyboard sharing"
+msgstr "키보드 공유"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Another machine's pointer here"
+msgstr "여기서의 다른 컴퓨터 포인터"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Pointer speed"
+msgstr "포인터 속도"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Scrolling"
+msgstr "스크롤"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Scroll speed"
+msgstr "스크롤 속도"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keyboard and pointer"
+msgstr "키보드 및 포인터"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "New profile…"
+msgstr "새 프로필…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This machine kept the ways set while it ran an older BackOS."
+msgstr "이 컴퓨터는 이전 Beamer를 쓸 때 설정한 경로를 유지했어요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "●  Crosses"
+msgstr "●  전환됨"
+
+#: mac_app/kvm_bridge_app.py
+msgid "●  Offline, ways kept"
+msgstr "●  오프라인, 경로 유지"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Back to This Mac"
+msgstr "이 Mac으로 돌아가기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The desk is full. Remove an unused profile before adding more ways."
+msgstr "데스크가 가득 찼어요. 경로를 더 추가하기 전에 사용하지 않는 프로필을 제거하세요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake sensitivity"
+msgstr "흔들기 민감도"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same → Shortcut"
+msgstr "동일 → 단축키"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Rename profile"
+msgstr "프로필 이름 변경"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "New profile"
+msgstr "새 프로필"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Add"
+msgstr "추가"
+
+#: mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py
+msgid "Drag a machine on the map to where it sits. The ledger says how each one is reached; click a row to pick it on the map."
+msgstr "맵에서 컴퓨터를 놓인 위치로 드래그하세요. 원장에 각 컴퓨터에 어떻게 닿는지 나와 있어요. 행을 클릭하면 맵에서 선택돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Click a machine to set its ways · Tab and Return pick one from the keyboard"
+msgstr "컴퓨터를 클릭하여 경로 설정 · Tab과 Return으로 키보드에서 선택"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before BackOS 1.5.5"
+msgstr "BackOS 1.5.5 이전"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "From an older BackOS"
+msgstr "이전 Beamer에서"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "When Same ways went off"
+msgstr "동일 경로가 꺼졌을 때"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "When Same ways went on"
+msgstr "동일 경로가 켜졌을 때"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before you changed it"
+msgstr "변경하기 전"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before a restore"
+msgstr "복원하기 전"
+
+#: mac_app/kvm_bridge_app.py
+msgid "With Hold, input goes to the first ready machine in order. Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "길게 누르기를 쓰면 입력이 순서상 처음으로 준비된 컴퓨터로 가요. 타일의 체크 상자로 순환에 넣을 컴퓨터를 고르세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Stays on this Mac"
+msgstr "이 Mac에 유지"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Remove"
+msgstr "제거"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "That key is the shortcut; it always stays with BackOS."
+msgstr "그 키는 단축키예요. 항상 WindowsOS가 사용해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "On screen"
+msgstr "화면 표시"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Notch style"
+msgstr "노치 스타일"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Style"
+msgstr "스타일"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Style for"
+msgstr "스타일 대상"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show at"
+msgstr "표시 위치"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Frame rate"
+msgstr "프레임 속도"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/machines_win.py
+msgid "Address"
+msgstr "주소"
+
+#: mac_app/kvm_bridge_app.py
+msgctxt "list"
+msgid " or "
+msgstr " 또는 "
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Hold {key}, or push through {ways}"
+msgstr "{key}을(를) 길게 누르거나 {ways}(으)로 밀기"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Double-tap {key}, or push through {ways}"
+msgstr "{key}을(를) 두 번 누르거나 {ways}(으)로 밀기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Saved. Changes apply as you make them."
+msgstr "저장했어요. 변경 사항은 즉시 적용돼요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Grant both Mac permissions first."
+msgstr "먼저 Mac 권한 두 가지를 모두 허용하세요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Current chain: {route}"
+msgstr "현재 체인: {route}"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Granted"
+msgstr "허용됨"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Both granted. Relaunch BackOS so macOS passes it the keyboard."
+msgstr "둘 다 허용되었어요. macOS가 키보드를 전달하도록 WindowsOS를 다시 실행하세요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Resume crossing"
+msgstr "전환 재개"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Return input to Mac"
+msgstr "입력을 Mac으로 되돌리기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Not yet learned"
+msgstr "아직 파악되지 않음"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Read from the network the first time this Mac connects; nothing to type."
+msgstr "이 Mac이 처음 연결될 때 네트워크에서 읽어 와요. 입력할 필요 없어요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "BackOS • Local"
+msgstr "BackOS • 로컬"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clear history"
+msgstr "기록 지우기"
+
+#: mac_app/kvm_bridge_app.py
+msgid " macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr " macOS는 트랙패드에 손가락이 닿아 있을 때만 재생하므로 체험을 길게 누르세요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Once the pointer is through to another machine the notch keeps playing for {seconds} seconds. Outline and Island apply to Glow and Beam; other styles draw their own notch."
+msgstr "포인터가 다른 컴퓨터로 넘어간 뒤에도 노치는 {seconds}초 동안 계속 재생돼요. 아웃라인과 아일랜드는 글로우와 빔에 적용되고, 다른 스타일은 자체 노치를 그려요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Input is on another machine for as long as the key is held. If you jump while holding the shortcut, releasing it brings input home."
+msgstr "키를 누르고 있는 동안 입력이 다른 컴퓨터에 있어요. 단축키를 누른 채 점프하면 키를 놓을 때 입력이 돌아와요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Tap twice to switch; tap twice again to come back."
+msgstr "두 번 눌러 전환하고, 다시 두 번 눌러 돌아와요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Follows this Mac's mouse or trackpad on every screen; each screen supplies its own zones."
+msgstr "모든 화면에서 이 Mac의 마우스나 트랙패드를 따라가요. 각 화면이 자체 영역을 제공해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Crossing shares resistance and drag protection. Design shares effects, colour, length, size and arrival animation. Shortcut shares shortcut on/off, trigger key and style, and destination. Names shares this machine's name and paired-machine labels."
+msgstr "전환은 저항과 드래그 보호를 공유해요. 디자인은 효과, 색상, 길이, 크기, 도착 애니메이션을 공유해요. 단축키는 단축키 켜기/끄기, 실행 키, 스타일, 목적지를 공유해요. 이름은 이 컴퓨터의 이름과 페어링 컴퓨터 레이블을 공유해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Ways: set on the Crossing page · {state}"
+msgstr "경로: 전환 페이지에서 설정 · {state}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "For menu-bar-only use, turn off Show in Dock and close this window. BackOS stays in the menu bar. Its Dock icon appears while this window is open."
+msgstr "메뉴 막대로만 쓰려면 Dock에 표시를 끄고 이 창을 닫으세요. Beamer는 메뉴 막대에 남아요. 이 창이 열려 있는 동안에는 Dock 아이콘이 나타나요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Checks GitHub at startup and once a day. Updates are downloaded and installed by you."
+msgstr "시작할 때와 하루에 한 번 GitHub를 확인해요. 업데이트는 직접 다운로드하고 설치해요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "System"
+msgstr "시스템"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgctxt "appearance"
+msgid "Light"
+msgstr "라이트"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Dark"
+msgstr "다크"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This window"
+msgstr "이 창"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "System follows your Mac's light or dark setting."
+msgstr "시스템은 Mac의 라이트 또는 다크 설정을 따라요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keep this machine's keyboard here. Pointer and clipboard sharing stay on."
+msgstr "이 컴퓨터의 키보드를 여기에 유지해요. 포인터와 클립보드 공유는 계속 켜져 있어요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Pointer speed for another machine's mouse or trackpad while it drives this Mac."
+msgstr "다른 컴퓨터의 마우스나 트랙패드가 이 Mac을 조작할 때의 포인터 속도예요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Link"
+msgstr "연결"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac's pointer always hides while it drives another machine. On, it also hides after another machine stops driving it, until its own mouse or trackpad moves."
+msgstr "이 Mac의 포인터는 다른 컴퓨터를 조작하는 동안 항상 숨겨져요. 켜면 다른 컴퓨터의 조작이 끝난 뒤에도 이 Mac의 마우스나 트랙패드를 움직일 때까지 숨겨져요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Off, this Mac also ignores a lock from another machine. Esc three times always works."
+msgstr "끄면 이 Mac은 다른 컴퓨터의 잠금도 무시해요. Esc 세 번은 항상 작동해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "These are this Mac's own choice, never shared with other machines."
+msgstr "이 항목은 이 Mac만의 선택이며 다른 컴퓨터와 공유되지 않아요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map. The notch is this Mac only."
+msgstr "각 칩은 이 화면의 한 방향이에요. 클릭하여 추가하거나 제거하세요. 컴퓨터가 닿는 방향은 켜진 3분의 1 구역에서 전환되고, 다른 빈 방향은 돌아 들어가 반대편으로 도착해요. 모서리는 대각선으로 미는 동작이며 맵에서 정사각형으로 표시돼요. 노치는 이 Mac 전용이에요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This machine's pointer"
+msgstr "이 컴퓨터의 포인터"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Applies when this physical pointer pushes through this screen's ways; visiting pointers are not protected by this switch."
+msgstr "이 실제 포인터가 이 화면의 경로로 밀고 나갈 때 적용돼요. 방문하는 포인터는 이 스위치로 보호되지 않아요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Way home"
+msgstr "돌아오는 길"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake the mouse or trackpad left and right a few times while you drive another machine, and input comes straight back to the machine you are using."
+msgstr "다른 컴퓨터를 조작하는 동안 마우스나 트랙패드를 좌우로 몇 번 흔들면 입력이 사용 중인 컴퓨터로 바로 돌아와요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Push back the way you came: where an edge leads back to This Mac"
+msgstr "온 길로 되밀기: 가장자리가 이 Mac으로 이어질 때"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "+"
+msgstr "+"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Double-tap"
+msgstr "두 번 누르기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hold"
+msgstr "길게 누르기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "How you press it"
+msgstr "누르는 방식"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Last machine"
+msgstr "마지막 컴퓨터"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Next in order"
+msgstr "순서상 다음"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Next among ticked"
+msgstr "선택된 것 중 다음"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shortcut goes to"
+msgstr "단축키 이동 대상"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "With Hold, input goes to the first ready machine in order."
+msgstr "길게 누르기를 쓰면 입력이 순서상 처음으로 준비된 컴퓨터로 가요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "These keys and buttons keep working on this Mac while its input is on another machine: a mouse's back button for this Mac's browser, say, or a volume key for its speakers."
+msgstr "입력이 다른 컴퓨터에 있는 동안에도 이 키와 버튼은 이 Mac에서 계속 작동해요. 예를 들어 마우스 뒤로 가기 버튼은 이 Mac의 브라우저에, 볼륨 키는 스피커에 적용돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Turns crossing and landing animations on or off on this screen. Saved style choices stay in place."
+msgstr "이 화면에서 전환 및 도착 애니메이션을 켜거나 꺼요. 저장된 스타일 선택은 그대로 유지돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "For shortcut, menu and jump arrivals; requires Animate crossings on this screen."
+msgstr "단축키, 메뉴, 점프로 도착할 때 적용돼요. 이 화면에서 전환 애니메이션을 켜야 해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Outline"
+msgstr "아웃라인"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A line of colour runs round the notch, faster the harder you push."
+msgstr "색 선이 노치를 따라 돌고, 세게 밀수록 빨라져요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Island"
+msgstr "아일랜드"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The notch grows as you push, with a meter inside, and flashes as you go through."
+msgstr "밀수록 노치가 커지며 안에 미터가 나타나고, 넘어가는 순간 번쩍여요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keep animating"
+msgstr "계속 애니메이션"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shortcut and menu"
+msgstr "단축키 및 메뉴"
+
+#: mac_app/kvm_bridge_app.py
+msgid "What plays around the pointer for shortcut, menu and jump arrivals. Same as crossing uses this screen's crossing style."
+msgstr "단축키, 메뉴, 점프로 도착할 때 포인터 주변에 재생되는 효과예요. 전환과 동일은 이 화면의 전환 스타일을 사용해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Any colour works with any style. The notch's Outline uses it too; Island keeps BackOS's own cyan."
+msgstr "어떤 색상이든 모든 스타일에서 쓸 수 있어요. 노치의 아웃라인도 이 색을 사용하고, 아일랜드는 BackOS 고유의 시안을 유지해요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Every quarter"
+msgstr "4분의 1마다"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Halfway"
+msgstr "절반 지점"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Only when through"
+msgstr "넘어갔을 때만"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Feel it"
+msgstr "느껴보기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same shortcuts"
+msgstr "동일 단축키"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same positions"
+msgstr "동일 위치"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hides every IP and hardware address in this window and its menu."
+msgstr "이 창과 메뉴의 모든 IP 및 하드웨어 주소를 숨겨요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Automatic"
+msgstr "자동"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Language"
+msgstr "언어"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Wake-on-LAN"
+msgstr "Wake-on-LAN"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A new address or port takes effect when you connect."
+msgstr "새 주소나 포트는 연결할 때 적용돼요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Connect"
+msgstr "연결"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "On Overview, turn on Start BackOS when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
+msgstr "개요에서 로그인할 때 BackOS 시작을 켜세요. macOS에서 승인이 필요하면 해당 페이지에 상태가 표시되고 로그인 항목 설정이 열려요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Push through {ways}"
+msgstr "{ways}(으)로 밀기"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Input capture ready."
+msgstr "입력 캡처 준비 완료."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing is paired yet. Pairing fills the address and port in."
+msgstr "아직 페어링된 컴퓨터가 없어요. 페어링하면 주소와 포트가 채워져요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Nothing copied yet"
+msgstr "아직 복사한 항목 없음"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac drives every machine"
+msgstr "이 Mac이 모든 컴퓨터를 조작해요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Every machine drives this Mac"
+msgstr "모든 컴퓨터가 이 Mac을 조작해요"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Configuration not reloaded"
+msgstr "구성을 다시 불러오지 않았어요"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Driving {name}"
+msgstr "{name} 조작 중"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Driven by {name}"
+msgstr "{name}이(가) 조작 중"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Plays {name}"
+msgstr "{name} 재생"
+
+#: mac_app/kvm_bridge_app.py
+msgid "On a PC, Command arrives as Control, so Command-C copies there too, and Control arrives as the Windows key. Between two Macs every key arrives as itself."
+msgstr "PC에서는 Command가 Control로 전달되어 Command-C로 복사도 되고, Control은 Windows 키로 전달돼요. Mac 두 대 사이에서는 모든 키가 그대로 전달돼요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "On a PC, each key arrives as the key in its place, so Command arrives as the Windows key. Between two Macs every key arrives as itself."
+msgstr "PC에서는 각 키가 같은 위치의 키로 전달되어 Command가 Windows 키로 전달돼요. Mac 두 대 사이에서는 모든 키가 그대로 전달돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "On"
+msgstr "켜짐"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Off"
+msgstr "꺼짐"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS {version} is available."
+msgstr "BackOS {version}을(를) 사용할 수 있어요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Download BackOS {version}"
+msgstr "BackOS {version} 다운로드"
+
+#. {reason} is the system's reason for refusing the login item.
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "macOS refused: {reason}"
+msgstr "macOS에서 거부했어요: {reason}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Requires approval. Allow BackOS in System Settings, General, Login Items."
+msgstr "로그인 항목 상태: 승인 필요. 시스템 설정, 일반, 로그인 항목에서 WindowsOS를 허용하세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Requires approval. Move BackOS to Applications and reopen it before allowing it in Login Items."
+msgstr "로그인 항목 상태: 승인 필요. WindowsOS를 응용 프로그램으로 옮기고 다시 연 뒤 로그인 항목에서 허용하세요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name}'s ways"
+msgstr "{name}의 경로"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Editing {name}'s ways ·"
+msgstr "{name}의 경로 편집 중 ·"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Jump keys and permissions are set on {name}."
+msgstr "점프 키와 권한은 {name}에서 설정해요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Changes go to {name} at once."
+msgstr "변경 사항이 {name}에 즉시 반영돼요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Restore"
+msgstr "복원"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Delete"
+msgstr "삭제"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The order follows the tiles from top to bottom, then left to right. This Mac is always in the cycle. Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "순서는 타일의 위에서 아래, 왼쪽에서 오른쪽을 따라요. 이 Mac은 항상 순환에 포함돼요. 타일의 체크 상자로 순환에 넣을 컴퓨터를 고르세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "The order follows the tiles from top to bottom, then left to right. This Mac is always in the cycle."
+msgstr "순서는 타일의 위에서 아래, 왼쪽에서 오른쪽을 따라요. 이 Mac은 항상 순환에 포함돼요."
+
+#. {name} is the machine name.
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "{name} 제거"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "the {side} edge"
+msgstr "{side} 가장자리"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Hold {key}"
+msgstr "{key} 길게 누르기"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Double-tap {key}"
+msgstr "{key} 두 번 누르기"
+
+#: mac_app/kvm_bridge_app.py mac_app/link_state.py
+#, python-brace-format
+msgid "Waking {name}. It connects on its own once it is up."
+msgstr "{name}을(를) 깨우는 중이에요. 켜지면 자동으로 연결돼요."
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "BackOS needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch BackOS once you have given them."
+msgstr "WindowsOS에는 두 가지가 모두 필요하며 각각 허용해야 해요. macOS는 허용 이후에 시작된 프로세스에만 키보드 이벤트를 전달하므로, 허용한 뒤 WindowsOS를 다시 실행하세요."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Settings…"
+msgstr "설정…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Reload configuration"
+msgstr "구성 다시 불러오기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Open log folder"
+msgstr "로그 폴더 열기"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS {version} is available…"
+msgstr "BackOS {version}을(를) 사용할 수 있어요…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "This Mac drives {name}"
+msgstr "이 Mac이 {name}을(를) 조작해요"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "{name} drives this Mac"
+msgstr "{name}이(가) 이 Mac을 조작해요"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Same as crossing: {name}"
+msgstr "전환과 동일: {name}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name}, {intensity}"
+msgstr "{name}, {intensity}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A tick at a quarter, half and three quarters of the push, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "미는 동안 4분의 1, 절반, 4분의 3 지점에서 한 번씩 틱 소리가 나고, 포인터가 넘어갈 때 두 번 울려요. macOS는 트랙패드에 손가락이 닿아 있을 때만 재생하므로 체험을 길게 누르세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "One tick halfway through the push, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "미는 중간에 한 번 틱 소리가 나고, 포인터가 넘어갈 때 두 번 울려요. macOS는 트랙패드에 손가락이 닿아 있을 때만 재생하므로 체험을 길게 누르세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing on the way in, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "미는 동안에는 울리지 않고, 포인터가 넘어갈 때 두 번 울려요. macOS는 트랙패드에 손가락이 닿아 있을 때만 재생하므로 체험을 길게 누르세요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Follows this Mac's mouse or trackpad on every screen; each screen supplies its own zones. This screen's {side} edge lights to show the resistance."
+msgstr "모든 화면에서 이 Mac의 마우스나 트랙패드를 따라가요. 각 화면이 자체 영역을 제공해요. 이 화면의 {side} 가장자리가 켜져 저항을 보여줘요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not save this Mac's name: {error}"
+msgstr "이 Mac의 이름을 저장하지 못했어요: {error}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not save the machine's name: {error}"
+msgstr "컴퓨터 이름을 저장하지 못했어요: {error}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Not found. Check BackOS is installed in Applications, then turn it on again."
+msgstr "로그인 항목 상태: 찾을 수 없음. WindowsOS가 응용 프로그램에 설치되어 있는지 확인한 뒤 다시 켜세요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not open Login Items settings: {reason}"
+msgstr "로그인 항목 설정을 열지 못했어요: {reason}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name} has no way back to {machine} except the shortcut and a shake."
+msgstr "{name}에서 {machine}(으)로 돌아오는 방법은 단축키와 흔들기뿐이에요."
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Before {name} changed it"
+msgstr "{name}이(가) 변경하기 전"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "{date} · {reason}"
+msgstr "{date} · {reason}"
+
+#. {detail} is a diagnostic reason supplied by macOS.
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Retrying input capture…"
+msgstr "입력 캡처를 다시 시도하는 중…"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "The address and port of {name}, the first machine paired. Another machine is changed by pairing it again."
+msgstr "처음 페어링한 컴퓨터 {name}의 주소와 포트예요. 다른 컴퓨터는 다시 페어링해서 바꿔요."
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Crossing to {name} while it sleeps sends a wake-up packet and waits for it."
+msgstr "{name}이(가) 절전 중일 때 전환하면 깨우기 패킷을 보내고 기다려요."
+
+#. {error} is the system error message.
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not save the change: {error}"
+msgstr "변경 사항을 저장하지 못했어요: {error}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "{error}"
+msgstr "{error}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Login item status: {status}. Move BackOS to Applications and open it there to start at login."
+msgstr "로그인 항목 상태: {status}. 로그인 시 시작하려면 WindowsOS를 응용 프로그램으로 옮기고 거기서 여세요."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Enabled. BackOS will start when you log in."
+msgstr "로그인 항목 상태: 사용 중. 로그인하면 WindowsOS가 시작돼요."
+
+#: mac_app/kvm_bridge_app.py mac_app/wake.py win_app/peers_view.py win_app/sender.py
+#, python-brace-format
+msgid "Waking {name}…"
+msgstr "{name}을(를) 깨우는 중…"
+
+#: mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Send input to {name}"
+msgstr "{name}(으)로 입력 보내기"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Not registered. Turn on Start BackOS when you log in."
+msgstr "로그인 항목 상태: 등록 안 됨. 로그인할 때 BackOS 시작을 켜세요."
+
+#. {detail} is a diagnostic reason supplied by macOS.
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+#, python-brace-format
+msgid "Retrying input capture… {detail}"
+msgstr "입력 캡처를 다시 시도하는 중… {detail}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Wake {name}"
+msgstr "{name} 깨우기"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Login item status: {status}."
+msgstr "로그인 항목 상태: {status}."
+
+#: mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/machines_win.py
+msgid "Leave out"
+msgstr "제외"
+
+#: mac_app/ledger.py
+msgid "Return saves, Escape cancels"
+msgstr "Return으로 저장, Escape로 취소"
+
+#: mac_app/ledger.py mac_app/machines_panel.py
+msgid "Only on this Mac"
+msgstr "이 Mac에서만"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Place it on the map"
+msgstr "맵에 배치하세요"
+
+#: mac_app/ledger.py
+msgid "No notch"
+msgstr "노치 없음"
+
+#: mac_app/ledger.py
+msgid "Return through the notch"
+msgstr "노치로 돌아오기"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Jump"
+msgstr "점프"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Clear"
+msgstr "지우기"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out"
+msgstr "제외됨"
+
+#: mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/machines_win.py
+msgid "Put back"
+msgstr "되돌리기"
+
+#: mac_app/ledger.py
+msgid "Machines and crossing ways"
+msgstr "컴퓨터 및 전환 경로"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Edges"
+msgstr "가장자리"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Corners"
+msgstr "모서리"
+
+#: mac_app/ledger.py mac_app/previews.py win_app/crossing_ledger.py
+msgid "Notch"
+msgstr "노치"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Keys"
+msgstr "키"
+
+#: mac_app/ledger.py mac_app/widgets.py win_app/widgets.py
+msgid "Press a key combination…"
+msgstr "키 조합을 누르세요…"
+
+#: mac_app/ledger.py mac_app/widgets.py win_app/kvm_bridge_win.py win_app/widgets.py
+msgid "Click again to cancel"
+msgstr "다시 클릭하면 취소돼요"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py
+msgid "Offline, ways kept"
+msgstr "오프라인, 경로 유지"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out machines stay paired and linked. The shortcut, menu and clipboard still reach them."
+msgstr "제외된 컴퓨터도 페어링과 연결은 유지돼요. 단축키, 메뉴, 클립보드로는 계속 닿아요."
+
+#: mac_app/ledger.py
+msgid "Leave this machine out of pointer crossings"
+msgstr "이 컴퓨터를 포인터 전환에서 제외"
+
+#: mac_app/ledger.py
+msgid "Notch, no notch"
+msgstr "노치, 노치 없음"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Return through the notch, on"
+msgstr "노치로 돌아오기, 켜짐"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Return through the notch, off"
+msgstr "노치로 돌아오기, 꺼짐"
+
+#: mac_app/ledger.py
+msgctxt "switch state"
+msgid "on"
+msgstr "켜짐"
+
+#: mac_app/ledger.py
+msgctxt "switch state"
+msgid "off"
+msgstr "꺼짐"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Notch, on"
+msgstr "노치, 켜짐"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Notch, off"
+msgstr "노치, 꺼짐"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Push into the notch to reach {name}"
+msgstr "{name}에 가려면 노치 쪽으로 미세요"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Coming back from {name}, arrive just below the notch"
+msgstr "{name}에서 돌아올 때 노치 바로 아래에 도착해요"
+
+#. {key} is the recorded key combination; {name} is the machine name.
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Press {key} to send input to {name}; press again to bring it home."
+msgstr "{key}을(를) 눌러 {name}(으)로 입력을 보내고, 다시 누르면 되돌아와요."
+
+#: mac_app/ledger.py mac_app/machines_panel.py
+#, python-brace-format
+msgid "Rename {name}"
+msgstr "{name} 이름 변경"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{side} edge"
+msgstr "{side} 가장자리"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out: Put back to change its ways"
+msgstr "제외됨: 경로를 바꾸려면 되돌리기"
+
+#: mac_app/ledger.py
+msgid "unavailable"
+msgstr "사용할 수 없음"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "macOS"
+msgstr "macOS"
+
+#: mac_app/ledger.py mac_app/machines.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Windows"
+msgstr "Windows"
+
+#: mac_app/ledger.py mac_app/machines.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Linux"
+msgstr "Linux"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Put back {name}"
+msgstr "{name} 되돌리기"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Leave out {name}"
+msgstr "{name} 제외"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: touches {name}; click to turn it {state}"
+msgstr "{edge}: {name}에 닿아요. 클릭하여 {state}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, touches {name}, {state}"
+msgstr "{edge}, {name}에 닿음, {state}"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, {state}"
+msgstr "{corner} 모서리, {state}"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side}, wraps"
+msgstr "{side}, 이어짐"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge} wraps round to {name}; click to remove"
+msgstr "{edge}이(가) {name}(으)로 이어져요. 클릭하여 제거"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, wraps round, {state}"
+msgstr "{edge}, 이어짐, {state}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it off"
+msgstr "{corner} 모서리: 클릭하여 끄기"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it on"
+msgstr "{corner} 모서리: 클릭하여 켜기"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{name}'s corner"
+msgstr "{name}의 모서리"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Place {name} beside this Mac first"
+msgstr "먼저 {name}을(를) 이 Mac 옆에 배치하세요"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "held by {name}"
+msgstr "{name}이(가) 사용 중"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, wraps round, kept"
+msgstr "{edge}, 이어짐, 유지됨"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, {third} third, {state}"
+msgstr "{edge}, {third} 3분의 1 구역, {state}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge} wraps round to {name} once Edge is on; click to turn Edge on"
+msgstr "가장자리를 켜면 {edge}이(가) {name}(으)로 이어져요. 클릭하여 가장자리 켜기"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: none of it is free just now; click to remove"
+msgstr "{edge}: 지금은 비어 있는 곳이 없어요. 클릭하여 제거"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: click to wrap round to {name}"
+msgstr "{edge}: 클릭하여 {name}(으)로 이어지게 하기"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side}, {name}"
+msgstr "{side}, {name}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: {name}'s"
+msgstr "{edge}: {name}의"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, held by {name}"
+msgstr "{edge}, {name}이(가) 사용 중"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{third} third: click to leave it out"
+msgstr "{third} 3분의 1 구역: 클릭하여 제외"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{third} third: click to turn it on"
+msgstr "{third} 3분의 1 구역: 클릭하여 켜기"
+
+#: mac_app/link_state.py
+msgid "BackOS keeps trying to reconnect."
+msgstr "WindowsOS가 계속 다시 연결을 시도해요."
+
+#: mac_app/link_state.py
+msgid "Disconnected"
+msgstr "연결 끊김"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Dropped"
+msgstr "끊어짐"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Live"
+msgstr "연결됨"
+
+#: mac_app/link_state.py
+msgid "Waking"
+msgstr "깨우는 중"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Tunnel"
+msgstr "터널"
+
+#: mac_app/link_state.py
+msgid "On Mac"
+msgstr "Mac에서"
+
+#: mac_app/link_state.py
+msgid "Setup"
+msgstr "설정"
+
+#: mac_app/link_state.py
+msgid "Pair a machine on Overview and BackOS connects on its own."
+msgstr "개요에서 컴퓨터를 페어링하면 WindowsOS가 자동으로 연결해요."
+
+#. a machine's address and port, as in "192.0.2.20 port 24820".
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{host} port {port}"
+msgstr "{host} 포트 {port}"
+
+#: mac_app/link_state.py
+msgid "Pairing removed"
+msgstr "페어링 제거됨"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/pages_win.py win_app/peers_view.py
+msgid "Refused"
+msgstr "거부됨"
+
+#: mac_app/link_state.py
+msgid "Token mismatch"
+msgstr "토큰 불일치"
+
+#: mac_app/link_state.py
+msgid "Version mismatch"
+msgstr "버전 불일치"
+
+#: mac_app/link_state.py
+msgid "Did not wake"
+msgstr "깨우지 못함"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "No reply"
+msgstr "응답 없음"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Blocked"
+msgstr "차단됨"
+
+#: mac_app/link_state.py
+msgid "macOS 27 blocked direct LAN access. Open BackOS Tunnel from Applications."
+msgstr "macOS 27에서 로컬 네트워크 직접 접근을 차단했어요. 응용 프로그램에서 BackOS Tunnel을 여세요."
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Unreachable"
+msgstr "연결 불가"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Not listening"
+msgstr "대기하지 않음"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "No receiver"
+msgstr "수신기 없음"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/kvm_bridge_win.py win_app/peers_view.py
+msgid "Waiting"
+msgstr "대기 중"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Looking"
+msgstr "찾는 중"
+
+#: mac_app/link_state.py
+msgid "Unlocking"
+msgstr "잠금 해제 중"
+
+#: mac_app/link_state.py
+msgid "Paused"
+msgstr "일시중지됨"
+
+#: mac_app/link_state.py
+msgid "Held"
+msgstr "고정됨"
+
+#: mac_app/link_state.py mac_app/pages.py win_app/pages_win.py
+msgid "Held: an app is full screen."
+msgstr "고정됨: 앱이 전체 화면이에요."
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "{status}. BackOS keeps trying to reconnect."
+msgstr "{status}. WindowsOS가 계속 다시 연결을 시도해요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "From {name}"
+msgstr "{name}에서"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this Mac. Push its pointer back through the edge it arrived by to send them home."
+msgstr "{name}의 키보드와 포인터가 이 Mac에 있어요. 도착한 가장자리로 포인터를 다시 밀면 돌려보내요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Connected to {name} through the macOS 27 tunnel."
+msgstr "macOS 27 터널로 {name}에 연결되었어요."
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Connected to {name}."
+msgstr "{name}에 연결되었어요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} no longer has this pairing: remove {name} here and pair the two again."
+msgstr "{name}에 더 이상 이 페어링이 없어요. 여기서 {name}을(를) 제거하고 다시 페어링하세요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} refused this Mac's token. Remove it, then pair again to write a fresh one."
+msgstr "{name}에서 이 Mac의 토큰을 거부했어요. 제거한 뒤 다시 페어링해서 새 토큰을 만드세요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} runs a different BackOS from this Mac. Update both to the same version."
+msgstr "{name}의 Beamer가 이 Mac과 달라요. 둘 다 같은 버전으로 업데이트하세요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} did not answer within a minute of the wake-up packet."
+msgstr "깨우기 패킷을 보낸 뒤 1분이 지나도 {name}에서 응답이 없었어요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{address} is not answering. {name} may be asleep or off this network."
+msgstr "{address}에서 응답이 없어요. {name}이(가) 절전 중이거나 이 네트워크에서 벗어났을 수 있어요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} answers, but BackOS is not listening on port {port}. Open BackOS on {name}."
+msgstr "{name}은(는) 응답하지만 WindowsOS가 포트 {port}에서 대기하고 있지 않아요. {name}에서 WindowsOS를 여세요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} stopped responding. BackOS keeps trying to reconnect."
+msgstr "{name}에서 응답이 멈췄어요. WindowsOS가 계속 다시 연결을 시도해요."
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Looking for {name}. It connects on its own once BackOS is open there."
+msgstr "{name}을(를) 찾는 중이에요. 거기서 WindowsOS를 열면 자동으로 연결돼요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} is at its lock screen and is unlocking itself; input follows once the desktop is back."
+msgstr "{name}이(가) 잠금 화면에서 스스로 잠금을 해제하는 중이에요. 데스크톱이 돌아오면 입력이 이어져요."
+
+#: mac_app/link_state.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "On {name}"
+msgstr "{name}에서"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "키보드와 포인터가 {name}에 있어요. 같은 동작을 다시 하면 돌아와요."
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Connected to {name}. Crossing is held, so you can lean on an edge."
+msgstr "{name}에 연결되었어요. 전환이 고정되어 있어 가장자리에 기대도 돼요."
+
+#: mac_app/login_item.py
+msgid "Not registered"
+msgstr "등록 안 됨"
+
+#: mac_app/login_item.py
+msgid "Enabled"
+msgstr "사용 중"
+
+#: mac_app/login_item.py
+msgid "Requires approval"
+msgstr "승인 필요"
+
+#: mac_app/login_item.py
+msgid "Not found"
+msgstr "찾을 수 없음"
+
+#: mac_app/login_item.py win_app/kvm_bridge_win.py
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "iPhone"
+msgstr "iPhone"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Android"
+msgstr "Android"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Other"
+msgstr "기타"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Needs re-pair"
+msgstr "다시 페어링 필요"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "NOT IN USE"
+msgstr "사용 안 함"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Pair again"
+msgstr "다시 페어링"
+
+#: mac_app/machines.py
+msgid "Driving this Mac"
+msgstr "이 Mac 조작 중"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Input here"
+msgstr "여기서 입력"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Version"
+msgstr "버전"
+
+#: mac_app/machines.py mac_app/machines_panel.py win_app/peers_view.py
+#, python-brace-format
+msgid "{address} · port {port}"
+msgstr "{address} · 포트 {port}"
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "{name} is not in use on this Mac."
+msgstr "{name}은(는) 이 Mac에서 사용하지 않아요."
+
+#: mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "{name} was paired on BackOS 1.4. Pair the two again to link them on 1.5.0."
+msgstr "{name}은(는) BackOS 1.4에서 페어링되었어요. 1.5.0에서 연결하려면 다시 페어링하세요."
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this Mac. Push the pointer back through the edge it arrived by to send them home."
+msgstr "{name}의 키보드와 포인터가 이 Mac에 있어요. 도착한 가장자리로 포인터를 다시 밀면 돌려보내요."
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "This Mac's keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "이 Mac의 키보드와 포인터가 {name}에 있어요. 같은 동작을 다시 하면 돌아와요."
+
+#: mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Waiting for {name} to connect."
+msgstr "{name}이(가) 연결되기를 기다리는 중이에요."
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Expires in {n} s"
+msgstr "{n}초 후 만료"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair nearby"
+msgstr "근처 페어링"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair a phone"
+msgstr "휴대폰 페어링"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair a machine"
+msgstr "컴퓨터 페어링"
+
+#: mac_app/machines_panel.py
+msgid "No machines paired yet."
+msgstr "아직 페어링된 컴퓨터가 없어요."
+
+#: mac_app/machines_panel.py
+msgid "BackOS connects to each machine on its own whenever both are running."
+msgstr "두 컴퓨터가 모두 실행 중이면 WindowsOS가 각 컴퓨터에 자동으로 연결해요."
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Show a code"
+msgstr "코드 표시"
+
+#: mac_app/machines_panel.py
+msgid "The pairing code as a QR code"
+msgstr "QR 코드로 된 페어링 코드"
+
+#: mac_app/machines_panel.py
+msgid "Cancel code"
+msgstr "코드 취소"
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing digits"
+msgstr "근처 페어링 숫자"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Confirm"
+msgstr "확인"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair"
+msgstr "페어링"
+
+#: mac_app/machines_panel.py
+msgid "Choose a machine, or type its address, then type the code it shows."
+msgstr "컴퓨터를 선택하거나 주소를 입력한 뒤, 그 컴퓨터에 표시된 코드를 입력하세요."
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "In use"
+msgstr "사용 중"
+
+#: mac_app/machines_panel.py
+msgid "This Mac drives it"
+msgstr "이 Mac이 조작해요"
+
+#: mac_app/machines_panel.py
+msgid "It drives this Mac"
+msgstr "이 Mac을 조작해요"
+
+#: mac_app/machines_panel.py
+msgid "Press Pair nearby on the other machine within 60 seconds."
+msgstr "60초 안에 다른 컴퓨터에서 근처 페어링을 누르세요."
+
+#: mac_app/machines_panel.py
+msgid "Choose a machine to pair nearby."
+msgstr "근처 페어링할 컴퓨터를 선택하세요."
+
+#: mac_app/machines_panel.py
+msgid "Compare all six digits on both machines, then confirm on each."
+msgstr "두 컴퓨터의 여섯 자리 숫자를 모두 비교한 뒤 각각 확인하세요."
+
+#: mac_app/machines_panel.py
+msgid "Waiting for confirmation on the other machine."
+msgstr "다른 컴퓨터의 확인을 기다리는 중이에요."
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing complete."
+msgstr "근처 페어링이 완료되었어요."
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing expired. Press Pair nearby to try again."
+msgstr "근처 페어링이 만료되었어요. 근처 페어링을 눌러 다시 시도하세요."
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing refused. Use a new window to try again."
+msgstr "근처 페어링이 거부되었어요. 새 창으로 다시 시도하세요."
+
+#: mac_app/machines_panel.py
+msgid "The new peer could not be saved."
+msgstr "새 피어를 저장하지 못했어요."
+
+#: mac_app/machines_panel.py
+msgid "That machine"
+msgstr "그 컴퓨터"
+
+#: mac_app/machines_panel.py
+msgid "Show a code on this Mac"
+msgstr "이 Mac에 코드 표시"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Enter a code from another machine"
+msgstr "다른 컴퓨터의 코드 입력"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "On this network"
+msgstr "이 네트워크"
+
+#: mac_app/machines_panel.py
+msgid "Address of a machine that is not listed"
+msgstr "목록에 없는 컴퓨터의 주소"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Not listed? Type its address."
+msgstr "목록에 없나요? 주소를 입력하세요."
+
+#: mac_app/machines_panel.py
+msgid "Code shown on the other machine"
+msgstr "다른 컴퓨터에 표시된 코드"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Re-pair"
+msgstr "다시 페어링"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pin address"
+msgstr "주소 고정"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Keeps this address through reconnects and re-pairing. Turn off to follow address changes automatically."
+msgstr "재연결과 다시 페어링 후에도 이 주소를 유지해요. 끄면 주소 변경을 자동으로 따라가요."
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Hide directions"
+msgstr "방향 숨기기"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Directions"
+msgstr "방향"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Keep"
+msgstr "유지"
+
+#: mac_app/machines_panel.py
+msgid "Pairing is not available on this Mac."
+msgstr "이 Mac에서는 페어링을 사용할 수 없어요."
+
+#: mac_app/machines_panel.py
+msgid "Connecting to the selected machine…"
+msgstr "선택한 컴퓨터에 연결하는 중…"
+
+#: mac_app/machines_panel.py win_app/crossing_ledger.py win_app/sender.py
+msgid "Another machine"
+msgstr "다른 컴퓨터"
+
+#: mac_app/machines_panel.py
+msgid "Looking for machines running BackOS. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."
+msgstr "WindowsOS를 실행 중인 컴퓨터를 찾는 중이에요. 다른 컴퓨터에서 WindowsOS를 열면 여기에 나타나요. VPN이나 게스트 Wi-Fi에서는 나타나지 않을 수 있으니 아래에 주소를 입력하세요."
+
+#. {name} and {address} come from the other machine.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, older BackOS"
+msgstr "{name}, {address}, 이전 BackOS"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, showing a code"
+msgstr "{name}, {address}, 코드 표시 중"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, already paired"
+msgstr "{name}, {address}, 이미 페어링됨"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, open pairing on it"
+msgstr "{name}, {address}, 그쪽에서 페어링 열기"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Older BackOS"
+msgstr "이전 BackOS"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "showing a code"
+msgstr "코드 표시 중"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Already paired"
+msgstr "이미 페어링됨"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Open pairing on it"
+msgstr "그쪽에서 페어링 열기"
+
+#: mac_app/machines_panel.py
+msgid "On the other machine, open BackOS, choose this Mac in its list and type the code."
+msgstr "다른 컴퓨터에서 WindowsOS를 열고 목록에서 이 Mac을 선택한 뒤 코드를 입력하세요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {state}"
+msgstr "{name}, {state}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Name for {name}"
+msgstr "{name}의 이름"
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Off: no input or settings link to {name}. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "꺼짐: {name}과(와) 입력 또는 설정 연결이 없어요. 페어링, 방향, 경로, 점프 키는 유지돼요. 다시 연결하려면 여기서 켜세요."
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "{action} {name}"
+msgstr "{action} {name}"
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Input moves only when this Mac enables this switch and {name} enables It drives this Mac."
+msgstr "이 Mac에서 이 스위치를 켜고 {name}에서 이 Mac 조작을 켜야 입력이 이동해요."
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Input moves only when {name} enables This machine drives it and this Mac enables this switch."
+msgstr "{name}에서 이 컴퓨터가 조작을 켜고 이 Mac에서 이 스위치를 켜야 입력이 이동해요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{action} directions for {name}"
+msgstr "{name}의 방향 {action}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Remove {name}? It stays paired on that machine until you remove this one there too."
+msgstr "{name}을(를) 제거할까요? 그 컴퓨터에서도 이 Mac을 제거하기 전까지는 그쪽에 페어링이 남아 있어요."
+
+#: mac_app/machines_panel.py
+msgid "The QR is hidden while addresses are hidden."
+msgstr "주소를 숨기면 QR도 숨겨져요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Pairing with {name}…"
+msgstr "{name}과(와) 페어링하는 중…"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Paired with {name}. Connecting…"
+msgstr "{name}과(와) 페어링되었어요. 연결하는 중…"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Re-pair {name}"
+msgstr "{name} 다시 페어링"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Left out of the layout. The shortcut and the menu still reach it."
+msgstr "배치에서 제외됨. 단축키와 메뉴로는 계속 닿아요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Off: {name} cannot connect or drive this Mac. Turn it back on here to reconnect."
+msgstr "꺼짐: {name}이(가) 연결하거나 이 Mac을 조작할 수 없어요. 다시 연결하려면 여기서 켜세요."
+
+#: mac_app/machines_panel.py
+msgid "Hide"
+msgstr "숨기기"
+
+#: mac_app/machines_panel.py
+msgid "Show"
+msgstr "표시"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Confirm removing {name}"
+msgstr "{name} 제거 확인"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Keep {name}"
+msgstr "{name} 유지"
+
+#: mac_app/machines_panel.py
+msgid "this machine"
+msgstr "이 컴퓨터"
+
+#: mac_app/machines_panel.py
+msgid "The same code as a QR, for a phone to scan."
+msgstr "휴대폰으로 스캔할 수 있는 같은 코드의 QR이에요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "BackOS cannot look for machines: {reason}"
+msgstr "WindowsOS가 컴퓨터를 찾을 수 없어요: {reason}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Code shown on {name}"
+msgstr "{name}에 표시된 코드"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "The code is {n} digits."
+msgstr "코드는 {n}자리예요."
+
+#. {error} is the system error message.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Could not remove it: {error}"
+msgstr "제거하지 못했어요: {error}"
+
+#. {error} is the system error message.
+#: mac_app/machines_panel.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Nearby pairing is not available: {error}"
+msgstr "근처 페어링을 사용할 수 없어요: {error}"
+
+#: mac_app/machines_panel.py
+msgid "Not selected"
+msgstr "선택 안 됨"
+
+#: mac_app/machines_panel.py
+msgid "No network address found"
+msgstr "네트워크 주소를 찾지 못했어요"
+
+#: mac_app/machines_panel.py
+msgid "No QR while this Mac has no address."
+msgstr "이 Mac에 주소가 없으면 QR이 표시되지 않아요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name} is not showing a code yet. Show one in BackOS on it first."
+msgstr "{name}에 아직 코드가 표시되어 있지 않아요. 먼저 그 컴퓨터의 WindowsOS에서 코드를 표시하세요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Six digits, as shown on {name}."
+msgstr "{name}에 표시된 여섯 자리 숫자예요."
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "No QR: {reason}"
+msgstr "QR 없음: {reason}"
+
+#: mac_app/nativo_mac.py
+msgid ""
+"No Screen Recording permission.\n"
+"Turn it on in System Settings › Privacy."
+msgstr ""
+"화면 기록 권한이 없습니다.\n"
+"시스템 설정 › 개인정보 보호에서 켜세요."
+
+#: mac_app/nativo_mac.py
+msgid "Open Settings…"
+msgstr "설정 열기…"
+
+#: mac_app/nativo_mac.py
+msgid "Appearance and Language"
+msgstr "외관 및 언어"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "근처 기기와 페어링…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "코드 입력…"
+
+#: mac_app/nativo_mac.py
+msgid "to the left of this Mac"
+msgstr "이 Mac의 왼쪽"
+
+#: mac_app/nativo_mac.py
+msgid "to the right of this Mac"
+msgstr "이 Mac의 오른쪽"
+
+#: mac_app/nativo_mac.py
+msgid "above this Mac"
+msgstr "이 Mac의 위"
+
+#: mac_app/nativo_mac.py
+msgid "below this Mac"
+msgstr "이 Mac의 아래"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "연결되지 않음"
+
+#: mac_app/nativo_mac.py
+msgid "Menu bar"
+msgstr "메뉴 막대"
+
+#: mac_app/nativo_mac.py
+msgid "Use one keyboard, mouse and clipboard across this Mac and your other computers. Move the pointer to the edge of the screen to cross."
+msgstr "이 Mac과 다른 컴퓨터에서 키보드, 마우스, 클립보드 하나를 함께 씁니다. 포인터를 화면 가장자리로 옮기면 넘어갑니다."
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "이름"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "이름 변경…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "현재 포인터"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "컴퓨터"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "키보드 및 마우스 공유"
+
+#. the name of Beamer's window switcher section (Option-Tab), not the operating system.
+#. name of the section with the open windows and the captures (Alt+Tab), not the OS.
+#: mac_app/nativo_mac.py mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "창"
+
+#: mac_app/nativo_mac.py
+msgid "Open windows and recent captures from both computers"
+msgstr "두 컴퓨터의 열린 창과 최근 캡처"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "{name}에 연결됨"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "강조 색상"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "날짜 및 시간 형식"
+
+#: mac_app/nativo_mac.py
+msgid "No machines paired yet"
+msgstr "아직 페어링된 기기가 없습니다"
+
+#: mac_app/nativo_mac.py
+msgid "From System Settings"
+msgstr "시스템 설정에서"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "시스템과 동일"
+
+#: mac_app/pages.py
+msgid "This Mac only."
+msgstr "이 Mac 전용이에요."
+
+#: mac_app/pages.py
+msgid "The notch is this Mac only."
+msgstr "노치는 이 Mac 전용이에요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Changes apply as you make them."
+msgstr "변경 사항은 즉시 적용돼요."
+
+#: mac_app/pages.py
+msgid "Closing this window keeps BackOS running in the menu bar."
+msgstr "이 창을 닫아도 WindowsOS는 메뉴 막대에서 계속 실행돼요."
+
+#: mac_app/pages.py
+msgid "Simple"
+msgstr "간단히"
+
+#: mac_app/pages.py
+msgid "Ways below lead to the selected machine. Its side is shared with that machine. Resistance, drag protection and Shortcut apply to this Mac's input for every destination."
+msgstr "아래 경로는 선택한 컴퓨터로 이어져요. 그쪽 방향은 해당 컴퓨터와 공유돼요. 저항, 드래그 보호, 단축키는 모든 목적지에 대해 이 Mac의 입력에 적용돼요."
+
+#: mac_app/pages.py
+msgid "Used on this screen. Shared animation settings may follow another machine; Animate, window appearance, notch and trackpad controls stay on this Mac."
+msgstr "이 화면에서 사용해요. 공유 애니메이션 설정은 다른 컴퓨터를 따를 수 있으며, 애니메이션, 창 외관, 노치, 트랙패드 설정은 이 Mac에 유지돼요."
+
+#: mac_app/pages.py
+msgid "Modifier keys and Stays here belong to this Mac's input. Pointer speed and scrolling belong to this screen when another machine drives it. Every machine keeps its own."
+msgstr "수정 키와 여기에 유지는 이 Mac의 입력에 속해요. 포인터 속도와 스크롤은 다른 컴퓨터가 조작할 때 이 화면에 속해요. 각 컴퓨터가 자체 값을 유지해요."
+
+#: mac_app/pages.py
+msgid "Classic"
+msgstr "클래식"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Signal"
+msgstr "시그널"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Colourful"
+msgstr "컬러풀"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Ocean"
+msgstr "오션"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Sunset"
+msgstr "선셋"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Aurora"
+msgstr "오로라"
+
+#: mac_app/pages.py
+msgid "to the left of"
+msgstr "왼쪽:"
+
+#: mac_app/pages.py
+msgid "to the right of"
+msgstr "오른쪽:"
+
+#: mac_app/pages.py
+msgid "This corner crosses its left or right edge."
+msgstr "이 모서리는 왼쪽 또는 오른쪽 가장자리로 전환돼요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "On. Pause it to lean on an edge without switching."
+msgstr "켜짐. 가장자리에 기대려면 일시중지하세요. 전환되지 않아요."
+
+#: mac_app/pages.py
+msgid "the edge"
+msgstr "가장자리"
+
+#: mac_app/pages.py
+msgid "a corner"
+msgstr "모서리"
+
+#: mac_app/pages.py
+msgid "With only the notch or a corner on, input arrives by the notch's or corner's own side, so this choice does nothing on this Mac; the other machine's own push still follows it."
+msgstr "노치나 모서리만 켜져 있으면 입력이 노치나 모서리 쪽으로 도착하므로 이 Mac에서는 이 선택이 아무 효과가 없어요. 다른 컴퓨터 자체의 밀기는 여전히 이를 따라요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Overview"
+msgstr "개요"
+
+#: mac_app/pages.py
+msgid "Where input is, whether each link is up, and the controls you reach for every day. Pair your machines here first."
+msgstr "입력 위치, 각 연결 상태, 매일 쓰는 컨트롤이 있어요. 먼저 여기서 컴퓨터를 페어링하세요."
+
+#: mac_app/pages.py
+msgid "Permissions"
+msgstr "권한"
+
+#: mac_app/pages.py
+msgid "macOS must allow BackOS to read this Mac's input and to move its pointer and type when another machine drives it."
+msgstr "macOS에서 WindowsOS가 이 Mac의 입력을 읽고, 다른 컴퓨터가 조작할 때 포인터를 움직이고 입력할 수 있도록 허용해야 해요."
+
+#: mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Keyboard"
+msgstr "키보드"
+
+#: mac_app/pages.py
+msgid "How this Mac's modifier keys arrive on other machines, which keys and buttons stay on this Mac, and how fast another machine's pointer moves here. The switch key is on the Crossing page."
+msgstr "이 Mac의 수정 키가 다른 컴퓨터에 전달되는 방식, 이 Mac에 유지할 키와 버튼, 다른 컴퓨터의 포인터가 여기서 움직이는 속도를 설정해요. 전환 키는 전환 페이지에 있어요."
+
+#: mac_app/pages.py
+msgid "How crossing looks and feels on this Mac: the edge, the corner, the notch and the trackpad."
+msgstr "이 Mac에서 전환이 보이고 느껴지는 방식이에요. 가장자리, 모서리, 노치, 트랙패드를 설정해요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Connection"
+msgstr "연결"
+
+#: mac_app/pages.py
+msgid "Local connection details for the first machine you paired. Pair again to change another machine's entry."
+msgstr "처음 페어링한 컴퓨터의 로컬 연결 정보예요. 다른 컴퓨터 항목을 바꾸려면 다시 페어링하세요."
+
+#: mac_app/pages.py
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the menu bar."
+msgstr "변경 사항은 즉시 적용돼요. 이 창을 닫아도 WindowsOS는 메뉴 막대에서 계속 실행돼요."
+
+#: mac_app/pages.py
+msgid "Where the other machine is"
+msgstr "다른 컴퓨터의 위치"
+
+#: mac_app/pages.py
+msgid "Not paired yet, so no edge or shortcut moves input until you pair a machine on Overview."
+msgstr "아직 페어링되지 않아서, 개요에서 컴퓨터를 페어링하기 전에는 어떤 가장자리나 단축키도 입력을 옮기지 않아요."
+
+#: mac_app/pages.py
+msgid "No machine is driven by this Mac, so edges and the shortcut do nothing."
+msgstr "이 Mac이 조작하는 컴퓨터가 없어서 가장자리와 단축키가 동작하지 않아요."
+
+#: mac_app/pages.py
+msgid "Not connected to any machine, so edges and the shortcut do nothing yet."
+msgstr "연결된 컴퓨터가 없어서 아직 가장자리와 단축키가 동작하지 않아요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Only the shortcut is switched on; there is nothing to pause."
+msgstr "단축키만 켜져 있어서 일시중지할 것이 없어요."
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when BackOS restarts."
+msgstr "다른 컴퓨터의 포인터를 포함해 이 화면을 통한 포인터 전환을 일시중지해요. 단축키와 점프 키는 계속 작동해요. WindowsOS를 다시 시작하면 초기화돼요."
+
+#: mac_app/pages.py
+msgid "This Mac has no notch, so this only shows how it would look."
+msgstr "이 Mac에는 노치가 없어서 모양만 미리 보여줘요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{names} already cross from the {side} edge of this Mac. The thirds you pick go to {name}; the rest stay where they are."
+msgstr "{names}이(가) 이미 이 Mac의 {side} 가장자리에서 전환돼요. 선택한 3분의 1 구역은 {name}에 지정되고 나머지는 그대로 남아요."
+
+#: mac_app/pages.py
+msgid "At the notch, Glow and Beam do not draw: the notch style you choose here plays instead, and their tiles show it."
+msgstr "노치에서는 글로우와 빔이 그려지지 않아요. 대신 여기서 고른 노치 스타일이 재생되며 타일에 표시돼요."
+
+#: mac_app/pages.py
+msgid "Plays Glow"
+msgstr "글로우 재생"
+
+#: mac_app/pages.py
+msgid "Closes onto the pointer"
+msgstr "포인터 쪽으로 닫힘"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{names} already crosses from the {side} edge of this Mac. The thirds you pick go to {name}; the rest stay with {holder}."
+msgstr "{names}이(가) 이미 이 Mac의 {side} 가장자리에서 전환돼요. 선택한 3분의 1 구역은 {name}에 지정되고 나머지는 {holder}에 남아요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "Not placed yet: {names}"
+msgstr "아직 배치되지 않음: {names}"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "Where {name} is"
+msgstr "{name}의 위치"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing. {name} draws its own form round the notch."
+msgstr "{place}은(는) 들어오는 경로가 아니라서 모양만 미리 보여줘요. 전환에서 켜세요. {name}이(가) 노치 주변에 자체 형태를 그려요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} draws its own form round the notch."
+msgstr "{name}이(가) 노치 주변에 자체 형태를 그려요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "With only the notch or a corner on, input arrives by the notch's or corner's own side, so this choice does nothing on this Mac; {name}'s own push still follows it."
+msgstr "노치나 모서리만 켜져 있으면 입력이 노치나 모서리 쪽으로 도착하므로 이 Mac에서는 이 선택이 아무 효과가 없어요. {name} 자체의 밀기는 여전히 이를 따라요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is {position} this Mac."
+msgstr "{name}은(는) 이 Mac의 {position}에 있어요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is not placed yet."
+msgstr "{name}은(는) 아직 배치되지 않았어요."
+
+#: mac_app/pages.py
+msgid "No way in is on."
+msgstr "켜진 들어오는 경로가 없어요."
+
+#: mac_app/pages.py
+msgid "Bring input back"
+msgstr "입력 되돌리기"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing."
+msgstr "{place}은(는) 들어오는 경로가 아니라서 모양만 미리 보여줘요. 전환에서 켜세요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing. At the notch, Glow and Beam do not draw: the notch style you choose here plays instead, and their tiles show it."
+msgstr "{place}은(는) 들어오는 경로가 아니라서 모양만 미리 보여줘요. 전환에서 켜세요. 노치에서는 글로우와 빔이 그려지지 않아요. 대신 여기서 고른 노치 스타일이 재생되며 타일에 표시돼요."
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is unavailable"
+msgstr "{name}을(를) 사용할 수 없어요"
+
+#: mac_app/previews.py win_app/kvm_bridge_win.py
+msgid "Edge"
+msgstr "가장자리"
+
+#: mac_app/previews.py win_app/kvm_bridge_win.py
+msgid "Corner"
+msgstr "모서리"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "오늘"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "어제"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "탐색"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "열기"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "Space"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "미리보기"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "닫기"
+
+#: mac_app/timeline_mac.py win_app/crossing_ledger.py
+msgid "PC"
+msgstr "PC"
+
+#: mac_app/timeline_mac.py
+#, python-brace-format
+msgid "{n} on this Mac"
+msgstr "이 Mac에 {n}개"
+
+#: mac_app/timeline_mac.py
+msgid "Open windows"
+msgstr "열린 창"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "전체"
+
+#. filter chip in the Windows section: only the open windows ("All · Open · Captures").
+#: mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "열린 창"
+
+#: mac_app/timeline_mac.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "캡처"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{name}에 {n}개"
+
+#: mac_app/wake.py win_app/sender.py
+#, python-brace-format
+msgid "{name} did not wake"
+msgstr "{name}을(를) 깨우지 못했어요"
+
+#: mac_app/wake.py win_app/sender.py
+msgid "Could not send the wake-up packet"
+msgstr "깨우기 패킷을 보내지 못했어요"
+
+#: mac_app/wake.py win_app/sender.py
+#, python-brace-format
+msgid "{name} is awake — switch again to send input"
+msgstr "{name}이(가) 깨어 있어요 — 입력을 보내려면 다시 전환하세요"
+
+#: mac_app/widgets.py
+msgid "Press a key…"
+msgstr "키를 누르세요…"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Click, then press the key"
+msgstr "클릭한 뒤 키를 누르세요"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Click, then press a key combination"
+msgstr "클릭한 뒤 키 조합을 누르세요"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Add a key or button"
+msgstr "키 또는 버튼 추가"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Press a key or button…"
+msgstr "키 또는 버튼을 누르세요…"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py win_app/widgets.py
+msgid "Click, then press it"
+msgstr "클릭한 뒤 누르세요"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Choose a key combination"
+msgstr "키 조합 선택"
+
+#: mac_app/widgets.py
+msgid "Add a key or button that stays on this Mac"
+msgstr "이 Mac에 유지할 키 또는 버튼 추가"
+
+#. {key} is the key combination recorded by the person.
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "Shortcut key, {key}"
+msgstr "단축키, {key}"
+
+#. {key} is the key combination recorded by the person.
+#. {key} is the key combination recorded for a machine.
+#: mac_app/widgets.py win_app/widgets.py
+#, python-brace-format
+msgid "Jump straight here key, {key}"
+msgstr "바로 이동 키, {key}"
+
+#: mac_app/widgets.py win_app/crossing_ledger.py
+msgid "Set a key"
+msgstr "키 설정"
+
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "Digit {n}"
+msgstr "숫자 {n}"
+
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "{name}  ⌘{key}"
+msgstr "{name}  ⌘{key}"
+
+#: win_app/admin_mode.py
+msgid "This setting is only available on Windows."
+msgstr "이 설정은 Windows에서만 사용할 수 있어요."
+
+#: win_app/admin_mode.py
+msgid "Install BackOS to control administrator windows. This setting is unavailable in portable mode."
+msgstr "관리자 창을 제어하려면 WindowsOS를 설치하세요. 이 설정은 휴대용 모드에서 사용할 수 없어요."
+
+#: win_app/admin_mode.py
+msgid "This setting needs BackOS to run as the signed-in account."
+msgstr "이 설정을 쓰려면 WindowsOS가 로그인한 계정으로 실행되어야 해요."
+
+#: win_app/admin_mode.py
+msgid "This setting needs a Windows administrator account."
+msgstr "이 설정에는 Windows 관리자 계정이 필요해요."
+
+#: win_app/admin_mode.py
+msgid "Enable Windows User Account Control to use this setting."
+msgstr "이 설정을 사용하려면 Windows 사용자 계정 컨트롤을 켜세요."
+
+#: win_app/admin_mode.py
+msgid "Windows could not check this account's administrator permission."
+msgstr "Windows에서 이 계정의 관리자 권한을 확인하지 못했어요."
+
+#: win_app/admin_mode.py
+msgid "Windows could not start the administrator setting change."
+msgstr "Windows에서 관리자 설정 변경을 시작하지 못했어요."
+
+#: win_app/admin_mode.py
+msgid "The administrator setting could not be changed. Your previous setting has been kept."
+msgstr "관리자 설정을 변경하지 못했어요. 이전 설정이 유지되었어요."
+
+#: win_app/admin_mode.py
+msgid "Start at sign-in could not be changed. Your previous setting has been kept."
+msgstr "로그인 시 시작 설정을 변경하지 못했어요. 이전 설정이 유지되었어요."
+
+#: win_app/admin_mode.py
+msgid "Windows could not find the desktop shell. Start Windows Explorer and try again. Your previous setting has been kept."
+msgstr "Windows에서 데스크톱 셸을 찾지 못했어요. Windows 탐색기를 시작한 뒤 다시 시도하세요. 이전 설정이 유지되었어요."
+
+#: win_app/admin_mode.py
+msgid "Administrator permission was cancelled. Your previous setting has been kept."
+msgstr "관리자 권한 요청이 취소되었어요. 이전 설정이 유지되었어요."
+
+#: win_app/crossing_ledger.py
+msgid "Return saves, Escape cancels · Only on this PC"
+msgstr "Return으로 저장, Escape로 취소 · 이 PC에서만"
+
+#: win_app/crossing_ledger.py
+msgid "Clear jump key"
+msgstr "점프 키 지우기"
+
+#: win_app/crossing_ledger.py
+msgid "Return here"
+msgstr "여기로 돌아오기"
+
+#: win_app/crossing_ledger.py
+msgid "Leave this machine out of crossings"
+msgstr "이 컴퓨터를 전환에서 제외"
+
+#: win_app/crossing_ledger.py
+msgid "How each machine is reached"
+msgstr "각 컴퓨터에 닿는 방법"
+
+#: win_app/crossing_ledger.py
+msgid "turn it off"
+msgstr "끄기"
+
+#: win_app/crossing_ledger.py
+msgid "turn it on"
+msgstr "켜기"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, {third} third, {state}"
+msgstr "{side} 가장자리, {third} 3분의 1 구역, {state}"
+
+#: win_app/crossing_ledger.py
+msgid "on"
+msgstr "켜짐"
+
+#: win_app/crossing_ledger.py
+msgid "off"
+msgstr "꺼짐"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{third} third: click to {action}"
+msgstr "{third} 3분의 1 구역: 클릭하여 {action}"
+
+#: win_app/crossing_ledger.py
+msgid "leave it out"
+msgstr "제외"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Choose a key combination to jump to {name} and back."
+msgstr "{name}(으)로 이동했다가 돌아오는 키 조합을 선택하세요."
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, touches {name}, {state}"
+msgstr "{side} 가장자리, {name}에 닿음, {state}"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, held by {name}"
+msgstr "{corner} 모서리, {name}이(가) 사용 중"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: touches {name}; click to {action}"
+msgstr "{side} 가장자리: {name}에 닿아요. 클릭하여 {action}"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, on"
+msgstr "{side} 가장자리, 이어짐, 켜짐"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, unavailable"
+msgstr "{corner} 모서리, 사용할 수 없음"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge wraps round to {name}; click to remove"
+msgstr "{side} 가장자리가 {name}(으)로 이어져요. 클릭하여 제거"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, kept"
+msgstr "{side} 가장자리, 이어짐, 유지됨"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Place {name} beside this {platform} first"
+msgstr "먼저 {name}을(를) 이 {platform} 옆에 배치하세요"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it {state}"
+msgstr "{corner} 모서리: 클릭하여 {state}"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge wraps round to {name} once Edge is on; click to turn Edge on"
+msgstr "가장자리를 켜면 {side} 가장자리가 {name}(으)로 이어져요. 클릭하여 가장자리 켜기"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: none of it is free just now; click to remove"
+msgstr "{side} 가장자리: 지금은 비어 있는 곳이 없어요. 클릭하여 제거"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: {name}'s"
+msgstr "{side} 가장자리: {name}의"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, held by {name}"
+msgstr "{side} 가장자리, {name}이(가) 사용 중"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, off"
+msgstr "{side} 가장자리, 이어짐, 꺼짐"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: click to wrap round to {name}"
+msgstr "{side} 가장자리: 클릭하여 {name}(으)로 이어지게 하기"
+
+#: win_app/diagram.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "This PC"
+msgstr "이 PC"
+
+#: win_app/diagram.py
+msgid "Tile size can be changed by dragging a corner or pressing Alt+arrow."
+msgstr "모서리를 드래그하거나 Alt+방향키를 눌러 타일 크기를 바꿀 수 있어요."
+
+#: win_app/diagram.py
+msgid "Arrangement"
+msgstr "배열"
+
+#: win_app/diagram.py
+msgid "Crossing layout"
+msgstr "전환 배치"
+
+#: win_app/diagram.py
+msgid "at a corner of This PC"
+msgstr "이 PC의 모서리"
+
+#: win_app/diagram.py
+msgid "Crosses."
+msgstr "전환됨."
+
+#: win_app/diagram.py
+msgid "THIS PC"
+msgstr "이 PC"
+
+#. {name} is a machine name; {position} is relative to this PC; {detail} optionally names the third crossed.
+#: win_app/diagram.py
+#, python-brace-format
+msgid "{name}, {position}{detail}. {result}"
+msgstr "{name}, {position}{detail}. {result}"
+
+#: win_app/diagram.py
+msgctxt "list"
+msgid "; "
+msgstr "; "
+
+#: win_app/diagram.py
+msgid "Rename this computer on Overview."
+msgstr "개요에서 이 컴퓨터의 이름을 바꾸세요."
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "{side} of This PC"
+msgstr "이 PC의 {side}"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid ", {part} third"
+msgstr ", {part} 3분의 1 구역"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "Current pressure {pressure} of {threshold} pointer units at the {edge} edge."
+msgstr "{edge} 가장자리의 현재 압력 {pressure} / {threshold} 포인터 단위."
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "No push. Current pressure is 0 of {threshold} pointer units."
+msgstr "밀지 않음. 현재 압력은 0 / {threshold} 포인터 단위예요."
+
+#: win_app/firewall_win.py
+msgid "Windows treats this network as public; if you trust it, change its network profile to Private in Windows Settings."
+msgstr "Windows가 이 네트워크를 공용으로 취급해요. 신뢰한다면 Windows 설정에서 네트워크 프로필을 개인으로 바꾸세요."
+
+#: win_app/firewall_win.py
+msgid "BackOS's firewall rules need attention; run the BackOS installer again to repair them for private networks."
+msgstr "WindowsOS의 방화벽 규칙을 확인해야 해요. BackOS 설치 프로그램을 다시 실행하여 개인 네트워크용 규칙을 복구하세요."
+
+#: win_app/firewall_win.py win_app/linux_stand_ins.py
+msgid "Check again"
+msgstr "다시 확인"
+
+#: win_app/firewall_win.py
+msgid "BackOS cannot check Windows Firewall without administrator permission; run the BackOS installer again to repair its rules."
+msgstr "관리자 권한 없이는 WindowsOS가 Windows 방화벽을 확인할 수 없어요. BackOS 설치 프로그램을 다시 실행하여 규칙을 복구하세요."
+
+#: win_app/firewall_win.py
+msgid "BackOS could not check Windows Firewall. Check again; if the problem continues, run the BackOS installer again to repair its rules."
+msgstr "WindowsOS가 Windows 방화벽을 확인하지 못했어요. 다시 확인하고, 문제가 계속되면 BackOS 설치 프로그램을 다시 실행하여 규칙을 복구하세요."
+
+#: win_app/firewall_win.py
+msgid "Windows Firewall has a block rule affecting BackOS's input or pairing traffic; ask your administrator to review BackOS's inbound block rules in Windows Firewall."
+msgstr "Windows 방화벽에 WindowsOS의 입력 또는 페어링 트래픽에 영향을 주는 차단 규칙이 있어요. 관리자에게 Windows 방화벽의 BackOS 인바운드 차단 규칙을 검토해 달라고 요청하세요."
+
+#: win_app/firewall_win.py
+msgid "this private network"
+msgstr "이 개인 네트워크"
+
+#: win_app/firewall_win.py
+msgid "this network"
+msgstr "이 네트워크"
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "Windows Firewall lets your other machines reach BackOS on port {port} on {where}, and lets a new machine discover this PC."
+msgstr "Windows 방화벽은 다른 컴퓨터가 {where}에서 포트 {port}으로 WindowsOS에 접속하는 것과 새 컴퓨터가 이 PC를 찾는 것을 허용해요."
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "This managed network needs Windows Firewall rules for BackOS; ask your administrator to allow its receiver on TCP {port} and pairing on UDP and TCP {pairing_port} for the Domain profile."
+msgstr "이 관리형 네트워크에는 WindowsOS용 Windows 방화벽 규칙이 필요해요. 관리자에게 도메인 프로필에서 TCP {port}의 수신기와 UDP 및 TCP {pairing_port}의 페어링을 허용해 달라고 요청하세요."
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "BackOS uses custom port {port}; ask your administrator to allow that port for BackOS on trusted networks."
+msgstr "WindowsOS가 사용자 지정 포트 {port}을(를) 사용해요. 관리자에게 신뢰할 수 있는 네트워크에서 WindowsOS용으로 그 포트를 허용해 달라고 요청하세요."
+
+#: win_app/global_shortcut_portal.py
+msgid "Send input to another machine"
+msgstr "다른 컴퓨터로 입력 보내기"
+
+#: win_app/identify_overlay.py
+msgid "BackOS — Identify screens"
+msgstr "BackOS — 화면 식별"
+
+#: win_app/input_blocker.py
+msgid "the foreground window"
+msgstr "전경 창"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input while {app} was in front. Click a normal window on this PC to continue."
+msgstr "{app}이(가) 맨 앞에 있는 동안 Windows가 WindowsOS의 입력을 차단했어요. 계속하려면 이 PC의 일반 창을 클릭하세요."
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
+msgstr "{app}이(가) GameInput의 시스템 창이라서 Windows가 WindowsOS의 입력을 차단했어요. 계속하려면 이 PC의 일반 창을 클릭하세요."
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
+msgstr "{app}이(가) 시스템 수준 창이라서 Windows가 WindowsOS의 입력을 차단했어요. 로컬에서 사용한 뒤 계속하려면 이 PC의 일반 창을 클릭하세요."
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is running as administrator. Click a normal window on this PC to continue."
+msgstr "{app}이(가) 관리자 권한으로 실행 중이라서 Windows가 WindowsOS의 입력을 차단했어요. 계속하려면 이 PC의 일반 창을 클릭하세요."
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input while {app} was in front. Windows did not allow BackOS to inspect this window's process. Click a normal window on this PC to continue."
+msgstr "{app}이(가) 맨 앞에 있는 동안 Windows가 WindowsOS의 입력을 차단했어요. Windows가 WindowsOS의 이 창 프로세스 검사를 허용하지 않았어요. 계속하려면 이 PC의 일반 창을 클릭하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS's website"
+msgstr "BackOS 웹사이트"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receiver stopped"
+msgstr "수신기 중지됨"
+
+#: win_app/kvm_bridge_win.py
+msgid "Waiting for a machine"
+msgstr "컴퓨터를 기다리는 중"
+
+#: win_app/kvm_bridge_win.py
+msgid "Machine connected"
+msgstr "컴퓨터 연결됨"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receiver needs attention"
+msgstr "수신기 확인 필요"
+
+#: win_app/kvm_bridge_win.py
+msgid "Stopped"
+msgstr "중지됨"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Connected"
+msgstr "연결됨"
+
+#: win_app/kvm_bridge_win.py
+msgid "Error"
+msgstr "오류"
+
+#: win_app/kvm_bridge_win.py
+msgid "On a Mac, Ctrl arrives as Command and the Windows key as Control, so Ctrl+C copies there too. Between two PCs every key arrives as itself."
+msgstr "Mac에서는 Ctrl이 Command로, Windows 키가 Control로 전달되어 Ctrl+C로 복사도 돼요. PC 두 대 사이에서는 모든 키가 그대로 전달돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "On a Mac, each key arrives as the Mac key in the same place: Ctrl as Control, the Windows key as Command. Between two PCs every key arrives as itself."
+msgstr "Mac에서는 각 키가 같은 위치의 Mac 키로 전달돼요. Ctrl은 Control로, Windows 키는 Command로 전달돼요. PC 두 대 사이에서는 모든 키가 그대로 전달돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "To a Mac: Alt becomes Command and Win becomes Option; Ctrl stays Control."
+msgstr "Mac으로: Alt는 Command가, Win은 Option이 되고, Ctrl은 Control로 유지돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "These keep working on this PC while its input is on another machine: a mouse's back button for this PC's browser, say, or a volume key for its speakers."
+msgstr "입력이 다른 컴퓨터에 있는 동안에도 이 항목은 이 PC에서 계속 작동해요. 예를 들어 마우스 뒤로 가기 버튼은 이 PC의 브라우저에, 볼륨 키는 스피커에 적용돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Nothing yet. Every key and button goes to the machine that has input. Add one to keep it here: a mouse's back button for this PC's browser, say, or a volume key for its speakers."
+msgstr "아직 없어요. 모든 키와 버튼은 입력을 가진 컴퓨터로 가요. 여기에 유지하려면 추가하세요. 예를 들어 마우스 뒤로 가기 버튼은 이 PC의 브라우저에, 볼륨 키는 스피커에 적용돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Top-left"
+msgstr "왼쪽 위"
+
+#: win_app/kvm_bridge_win.py
+msgid "Top-right"
+msgstr "오른쪽 위"
+
+#: win_app/kvm_bridge_win.py
+msgid "Bottom-left"
+msgstr "왼쪽 아래"
+
+#: win_app/kvm_bridge_win.py
+msgid "Bottom-right"
+msgstr "오른쪽 아래"
+
+#: win_app/kvm_bridge_win.py
+msgid "Mac keyboard layout"
+msgstr "Mac 키보드 배열"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Sets the effect's playback time. Current value: {value}."
+msgstr "효과의 재생 시간을 설정해요. 현재 값: {value}."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Sets effect depth relative to the shorter screen edge. Current value: {value}."
+msgstr "짧은 화면 가장자리를 기준으로 효과 깊이를 설정해요. 현재 값: {value}."
+
+#: win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Only on this computer"
+msgstr "이 컴퓨터에서만"
+
+#: win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Only on this PC"
+msgstr "이 PC에서만"
+
+#: win_app/kvm_bridge_win.py
+msgid "Linux permissions"
+msgstr "Linux 권한"
+
+#: win_app/kvm_bridge_win.py
+msgid "Send input — Input Capture"
+msgstr "입력 보내기 — 입력 캡처"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receive input — Remote Desktop"
+msgstr "입력 받기 — 원격 데스크톱"
+
+#: win_app/kvm_bridge_win.py
+msgid "Tray"
+msgstr "트레이"
+
+#: win_app/kvm_bridge_win.py
+msgid "Show in tray"
+msgstr "트레이에 표시"
+
+#: win_app/kvm_bridge_win.py
+msgid "Keyboard and mouse"
+msgstr "키보드 및 마우스"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Send input across"
+msgstr "입력 건너 보내기"
+
+#: win_app/kvm_bridge_win.py
+msgid "Switch on This PC drives it for a machine above to send input from here."
+msgstr "위 컴퓨터로 여기서 입력을 보내려면 이 PC가 조작함을 켜세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the desktop lets input go to another machine only when the pointer pushes through an edge, so this button cannot send it."
+msgstr "Wayland에서는 포인터가 가장자리를 밀고 나갈 때만 데스크톱이 입력을 다른 컴퓨터로 보내므로 이 버튼으로는 보낼 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Hold this PC's edges while an app on it is full screen"
+msgstr "이 PC의 앱이 전체 화면일 때 가장자리 유지"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's pointer hides while it drives another machine, and after another machine stops driving it, until its own mouse moves."
+msgstr "이 PC의 포인터는 다른 컴퓨터를 조작하는 동안과, 다른 컴퓨터의 조작이 끝난 뒤 이 PC의 마우스를 움직일 때까지 숨겨져요."
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland your desktop controls pointer hiding while this PC drives another machine. BackOS cannot hide the pointer after another machine stops driving this PC."
+msgstr "Wayland에서는 이 PC가 다른 컴퓨터를 조작하는 동안 포인터 숨김을 데스크톱이 제어해요. 다른 컴퓨터의 조작이 끝난 뒤에는 Beamer가 포인터를 숨길 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland BackOS cannot see a full-screen app, or a mouse button held before the pointer reaches an edge, so the edges are never held for one and a drag can cross."
+msgstr "Wayland에서는 WindowsOS가 전체 화면 앱이나 포인터가 가장자리에 닿기 전에 누른 마우스 버튼을 볼 수 없어서, 그런 경우에도 가장자리가 고정되지 않고 드래그 중에 전환될 수 있어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Keep this PC awake while another machine drives it"
+msgstr "다른 컴퓨터가 조작하는 동안 이 PC를 깨어 있게 유지"
+
+#: win_app/kvm_bridge_win.py
+msgid "Control administrator windows"
+msgstr "관리자 창 제어"
+
+#: win_app/kvm_bridge_win.py
+msgid "Waiting for Windows permission…"
+msgstr "Windows 권한을 기다리는 중…"
+
+#: win_app/kvm_bridge_win.py
+msgid "At sign-in"
+msgstr "로그인 시"
+
+#: win_app/kvm_bridge_win.py
+msgid "Windows could not identify the signed-in account, so start at sign-in is unavailable."
+msgstr "Windows에서 로그인한 계정을 확인하지 못해 로그인 시 시작을 사용할 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "In the tray, with no window."
+msgstr "창 없이 트레이에서 실행해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Alt-click a display to split or group · drag to move · click a third of a lit edge to leave it out · drag a corner to resize"
+msgstr "Alt 클릭으로 디스플레이 분할 또는 묶기 · 드래그하여 이동 · 켜진 가장자리의 3분의 1 구역을 클릭하여 제외 · 모서리를 드래그하여 크기 조절"
+
+#: win_app/kvm_bridge_win.py
+msgid "Back to This PC"
+msgstr "이 PC로 돌아가기"
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Earlier ways"
+msgstr "이전 경로"
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+#, python-brace-format
+msgid "hold {key}"
+msgstr "{key} 길게 누르기"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "double-tap {key}"
+msgstr "{key} 두 번 누르기"
+
+#: win_app/kvm_bridge_win.py
+msgid "Don't cross while dragging with this PC's pointer"
+msgstr "이 PC의 포인터로 드래그하는 동안에는 전환하지 않기"
+
+#: win_app/kvm_bridge_win.py
+msgid "Switches the moment this PC's pointer touches the edge. Each screen supplies its own zones."
+msgstr "이 PC의 포인터가 가장자리에 닿는 즉시 전환해요. 각 화면이 자체 영역을 제공해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Reverse scrolling from other machines"
+msgstr "다른 컴퓨터의 스크롤 방향 반전"
+
+#: win_app/kvm_bridge_win.py
+msgid "Stays on this PC"
+msgstr "이 PC에 유지"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the shortcut only brings input back: the desktop lets input go to another machine only when the pointer pushes through an edge, and keys on the Stays on this PC list cannot stay here while input is away."
+msgstr "Wayland에서는 단축키가 입력을 되돌리기만 해요. 포인터가 가장자리를 밀고 나갈 때만 데스크톱이 입력을 다른 컴퓨터로 보내므로, 입력이 떠나 있는 동안 이 PC에 유지 목록의 키는 여기에 남을 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Send input out with Super+Shift+B"
+msgstr "Super+Shift+B로 입력 보내기"
+
+#: win_app/kvm_bridge_win.py
+msgid "From here, where the double-tap cannot be seen, the key combination pushes the pointer through the edge to the machine the shortcut goes to. The desktop asks once to allow it, and its keyboard settings can change the keys."
+msgstr "두 번 누르기를 인식할 수 없는 여기서는 이 키 조합이 포인터를 가장자리 밖으로 밀어 단축키가 가리키는 컴퓨터로 보내요. 데스크톱이 한 번 허용을 요청하며, 키는 데스크톱의 키보드 설정에서 바꿀 수 있어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "None: this PC keeps its own Design."
+msgstr "없음: 이 PC는 자체 디자인을 유지해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "System follows your Linux desktop's light or dark setting."
+msgstr "시스템은 Linux 데스크톱의 라이트 또는 다크 설정을 따라요."
+
+#: win_app/kvm_bridge_win.py
+msgid "System follows Windows' light or dark setting."
+msgstr "시스템은 Windows의 라이트 또는 다크 설정을 따라요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Animate crossings on this PC"
+msgstr "이 PC에서 전환 애니메이션 사용"
+
+#: win_app/kvm_bridge_win.py
+msgid "Jump arrivals use this screen's landing animation too."
+msgstr "점프 도착에도 이 화면의 도착 애니메이션을 사용해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "For shortcut, menu and jump arrivals. Same as crossing uses this screen's crossing style."
+msgstr "단축키, 메뉴, 점프로 도착할 때 적용돼요. 전환과 동일은 이 화면의 전환 스타일을 사용해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "For the crossing and the shortcut alike"
+msgstr "전환과 단축키 모두에 적용"
+
+#: win_app/kvm_bridge_win.py
+msgid "Addresses"
+msgstr "주소"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's address"
+msgstr "이 PC의 주소"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's listening port"
+msgstr "이 PC의 수신 대기 포트"
+
+#: win_app/kvm_bridge_win.py
+msgid "Save and reconnect"
+msgstr "저장 후 다시 연결"
+
+#: win_app/kvm_bridge_win.py
+msgid "Saved."
+msgstr "저장했어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Linux firewall"
+msgstr "Linux 방화벽"
+
+#: win_app/kvm_bridge_win.py win_app/linux_stand_ins.py
+msgid "BackOS's firewall check is not yet on Linux."
+msgstr "WindowsOS의 방화벽 확인은 아직 Linux에서 지원되지 않아요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Windows Firewall"
+msgstr "Windows 방화벽"
+
+#: win_app/kvm_bridge_win.py
+msgid "Checking Windows Firewall…"
+msgstr "Windows 방화벽 확인 중…"
+
+#: win_app/kvm_bridge_win.py
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "This PC drives machines"
+msgstr "이 PC가 컴퓨터를 조작해요"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Machines drive this PC"
+msgstr "컴퓨터가 이 PC를 조작해요"
+
+#: win_app/kvm_bridge_win.py
+msgid "On this PC"
+msgstr "이 PC에서"
+
+#: win_app/kvm_bridge_win.py
+msgid "Protect BackOS Portable"
+msgstr "BackOS Portable 보호"
+
+#: win_app/kvm_bridge_win.py
+msgid "Unlock BackOS Portable"
+msgstr "BackOS Portable 잠금 해제"
+
+#: win_app/kvm_bridge_win.py
+msgid "Choose a passphrase of at least 12 characters. You need it each time BackOS starts. It protects pairing keys if this folder is lost. A forgotten passphrase cannot be recovered."
+msgstr "12자 이상의 암호를 정하세요. WindowsOS를 시작할 때마다 필요해요. 이 폴더를 잃어버려도 페어링 키를 보호해요. 잊어버린 암호는 복구할 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Enter the passphrase for this portable folder."
+msgstr "이 휴대용 폴더의 암호를 입력하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS requests keyboard and pointer access when each Wayland session starts."
+msgstr "WindowsOS는 Wayland 세션이 시작될 때마다 키보드와 포인터 접근을 요청해요."
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Not requested"
+msgstr "요청 안 됨"
+
+#: win_app/kvm_bridge_win.py
+msgid "Ask again"
+msgstr "다시 요청"
+
+#: win_app/kvm_bridge_win.py
+msgid "Download portable zip"
+msgstr "휴대용 zip 다운로드"
+
+#: win_app/kvm_bridge_win.py
+msgid "Input:"
+msgstr "입력:"
+
+#: win_app/kvm_bridge_win.py
+msgid "Delay:"
+msgstr "지연:"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Off until you turn it on."
+msgstr "이 PC만의 선택이며 다른 컴퓨터와 공유되지 않아요. 켜기 전에는 꺼져 있어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Turning it off forgets what was kept."
+msgstr "이 PC만의 선택이며 다른 컴퓨터와 공유되지 않아요. 끄면 유지하던 항목이 지워져요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Off, this PC also ignores a lock from another machine. Esc three times always works."
+msgstr "끄면 이 PC는 다른 컴퓨터의 잠금도 무시해요. Esc 세 번은 항상 작동해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines."
+msgstr "이 PC만의 선택이며 다른 컴퓨터와 공유되지 않아요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Use Windows permission prompts locally."
+msgstr "Windows 권한 요청을 로컬에서 사용하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS could not read this PC's administrator setting. Restart BackOS to try again."
+msgstr "WindowsOS가 이 PC의 관리자 설정을 읽지 못했어요. WindowsOS를 다시 시작하여 다시 시도하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS will run as administrator on this PC. Changing this restarts BackOS; Windows may ask for permission."
+msgstr "Beamer가 이 PC에서 관리자 권한으로 실행돼요. 변경하면 Beamer가 다시 시작되며 Windows에서 권한을 요청할 수 있어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Start BackOS when you sign in"
+msgstr "로그인할 때 BackOS 시작"
+
+#: win_app/kvm_bridge_win.py
+msgid "Start at sign-in needs BackOS to run as the signed-in account."
+msgstr "로그인 시 시작을 쓰려면 WindowsOS가 로그인한 계정으로 실행되어야 해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map."
+msgstr "각 칩은 이 화면의 한 방향이에요. 클릭하여 추가하거나 제거하세요. 컴퓨터가 닿는 방향은 켜진 3분의 1 구역에서 전환되고, 다른 빈 방향은 돌아 들어가 반대편으로 도착해요. 모서리는 대각선으로 미는 동작이며 맵에서 정사각형으로 표시돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Push back the way you came: where an edge leads back to This PC"
+msgstr "온 길로 되밀기: 가장자리가 이 PC로 이어질 때"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC keeps its own ways"
+msgstr "이 PC는 자체 경로를 유지해요"
+
+#: win_app/kvm_bridge_win.py
+msgid "Follows this PC's mouse or trackpad on every screen; each screen supplies its own zones."
+msgstr "모든 화면에서 이 PC의 마우스나 트랙패드를 따라가요. 각 화면이 자체 영역을 제공해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "For the trackpad or mouse of whichever machine drives this PC."
+msgstr "이 PC를 조작하는 컴퓨터의 트랙패드나 마우스에 적용돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "That could not be saved, so the list is unchanged."
+msgstr "저장하지 못해서 목록이 바뀌지 않았어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Shortcut key"
+msgstr "단축키"
+
+#: win_app/kvm_bridge_win.py
+msgid "That key cannot be the shortcut. Choose a modifier such as Right Ctrl, a function key, or a key like Insert or Scroll Lock."
+msgstr "그 키는 단축키로 쓸 수 없어요. 오른쪽 Ctrl 같은 수정 키, 기능 키, Insert나 Scroll Lock 같은 키를 고르세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Sets depth relative to the shorter screen edge."
+msgstr "짧은 화면 가장자리를 기준으로 깊이를 설정해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the desktop does not let BackOS draw at the edges of the screen, so crossings show no effect on this machine. The other machines still show theirs."
+msgstr "Wayland에서는 데스크톱이 WindowsOS가 화면 가장자리에 그리는 것을 허용하지 않아서 이 컴퓨터에는 전환 효과가 표시되지 않아요. 다른 컴퓨터에서는 계속 표시돼요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Current chain: {names}"
+msgstr "현재 체인: {names}"
+
+#: win_app/kvm_bridge_win.py
+msgid "Pairing is not available: this PC's settings could not be read."
+msgstr "페어링을 사용할 수 없어요. 이 PC의 설정을 읽지 못했어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "The QR holds this PC's address, so it is not shown while Hide addresses is on."
+msgstr "QR에는 이 PC의 주소가 들어 있어서 주소 숨기기가 켜져 있는 동안에는 표시되지 않아요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Hides every IP and hardware address in this window and the tray."
+msgstr "이 창과 트레이의 모든 IP 및 하드웨어 주소를 숨겨요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Not known yet"
+msgstr "아직 알 수 없음"
+
+#: win_app/kvm_bridge_win.py
+msgid "Portable mode leaves Windows Firewall unchanged. Your network must already allow BackOS."
+msgstr "휴대용 모드에서는 Windows 방화벽을 변경하지 않아요. 네트워크가 이미 WindowsOS를 허용해야 해요."
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Portable — settings and pairing keys stay in this folder, protected by your passphrase. Administrator apps cannot be controlled."
+msgstr "휴대용 — 설정과 페어링 키가 이 폴더에 남고 암호로 보호돼요. 관리자 앱은 제어할 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Enter the passphrase again."
+msgstr "암호를 다시 입력하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "With it off, closing the window quits BackOS. Open BackOS again to bring the window back."
+msgstr "끄면 창을 닫을 때 WindowsOS가 종료돼요. 창을 다시 보려면 WindowsOS를 다시 여세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "This desktop has no system tray, so BackOS's window is all there is: closing it quits BackOS."
+msgstr "이 데스크톱에는 시스템 트레이가 없어서 WindowsOS의 창이 전부예요. 창을 닫으면 WindowsOS가 종료돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Update through your software store, or download the Flatpak from the release page and open it."
+msgstr "소프트웨어 스토어에서 업데이트하거나, 릴리스 페이지에서 Flatpak을 내려받아 여세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS waits for your Mac and opens in the tray when it turns on."
+msgstr "WindowsOS가 Mac을 기다리다가 Mac이 켜지면 트레이에서 열려요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS will not start by itself."
+msgstr "WindowsOS가 자동으로 시작되지 않아요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Seam crossings need X11 on Linux."
+msgstr "이음새 전환은 Linux에서 X11이 필요해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "These ways could not be saved. Try again."
+msgstr "이 경로를 저장하지 못했어요. 다시 시도하세요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Shortcut: {shortcut} (set in {link})"
+msgstr "단축키: {shortcut} ({link}에서 설정)"
+
+#: win_app/kvm_bridge_win.py
+msgid "That position cannot connect this machine."
+msgstr "그 위치는 이 컴퓨터를 연결할 수 없어요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{value} px"
+msgstr "{value} px"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{value} ms"
+msgstr "{value} ms"
+
+#: win_app/kvm_bridge_win.py
+msgid "The effects stopped working and are off until BackOS restarts, so crossings show Glow in the same colours. The log says why."
+msgstr "효과가 작동을 멈춰서 WindowsOS를 다시 시작할 때까지 꺼져 있어요. 전환에는 같은 색의 글로우가 표시돼요. 이유는 로그에 있어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS could not save the removal. Try again in a moment."
+msgstr "WindowsOS가 제거를 저장하지 못했어요. 잠시 후 다시 시도하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "port must be an integer from 1 to 65535"
+msgstr "포트는 1에서 65535 사이의 정수여야 해요"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Save failed"
+msgstr "저장 실패"
+
+#: win_app/kvm_bridge_win.py
+msgid "Another BackOS copy controls input on this PC. Quit it to use input in this copy."
+msgstr "다른 BackOS 사본이 이 PC의 입력을 제어하고 있어요. 이 사본에서 입력을 쓰려면 그것을 종료하세요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "<b>BackOS {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+msgstr "<b>BackOS {version}</b><br>모든 Mac과 PC를 위한 하나의 키보드와 마우스.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "The official Beamer is open and competes for ports {tcp} and {udp}. Close it (its tray icon → Quit) so the connection works."
+msgstr "공식 Beamer가 열려 있어 포트 {tcp}과(와) {udp}을(를) 두고 경쟁해요. 연결이 작동하도록 종료하세요 (트레이 아이콘 → 종료)."
+
+#: win_app/kvm_bridge_win.py
+msgid "Use at least 12 characters for the passphrase."
+msgstr "암호는 12자 이상이어야 해요."
+
+#: win_app/kvm_bridge_win.py
+msgid "The passphrases do not match. Try again."
+msgstr "암호가 일치하지 않아요. 다시 시도하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "The portable settings could not be unlocked or saved. Check the passphrase and that the folder is writable. Existing pairing keys have been kept."
+msgstr "휴대용 설정을 잠금 해제하거나 저장하지 못했어요. 암호와 폴더 쓰기 권한을 확인하세요. 기존 페어링 키는 유지되었어요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Ready on TCP port {port}"
+msgstr "TCP 포트 {port}에서 준비됨"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid ""
+"BackOS {version}\n"
+"{link}"
+msgstr ""
+"BackOS {version}\n"
+"{link}"
+
+#: win_app/kvm_bridge_win.py
+msgid "No portable download is available for this release. See What's new."
+msgstr "이 릴리스에는 휴대용 다운로드가 없어요. 새로운 기능을 확인하세요."
+
+#: win_app/kvm_bridge_win.py
+msgid "With Windows"
+msgstr "Windows와 함께"
+
+#: win_app/kvm_bridge_win.py
+msgid "Only when the Mac turns on"
+msgstr "Mac이 켜질 때만"
+
+#: win_app/kvm_bridge_win.py
+msgid "Manual"
+msgstr "수동"
+
+#: win_app/kvm_bridge_win.py
+msgid "These ways could not be changed."
+msgstr "이 경로를 변경하지 못했어요."
+
+#: win_app/kvm_bridge_win.py
+msgid "This desk is full. Remove an unused profile before adding more ways."
+msgstr "이 데스크가 가득 찼어요. 경로를 더 추가하기 전에 사용하지 않는 프로필을 제거하세요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{version} · only sees which side"
+msgstr "{version} · 방향만 인식해요"
+
+#. {side} is the direction of this screen's edge.
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Follows this PC's mouse or trackpad on every screen; each screen supplies its own zones. This screen's {side} edge lights to show the resistance."
+msgstr "모든 화면에서 이 PC의 마우스나 트랙패드를 따라가요. 각 화면이 자체 영역을 제공해요. 이 화면의 {side} 가장자리가 켜져 저항을 보여줘요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Remove {key}"
+msgstr "{key} 제거"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Pairing is not available: {error}"
+msgstr "페어링을 사용할 수 없어요: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "This PC's address: {address} · port {port}"
+msgstr "이 PC의 주소: {address} · 포트 {port}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS — {status}: {detail}"
+msgstr "BackOS — {status}: {detail}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not save this PC's name: {error}"
+msgstr "이 PC의 이름을 저장하지 못했어요: {error}"
+
+#: win_app/kvm_bridge_win.py
+msgid "Starts in the tray when you sign in, as administrator."
+msgstr "로그인하면 관리자 권한으로 트레이에서 시작돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Starts in the tray when you sign in, without an administrator prompt."
+msgstr "로그인하면 관리자 확인 없이 트레이에서 시작돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Only the installed app can start at sign-in."
+msgstr "설치된 앱만 로그인 시 시작할 수 있어요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Windows refused: {error}"
+msgstr "Windows에서 거부했어요: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Nearby pairing could not continue: {error}"
+msgstr "근처 페어링을 계속할 수 없어요: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not reload the configuration: {error}"
+msgstr "구성을 다시 불러오지 못했어요: {error}"
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray as administrator."
+msgstr "켜면 WindowsOS가 관리자 권한으로 트레이에서 시작돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray with your normal permissions."
+msgstr "켜면 WindowsOS가 일반 권한으로 트레이에서 시작돼요."
+
+#: win_app/kvm_bridge_win.py
+msgid "Give the profile a name of 1 to 32 characters."
+msgstr "프로필 이름은 1자에서 32자 사이로 정하세요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{blurb} It plays around the pointer when the shortcut or a menu brings input to this PC."
+msgstr "{blurb} 단축키나 메뉴로 입력이 이 PC에 올 때 포인터 주변에서 재생돼요."
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "the change failed: {error}"
+msgstr "변경에 실패했어요: {error}"
+
+#: win_app/machines_win.py
+msgid "Pairing code"
+msgstr "페어링 코드"
+
+#: win_app/machines_win.py
+msgid "Off on this PC: no input or settings link to this machine. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "이 PC에서 꺼짐: 이 컴퓨터와 입력 또는 설정 연결이 없어요. 페어링, 방향, 경로, 점프 키는 유지돼요. 다시 연결하려면 여기서 켜세요."
+
+#: win_app/machines_win.py
+msgid "This PC drives it"
+msgstr "이 PC가 조작해요"
+
+#: win_app/machines_win.py
+msgid "Input moves only when this PC enables this switch and the other machine enables It drives this PC."
+msgstr "이 PC에서 이 스위치를 켜고 다른 컴퓨터에서 이 PC 조작을 켜야 입력이 이동해요."
+
+#: win_app/machines_win.py
+msgid "It drives this PC"
+msgstr "이 PC를 조작해요"
+
+#: win_app/machines_win.py
+msgid "Input moves only when the other machine enables This machine drives it and this PC enables this switch."
+msgstr "다른 컴퓨터에서 이 컴퓨터가 조작을 켜고 이 PC에서 이 스위치를 켜야 입력이 이동해요."
+
+#: win_app/machines_win.py
+msgid "QR code for the pairing code"
+msgstr "페어링 코드의 QR 코드"
+
+#: win_app/machines_win.py
+msgid "Time left"
+msgstr "남은 시간"
+
+#: win_app/machines_win.py
+msgid "Nearby pairing status"
+msgstr "근처 페어링 상태"
+
+#: win_app/machines_win.py
+msgid "Nearby pairing time left"
+msgstr "근처 페어링 남은 시간"
+
+#: win_app/machines_win.py
+msgid "No other machine heard on this network yet."
+msgstr "이 네트워크에서 아직 다른 컴퓨터가 감지되지 않았어요."
+
+#: win_app/machines_win.py
+msgid "Address of the other machine"
+msgstr "다른 컴퓨터의 주소"
+
+#: win_app/machines_win.py
+msgid "Code"
+msgstr "코드"
+
+#: win_app/machines_win.py
+msgid "Show a code on this PC"
+msgstr "이 PC에 코드 표시"
+
+#: win_app/machines_win.py
+msgid "Pairing digits"
+msgstr "페어링 숫자"
+
+#: win_app/machines_win.py
+msgid "Pairing…"
+msgstr "페어링 중…"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pin address for {name}"
+msgstr "{name}의 주소 고정"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "{name}: {status}"
+msgstr "{name}: {status}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Off on this PC: no input or settings link to {name}. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "이 PC에서 꺼짐: {name}과(와) 입력 또는 설정 연결이 없어요. 페어링, 방향, 경로, 점프 키는 유지돼요. 다시 연결하려면 여기서 켜세요."
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Input moves only when this PC enables this switch and {name} enables It drives this PC."
+msgstr "이 PC에서 이 스위치를 켜고 {name}에서 이 PC 조작을 켜야 입력이 이동해요."
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Input moves only when {name} enables This PC drives it and this PC enables this switch."
+msgstr "{name}에서 이 PC가 조작을 켜고 이 PC에서 이 스위치를 켜야 입력이 이동해요."
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Selected: {name} · {platform}"
+msgstr "선택됨: {name} · {platform}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Remove {name}? {note}"
+msgstr "{name}을(를) 제거할까요? {note}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Off on this PC: {name} cannot connect or drive it. Turn it back on here to reconnect."
+msgstr "이 PC에서 꺼짐: {name}이(가) 연결하거나 이 PC를 조작할 수 없어요. 다시 연결하려면 여기서 켜세요."
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pairing digits {digits}"
+msgstr "페어링 숫자 {digits}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pairing code {digits}"
+msgstr "페어링 코드 {digits}"
+
+#: win_app/pages_win.py
+msgid "This PC only."
+msgstr "이 PC 전용이에요."
+
+#: win_app/pages_win.py
+msgid "Closing this window keeps BackOS running in the tray."
+msgstr "이 창을 닫아도 WindowsOS는 트레이에서 계속 실행돼요."
+
+#: win_app/pages_win.py
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the tray."
+msgstr "변경 사항은 즉시 적용돼요. 이 창을 닫아도 WindowsOS는 트레이에서 계속 실행돼요."
+
+#: win_app/pages_win.py
+msgid "The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "단축키는 홈 또는 마지막으로 사용 가능했던 컴퓨터로 전환해요. 사용할 수 없으면 사용 가능한 다른 컴퓨터가 입력을 받을 수 있어요."
+
+#: win_app/pages_win.py
+msgid "Ways below lead to the selected machine. Its side is shared with that machine. Resistance, drag protection and Shortcut apply to this PC's input for every destination."
+msgstr "아래 경로는 선택한 컴퓨터로 이어져요. 그쪽 방향은 해당 컴퓨터와 공유돼요. 저항, 드래그 보호, 단축키는 모든 목적지에 대해 이 PC의 입력에 적용돼요."
+
+#: win_app/pages_win.py
+msgid "Used on this screen. Shared animation settings may follow another machine; Animate and window appearance stay on this PC."
+msgstr "이 화면에서 사용해요. 공유 애니메이션 설정은 다른 컴퓨터를 따를 수 있으며, 애니메이션과 창 외관은 이 PC에 유지돼요."
+
+#: win_app/pages_win.py
+msgid "Modifier keys and Stays here belong to this PC's input. Pointer speed and scrolling belong to this screen when another machine drives it. Every machine keeps its own."
+msgstr "수정 키와 여기에 유지는 이 PC의 입력에 속해요. 포인터 속도와 스크롤은 다른 컴퓨터가 조작할 때 이 화면에 속해요. 각 컴퓨터가 자체 값을 유지해요."
+
+#: win_app/pages_win.py
+msgid "Ready"
+msgstr "준비됨"
+
+#: win_app/pages_win.py
+msgid "Unavailable"
+msgstr "사용할 수 없음"
+
+#: win_app/pages_win.py
+msgid "top-left"
+msgstr "왼쪽 위"
+
+#: win_app/pages_win.py
+msgid "top-right"
+msgstr "오른쪽 위"
+
+#: win_app/pages_win.py
+msgid "bottom-left"
+msgstr "왼쪽 아래"
+
+#: win_app/pages_win.py
+msgid "bottom-right"
+msgstr "오른쪽 아래"
+
+#: win_app/pages_win.py
+msgid "This PC is always in the shortcut's cycle."
+msgstr "이 PC는 항상 단축키 순환에 포함돼요."
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "to the right of this PC"
+msgstr "이 PC의 오른쪽"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "to the left of this PC"
+msgstr "이 PC의 왼쪽"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "above this PC"
+msgstr "이 PC의 위"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "below this PC"
+msgstr "이 PC의 아래"
+
+#: win_app/pages_win.py
+msgid "The machines paired with this PC, where input is right now, and the controls you reach for every day. Pair a machine here first."
+msgstr "이 PC와 페어링된 컴퓨터, 현재 입력 위치, 매일 쓰는 컨트롤이 있어요. 먼저 여기서 컴퓨터를 페어링하세요."
+
+#: win_app/pages_win.py
+msgid "Choose how the pointer or a key moves input to each machine, and how hard the edge pushes back first."
+msgstr "포인터나 키로 각 컴퓨터에 입력을 옮기는 방법과, 가장자리가 먼저 얼마나 세게 버틸지 정하세요."
+
+#: win_app/pages_win.py
+msgid "How this PC's Ctrl and Windows keys arrive on another machine, the keys and buttons that stay here, and how fast another machine's pointer moves here."
+msgstr "이 PC의 Ctrl과 Windows 키가 다른 컴퓨터에 전달되는 방식, 여기에 유지할 키와 버튼, 다른 컴퓨터의 포인터가 여기서 움직이는 속도를 설정해요."
+
+#: win_app/pages_win.py
+msgid "How crossing looks on this PC: the light as you push toward another machine, and where the pointer lands."
+msgstr "이 PC에서 전환이 보이는 방식이에요. 다른 컴퓨터 쪽으로 밀 때의 빛과 포인터가 도착하는 위치를 설정해요."
+
+#: win_app/pages_win.py
+msgid "This PC's network access, address and listening port; hide addresses in this window and tray."
+msgstr "이 PC의 네트워크 접근, 주소, 수신 대기 포트예요. 이 창과 트레이에서 주소를 숨길 수 있어요."
+
+#: win_app/pages_win.py
+msgid "Not paired yet, so no edge or shortcut moves input until you pair a machine above."
+msgstr "아직 페어링되지 않아서, 위에서 컴퓨터를 페어링하기 전에는 어떤 가장자리나 단축키도 입력을 옮기지 않아요."
+
+#: win_app/pages_win.py
+msgid "Above"
+msgstr "위"
+
+#: win_app/pages_win.py
+msgid "Below"
+msgstr "아래"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{place} is not one of this PC's ways in, so this only shows how it would look. Turn it on under Crossing."
+msgstr "{place}은(는) 이 PC의 들어오는 경로가 아니라서 모양만 미리 보여줘요. 전환에서 켜세요."
+
+#. {side} is the direction of the screen edge.
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{names} already cross from the {side} edge of this PC. The thirds you pick go to {name}; the rest stay where they are."
+msgstr "{names}이(가) 이미 이 PC의 {side} 가장자리에서 전환돼요. 선택한 3분의 1 구역은 {name}에 지정되고 나머지는 그대로 남아요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not learned yet: choose a side here or on {name}."
+msgstr "아직 파악되지 않음: 여기서 또는 {name}에서 방향을 선택하세요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{key}, twice"
+msgstr "{key}, 두 번"
+
+#. Several ways to move input, offered as alternatives.
+#: win_app/pages_win.py
+#, python-brace-format
+msgctxt "ways list"
+msgid "{head} or {last}"
+msgstr "{head} 또는 {last}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you {ways}."
+msgstr "{ways}하면 입력이 {name}(으)로 이동해요."
+
+#: win_app/pages_win.py
+msgid "The order follows the tiles from top to bottom, then left to right. This PC is always in the cycle."
+msgstr "순서는 타일의 위에서 아래, 왼쪽에서 오른쪽을 따라요. 이 PC는 항상 순환에 포함돼요."
+
+#: win_app/pages_win.py
+msgid "Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "타일의 체크 상자로 순환에 넣을 컴퓨터를 고르세요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{first} {second} {third}"
+msgstr "{first} {second} {third}"
+
+#. {side} is the direction of the screen edge.
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{names} already crosses from the {side} edge of this PC. The thirds you pick go to {name}; the rest stay with {holder}."
+msgstr "{names}이(가) 이미 이 PC의 {side} 가장자리에서 전환돼요. 선택한 3분의 1 구역은 {name}에 지정되고 나머지는 {holder}에 남아요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Waiting to hear from {name}. This PC cannot push into it until it has connected once."
+msgstr "{name}의 응답을 기다리는 중이에요. 한 번 연결되기 전에는 이 PC가 입력을 밀어 넣을 수 없어요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "This PC does not drive {name}, so edges and the shortcut do nothing."
+msgstr "이 PC가 {name}을(를) 조작하지 않아서 가장자리와 단축키가 동작하지 않아요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not connected to {name}, so edges and the shortcut do nothing yet. Check that it is switched on and lets this PC drive it."
+msgstr "{name}에 연결되지 않아서 아직 가장자리와 단축키가 동작하지 않아요. 켜져 있는지, 이 PC의 조작을 허용하는지 확인하세요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{key}, held"
+msgstr "{key}, 길게 누름"
+
+#. Two ways to move input, offered as alternatives.
+#: win_app/pages_win.py
+#, python-brace-format
+msgctxt "ways list"
+msgid "{first} or {last}"
+msgstr "{first} 또는 {last}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Nothing moves input to {name} until this PC knows which side it is on."
+msgstr "이 PC가 어느 방향인지 알기 전에는 {name}(으)로 입력을 옮길 방법이 없어요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Nothing moves input to {name}: choose at least one way below."
+msgstr "{name}(으)로 입력을 옮길 방법이 없어요. 아래에서 하나 이상 선택하세요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you {ways}. The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "{ways}하면 입력이 {name}(으)로 이동해요. 단축키는 홈 또는 마지막으로 사용 가능했던 컴퓨터로 전환해요. 사용할 수 없으면 사용 가능한 다른 컴퓨터가 입력을 받을 수 있어요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {ways}"
+msgstr "{ways}(으)로 밀기"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{action}."
+msgstr "{action}."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{shortcut}."
+msgstr "{shortcut}."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not placed yet: {machines}"
+msgstr "아직 배치되지 않음: {machines}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{name} is {position}"
+msgstr "{name}은(는) {position}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{first} {second}"
+msgstr "{first} {second}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you press {key} twice. Its edges and corner wait until this PC knows which side {name} is on."
+msgstr "{key}을(를) 두 번 누르면 입력이 {name}(으)로 이동해요. 이 PC가 {name}의 방향을 알 때까지 가장자리와 모서리는 대기해요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through the whole {edge} edge"
+msgstr "{edge} 가장자리 전체로 밀기"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {parts}"
+msgstr "{parts}(으)로 밀기"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push diagonally into the {corner} corner"
+msgstr "{corner} 모서리 쪽으로 대각선 밀기"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "No edge or corner leads to {name} yet: choose one below. The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "아직 {name}(으)로 이어지는 가장자리나 모서리가 없어요. 아래에서 선택하세요. 단축키는 홈 또는 마지막으로 사용 가능했던 컴퓨터로 전환해요. 사용할 수 없으면 사용 가능한 다른 컴퓨터가 입력을 받을 수 있어요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "No edge or corner leads to {name} yet: choose one below."
+msgstr "아직 {name}(으)로 이어지는 가장자리나 모서리가 없어요. 아래에서 선택하세요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {ways} to reach {name}"
+msgstr "{name}에 가려면 {ways}(으)로 밀기"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{shortcut}, or {action}."
+msgstr "{shortcut} 또는 {action}."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{machines}."
+msgstr "{machines}."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{line}."
+msgstr "{line}."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you hold {key}. Its edges and corner wait until this PC knows which side {name} is on."
+msgstr "{key}을(를) 길게 누르면 입력이 {name}(으)로 이동해요. 이 PC가 {name}의 방향을 알 때까지 가장자리와 모서리는 대기해요."
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "press {key} twice"
+msgstr "{key} 두 번 누르기"
+
+#: win_app/peers_view.py
+msgid "Driving this PC"
+msgstr "이 PC 조작 중"
+
+#: win_app/peers_view.py
+msgid "Locked"
+msgstr "잠김"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name} is not in use on this PC."
+msgstr "{name}은(는) 이 PC에서 사용하지 않아요."
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this PC. Push the pointer back through the edge it arrived by to send them home."
+msgstr "{name}의 키보드와 포인터가 이 PC에 있어요. 도착한 가장자리로 포인터를 다시 밀면 돌려보내요."
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name} is locked — unlock it at the Mac"
+msgstr "{name}이(가) 잠겨 있어요 — Mac에서 잠금을 해제하세요"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "This PC's keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "이 PC의 키보드와 포인터가 {name}에 있어요. 같은 동작을 다시 하면 돌아와요."
+
+#: win_app/portable_entry.py
+msgid "BackOS Portable needs its Beamer.portable marker and a writable folder beside the app. Move the whole folder to writable storage and try again."
+msgstr "BackOS Portable에는 Beamer.portable 표시 파일과 앱 옆의 쓰기 가능한 폴더가 필요해요. 폴더 전체를 쓰기 가능한 저장소로 옮긴 뒤 다시 시도하세요."
+
+#: win_app/portable_entry.py
+msgid "BackOS Portable"
+msgstr "BackOS Portable"
+
+#: win_app/screenshot_win.py
+msgid "Entire screen"
+msgstr "전체 화면"
+
+#: win_app/screenshot_win.py
+msgid "Selection"
+msgstr "선택 영역"
+
+#: win_app/screenshot_win.py
+msgid "Reading text…"
+msgstr "텍스트 읽는 중…"
+
+#: win_app/screenshot_win.py
+msgid "Pinned capture"
+msgstr "고정된 캡처"
+
+#: win_app/screenshot_win.py
+msgid "No text found"
+msgstr "텍스트를 찾지 못했습니다"
+
+#: win_app/screenshot_win.py
+msgid "Text could not be read"
+msgstr "텍스트를 읽을 수 없습니다"
+
+#: win_app/screenshot_win.py
+msgid "Save as…"
+msgstr "다른 이름으로 저장…"
+
+#: win_app/screenshot_win.py
+msgid "Save capture as"
+msgstr "캡처를 다른 이름으로 저장"
+
+#: win_app/screenshot_win.py
+msgid "PNG image (*.png)"
+msgstr "PNG 이미지 (*.png)"
+
+#: win_app/screenshot_win.py
+#, python-brace-format
+msgid "{colour} copied"
+msgstr "{colour} 복사됨"
+
+#: win_app/sender.py
+msgid "Not connected"
+msgstr "연결 안 됨"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} does not accept input from this one"
+msgstr "{name}에서 이 컴퓨터의 입력을 받지 않아요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} sent the input back"
+msgstr "{name}에서 입력을 돌려보냈어요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} would not take the input"
+msgstr "{name}에서 입력을 받지 않았어요"
+
+#: win_app/sender.py
+msgid "Cannot switch — on this desktop input goes to another machine only by pushing the pointer through an edge"
+msgstr "전환할 수 없어요 — 이 데스크톱에서는 포인터를 가장자리로 밀어야만 입력이 다른 컴퓨터로 가요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {name} could not be reached"
+msgstr "전환할 수 없어요 — {name}에 연결할 수 없었어요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {name} could not be reached while this PC is being driven"
+msgstr "전환할 수 없어요 — 이 PC가 조작당하는 동안 {name}에 연결할 수 없었어요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {reason}"
+msgstr "전환할 수 없어요 — {reason}"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{other} took over {name}"
+msgstr "{other}이(가) {name}을(를) 가져갔어요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} returned the input"
+msgstr "{name}에서 입력을 돌려줬어요"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — the desktop did not let BackOS send input to {name}"
+msgstr "전환할 수 없어요 — 데스크톱에서 Beamer가 {name}(으)로 입력을 보내는 것을 허용하지 않았어요"
+
+#: win_app/widgets.py
+msgid "Response time: no fresh measurement"
+msgstr "응답 시간: 새로 측정된 값 없음"
+
+#: win_app/widgets.py
+msgid "Response time: disconnected"
+msgstr "응답 시간: 연결 끊김"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, {key}"
+msgstr "{name}, {key}"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, {choice}"
+msgstr "{name}, {choice}"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, selected"
+msgstr "{name}, 선택됨"
+
+#: win_app/window_thumbs_win.py
+msgid "Window protected by Windows. Its content cannot be captured."
+msgstr "Windows가 보호하는 창입니다. 내용을 캡처할 수 없습니다."
+
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "모든 Mac과 PC에서 하나의 키보드와 마우스를."
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "네트워크에 없음"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "최소화"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "최대화"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "설정 찾기"
+
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "이 PC와 Mac 간에 하나의 키보드, 마우스, 클립보드를 사용합니다. 포인터를 화면 가장자리로 옮기면 다른 컴퓨터로 이동합니다."
+
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "WindowsOS는 '시스템'의 Windows 모드를 따릅니다."
+
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "앱 언어"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "두 컴퓨터의 열린 창과 최근 캡처"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "열린 창과 최근 캡처를 하나의 격자에 표시"
+
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "지금 사용해 보기"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "선택 항목 이동"
+
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "다음 항목"
+
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "창에 포커스를 맞추거나 캡처 열기"
+
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "빠른 보기"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "캡처 복사"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "캡처를 _desligado로 이동"
+
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "소스"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "이 PC의 창"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Mac의 창"
+
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "Mac이 창 목록을 공유할 때만 표시됩니다. 미리보기 이미지에는 Mac의 허용이 필요합니다."
+
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "전체 화면, 창, 선택 영역 또는 텍스트를 캡처한 다음 마크업"
+
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "주석 색상"
+
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "캡처 후"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "클립보드에 복사"
+
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "마크업 막대 표시"
+
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "화면 가장자리에서 전환"
+
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "포인터를 가장자리 너머로 밀면 다른 컴퓨터로 이동합니다"
+
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "Ctrl과 Cmd"
+
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "Mac에서는 이 PC의 Ctrl이 Command로 작동합니다"
+
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "두 컴퓨터 모두 잠금"
+
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "클립보드 공유"
+
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "파일"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "한 컴퓨터에서 파일을 복사해 다른 컴퓨터에 붙여넣기"
+
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "바로 적용됩니다. 다시 시작할 필요가 없습니다."
+
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "알림 영역"
+
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "알림 영역에 아이콘 표시"
+
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "로그인 시 열기"
+
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "상태"
+
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "암호화"
+
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "페어링된 컴퓨터 간 종단 간 암호화"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "마지막 확인 {time}"
+
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "아직 페어링된 컴퓨터 없음"
+
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "Windows에서 (개인 설정 > 색)"
+
+#. tray menu entry that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "창…"
+
+#. button that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "창 보기"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "개요"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "캡처"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "전환"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "키보드"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "클립보드"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "외관 및 언어"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "연결"
+
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "복사"
+
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "_desligado로 이동"
+
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "Windows에서 보호됨"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "이 PC에 {n}개"
+
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "아직 캡처 없음"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "Mac에 {n}개"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "켬"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "끔"

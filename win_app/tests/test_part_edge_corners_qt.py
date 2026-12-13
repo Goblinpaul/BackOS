@@ -233,5 +233,16 @@ class PartEdgeCornersTests(unittest.TestCase):
         self.assertFalse(row.corner_grid.buttons["top_right"].isEnabled())
 
 
+def setUpModule():
+    # The PC's real monitors stay out of the crossing math (display_map_fixture.pin_one_display).
+    import display_map_fixture
+    global _unpin_display
+    _unpin_display = display_map_fixture.pin_one_display()
+
+
+def tearDownModule():
+    _unpin_display()
+
+
 if __name__ == "__main__":
     unittest.main()

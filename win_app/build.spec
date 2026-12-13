@@ -14,11 +14,11 @@ version_info = VSVersionInfo(
                      mask=0x3F, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0, 0)),
     kids=[StringFileInfo([StringTable("080904B0", [
         StringStruct("CompanyName", "Kalkman Code"),
-        StringStruct("FileDescription", "Beamer"),
+        StringStruct("FileDescription", "BackOS"),
         StringStruct("FileVersion", version),
-        StringStruct("InternalName", "Beamer"),
-        StringStruct("OriginalFilename", "Beamer.exe"),
-        StringStruct("ProductName", "Beamer"),
+        StringStruct("InternalName", "BackOS"),
+        StringStruct("OriginalFilename", "BackOS.exe"),
+        StringStruct("ProductName", "BackOS"),
         StringStruct("ProductVersion", version),
     ])]), VarFileInfo([VarStruct("Translation", [0x0809, 1200])])],
 )
@@ -63,21 +63,22 @@ executable = EXE(
     filtered_binaries,
     analysis.datas,
     [],
-    name="Beamer",
+    name="BackOS",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
     # The bootloader expands this per user before Python starts. Keep lazy-loaded DLLs
     # outside %TEMP%, where a sign-in cleanup can delete them during extraction.
-    runtime_tmpdir=r"%LOCALAPPDATA%\Beamer\Runtime",
+    # BackOS: the data folder keeps its WindowsOS name (docs/backos/RENOMEACAO.md), and so does this.
+    runtime_tmpdir=r"%LOCALAPPDATA%\WindowsOS\Runtime",
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=str(source_dir / "Beamer.ico"),
+    icon=str(source_dir / "assets" / "backos" / "BackOS.ico"),
     version=version_info,
     # Default launches stay ordinary; administrator control needs explicit per-PC consent.
     uac_admin=False,

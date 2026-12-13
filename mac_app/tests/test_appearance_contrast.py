@@ -5,6 +5,7 @@ Crossing page's cards dark, because the page was out of the window when the pale
 
 Never put on screen. BEAMER_RENDERS=<folder> also writes each page at 900 pt in both appearances."""
 
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import base64
 import copy
 import json

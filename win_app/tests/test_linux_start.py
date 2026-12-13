@@ -227,7 +227,7 @@ class LinuxStartTest(unittest.TestCase):
                 self.assertEqual(done.returncode, 0, mode + done.stdout + done.stderr)
                 self.assertIn("ok", done.stdout)
                 if mode == "main":
-                    log = Path(directory) / "Beamer" / "Beamer.log"
+                    log = Path(directory) / "WindowsOS" / "Beamer.log"  # app_dir.APP_DIR_NAME (pasta), nao o nome do produto
                     measurement = re.search(
                         r"Window painted (\d+\.\d{3}) seconds after process start", log.read_text()
                     )

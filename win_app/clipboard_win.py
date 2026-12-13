@@ -58,6 +58,8 @@ if _IS_WINDOWS:
     kernel32.GlobalFree.argtypes = [ctypes.c_void_p]
     kernel32.GlobalSize.restype = ctypes.c_size_t
     kernel32.GlobalSize.argtypes = [ctypes.c_void_p]
+    user32.RegisterClipboardFormatW.restype = ctypes.c_uint
+    user32.RegisterClipboardFormatW.argtypes = [ctypes.c_wchar_p]
     user32.GetClipboardSequenceNumber.restype = ctypes.c_uint32
     user32.GetClipboardSequenceNumber.argtypes = []
     user32.CreateWindowExW.restype = ctypes.c_void_p
@@ -290,6 +292,50 @@ def _put_clipboard_data(win32, mem32, clipboard_format, payload):
     return True
 
 
+_SENSITIVE_MARKERS = ("ExcludeClipboardContentFromMonitorProcessing", "Clipboard Viewer Ignore")
+_HISTORY_FORMAT = "CanIncludeInClipboardHistory"
+_CLOUD_FORMAT = "CanUploadToCloudClipboard"
+_format_ids = {}
+_READ = threading.local()
+
+
+def last_read_sensitive() -> bool:
+    """Whether the last clipboard read on this thread carried a "do not keep" mark."""
+    return bool(getattr(_READ, "sensitive", False))
+
+
+def _format_id(win32, name):
+    key = (id(win32), name)
+    if key not in _format_ids:
+        _format_ids[key] = win32.RegisterClipboardFormatW(name)
+    return _format_ids[key]
+
+
+def _is_sensitive(win32, mem32) -> bool:
+    """Called with the clipboard open. Any failure counts as not sensitive."""
+    try:
+        for name in _SENSITIVE_MARKERS:
+            fmt = _format_id(win32, name)
+            if fmt and win32.IsClipboardFormatAvailable(fmt):
+                return True
+        for name in (_HISTORY_FORMAT, _CLOUD_FORMAT):
+            fmt = _format_id(win32, name)
+            if fmt and win32.IsClipboardFormatAvailable(fmt):
+                handle = win32.GetClipboardData(fmt)
+                if handle:
+                    pointer = mem32.GlobalLock(handle)
+                    if pointer:
+                        try:
+                            if mem32.GlobalSize(handle) >= 4:
+                                if ctypes.string_at(pointer, 4) == b"\x00\x00\x00\x00":
+                                    return True
+                        finally:
+                            mem32.GlobalUnlock(handle)
+    except Exception:
+        LOGGER.debug("clipboard sensitivity check failed", exc_info=True)
+    return False
+
+
 def _get_contents(win32, mem32, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_DELAY_SECONDS, sleep=time.sleep,
                   strict=False):
     if not _open_clipboard(win32, attempts, delay, sleep):
@@ -298,7 +344,9 @@ def _get_contents(win32, mem32, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_D
             raise OSError("could not open the clipboard for reading")
         return None, None
     failed = False
+    _READ.sensitive = False
     try:
+        _READ.sensitive = _is_sensitive(win32, mem32)
         try:
             text = _read_clipboard_text(win32, mem32)
         except Exception:
@@ -322,7 +370,18 @@ def _get_contents(win32, mem32, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_D
     return text, png
 
 
-def _set_contents(win32, mem32, text, png, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_DELAY_SECONDS, sleep=time.sleep, written=None):
+def _write_sensitive_marks(win32, mem32) -> None:
+    """Re-apply the native do-not-keep marks on an already-open clipboard."""
+    exclude = _format_id(win32, _SENSITIVE_MARKERS[0])
+    if exclude:
+        _put_clipboard_data(win32, mem32, exclude, (1).to_bytes(4, "little"))
+    for name, value in ((_HISTORY_FORMAT, 0), (_CLOUD_FORMAT, 0)):
+        fmt = _format_id(win32, name)
+        if fmt:
+            _put_clipboard_data(win32, mem32, fmt, value.to_bytes(4, "little"))
+
+
+def _set_contents(win32, mem32, text, png, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_DELAY_SECONDS, sleep=time.sleep, written=None, sensivel=False):
     dib = png_to_dib(png) if png is not None else None
     if png is not None and dib is None:
         LOGGER.warning("inbound clipboard image did not decode; setting the text only")
@@ -349,13 +408,26 @@ def _set_contents(win32, mem32, text, png, attempts=OPEN_RETRY_ATTEMPTS, delay=O
                 wrote |= _put_clipboard_data(win32, mem32, CF_UNICODETEXT, text.encode("utf-16-le") + b"\x00\x00")
             if dib is not None:
                 wrote |= _put_clipboard_data(win32, mem32, CF_DIB, dib)
-            if wrote and written is not None:
-                written(win32.GetClipboardSequenceNumber())
-            return wrote
+            if wrote and sensivel:
+                _write_sensitive_marks(win32, mem32)
         finally:
             win32.CloseClipboard()
+        if wrote and written is not None:
+            _note_written(win32, written)
+        return wrote
     finally:
         win32.DestroyWindow(owner)
+
+
+def _note_written(win32, written):
+    """Hand over the sequence number of a peer write, read after CloseClipboard.
+
+    Closing bumps the number again (by 3 for text, measured on Windows 11: Windows adds the
+    formats it synthesizes when the clipboard closes), so a number read while it is still open
+    never matches a later read: this machine then took its own peer write for a fresh copy, sent
+    it back to the Mac and dropped a send queued behind it. A copy made in the instant between
+    the close and this read would count as the peer's write; that window is a single call."""
+    written(win32.GetClipboardSequenceNumber())
 
 
 def get_contents(*, strict=False) -> Tuple[Optional[str], Optional[bytes]]:
@@ -409,11 +481,12 @@ def forget_sync() -> None:
 
 
 def write_stamp():
-    """The last peer write, rather than a newer copy made after CloseClipboard."""
+    """The sequence number the last peer write left once the clipboard was closed, so the next
+    read matches it until someone copies something new."""
     return _written_sequence
 
 
-def set_contents(text: Optional[str], png: Optional[bytes]) -> bool:
+def set_contents(text: Optional[str], png: Optional[bytes], *, sensivel: bool = False) -> bool:
     """Replace the Windows clipboard with `text` and/or `png`. Returns True
     when at least one was set, False if this isn't Windows or the write
     failed. Never raises."""
@@ -424,7 +497,152 @@ def set_contents(text: Optional[str], png: Optional[bytes]) -> bool:
         _synced_sequence = _written_sequence = sequence
     try:
         with _LOCK:
-            return _set_contents(user32, kernel32, text, png, written=remember)
+            return _set_contents(user32, kernel32, text, png, written=remember, sensivel=sensivel)
     except Exception:
         LOGGER.exception("failed to set the Windows clipboard")
+        return False
+
+
+# ---- File lists (CF_HDROP). Read and publish only; never part of get/set_contents or the history. ----
+
+CF_HDROP = 15
+_DROPFILES_SIZE = 20  # DWORD pFiles, POINT pt (2 x LONG), DWORD fNC, DWORD fWide
+DROPEFFECT_COPY = 1
+_DROP_EFFECT_FORMAT = "Preferred DropEffect"
+
+
+def build_dropfiles(paths) -> bytes:
+    """A CF_HDROP payload (DROPFILES, fWide=1) for local `paths`: UTF-16 names, each NUL-ended,
+    the list ended by one more NUL. An empty list gives a header and two NULs (a valid, empty drop).
+    Pure; raises ValueError for an empty path or one with an embedded NUL (it would split the list)."""
+    body = b""
+    for path in paths:
+        path = str(path)
+        if not path or "\x00" in path:
+            raise ValueError("invalid path for a file list")
+        body += path.encode("utf-16-le", "surrogatepass") + b"\x00\x00"
+    body += b"\x00\x00" if body else b"\x00\x00\x00\x00"  # always a double NUL, also when empty
+    return struct.pack("<IiiII", _DROPFILES_SIZE, 0, 0, 0, 1) + body
+
+
+def parse_dropfiles(data: bytes):
+    """The list of paths in a CF_HDROP payload (wide or ANSI), [] for anything malformed. Never raises."""
+    try:
+        if len(data) < _DROPFILES_SIZE:
+            return []
+        offset, _x, _y, _nc, wide = struct.unpack_from("<IiiII", data, 0)
+        if offset < _DROPFILES_SIZE or offset > len(data):
+            return []
+        body = data[offset:]
+        paths = []
+        if wide:
+            body = body[:len(body) - len(body) % 2]
+            for item in body.decode("utf-16-le", "surrogatepass").split("\x00"):
+                if not item:
+                    break  # the empty name is the list terminator
+                paths.append(item)
+        else:
+            for item in body.split(b"\x00"):
+                if not item:
+                    break
+                try:
+                    paths.append(item.decode("mbcs") if _IS_WINDOWS else item.decode("utf-8"))
+                except UnicodeDecodeError:
+                    paths.append(item.decode("latin-1"))
+        return paths
+    except Exception:
+        return []
+
+
+def _read_clipboard_files(win32, mem32):
+    """The CF_HDROP paths off the (already-open) clipboard, or [] when there are none."""
+    handle = win32.GetClipboardData(CF_HDROP)
+    if not handle:
+        if win32.IsClipboardFormatAvailable(CF_HDROP):
+            raise OSError("the clipboard file list could not be read")
+        return []
+    size = mem32.GlobalSize(handle)
+    if not size:
+        raise OSError("the clipboard file list size could not be read")
+    pointer = mem32.GlobalLock(handle)
+    if not pointer:
+        raise OSError("the clipboard file list could not be locked")
+    try:
+        data = ctypes.string_at(pointer, size)
+    finally:
+        mem32.GlobalUnlock(handle)
+    return parse_dropfiles(data)
+
+
+def _get_files(win32, mem32, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_DELAY_SECONDS, sleep=time.sleep):
+    if not win32.IsClipboardFormatAvailable(CF_HDROP):
+        return []
+    if not _open_clipboard(win32, attempts, delay, sleep):
+        raise OSError("could not open the clipboard")
+    try:
+        return _read_clipboard_files(win32, mem32)
+    finally:
+        win32.CloseClipboard()
+
+
+def _set_files(win32, mem32, paths, attempts=OPEN_RETRY_ATTEMPTS, delay=OPEN_RETRY_DELAY_SECONDS, sleep=time.sleep, written=None):
+    paths = list(paths)
+    if not paths:
+        return False
+    payload = build_dropfiles(paths)
+    owner = win32.CreateWindowExW(0, "STATIC", None, 0, 0, 0, 0, 0, -3, None, None, None)
+    if not owner:
+        LOGGER.warning("could not create the clipboard owner")
+        return False
+    try:
+        if not _open_clipboard(win32, attempts, delay, sleep, owner=owner):
+            LOGGER.warning("could not open the clipboard for writing")
+            return False
+        try:
+            if not win32.EmptyClipboard():
+                return False
+            if not _put_clipboard_data(win32, mem32, CF_HDROP, payload):
+                return False
+            effect_format = _format_id(win32, _DROP_EFFECT_FORMAT)
+            if effect_format:  # tells Explorer this is a copy; the list stands without it
+                _put_clipboard_data(win32, mem32, effect_format, struct.pack("<I", DROPEFFECT_COPY))
+        finally:
+            win32.CloseClipboard()
+        if written is not None:
+            _note_written(win32, written)
+        return True
+    finally:
+        win32.DestroyWindow(owner)
+
+
+def get_file_list(*, strict=False):
+    """Paths copied as files (CF_HDROP), [] when there are none. Off Windows or on failure: []
+    (or OSError when strict). Never touches text/image state or the history."""
+    if not _IS_WINDOWS:
+        if strict:
+            raise OSError("the Windows clipboard is unavailable")
+        return []
+    try:
+        with _LOCK:
+            return _get_files(user32, kernel32)
+    except Exception as exc:
+        LOGGER.exception("failed to read the file list from the Windows clipboard")
+        if strict:
+            raise OSError("failed to read the Windows clipboard") from exc
+        return []
+
+
+def set_file_list(paths) -> bool:
+    """Replace the clipboard with `paths` as a CF_HDROP copy. True on success; False when empty,
+    off Windows or on failure. Never raises."""
+    if not _IS_WINDOWS:
+        return False
+    def remember(sequence):
+        global _synced_sequence, _written_sequence
+        _synced_sequence = _written_sequence = sequence
+    try:
+        with _LOCK:
+            return _set_files(user32, kernel32, paths, written=remember)
+    except Exception:
+        LOGGER.exception("failed to set the Windows clipboard file list")
         return False

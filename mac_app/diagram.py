@@ -17,6 +17,7 @@ import theme
 from core.resistance_strip import MAX_RESISTANCE, resistance_x
 from core import ways as core_ways
 from core import identify_screens
+from core import pairing
 from core.i18n import N_, tr
 
 POSITION_WORDS = {"right of": N_("right of"), "left of": N_("left of"),
@@ -938,12 +939,12 @@ class AtlasCanvas(AppKit.NSView):
             title.setTruncationMode_(Quartz.kCATruncationEnd)
             _set_layer_frame_if_changed(title, _rect(self._title_rect(key, frame)))
             status_info = self.states.get(key, {})
-            status = (tr("{name} · macOS").format(name=status_info.get('machine_name') or platform.node().split('.')[0] or tr("This Mac"))
+            status = (tr("{name} · macOS").format(name=status_info.get('machine_name') or pairing.machine_name(fallback="") or tr("This Mac"))
                       if is_own else
                       tr("{platform} · {status}").format(platform=status_info.get('platform', tr("Computer")),
                                                           status=tr("Linked") if status_info.get('linked') else tr("Offline")))
             if key in self.older:
-                status = tr("Beamer {version} · only sees which side").format(version=status_info.get('version') or '1.5.2')
+                status = tr("BackOS {version} · only sees which side").format(version=status_info.get('version') or '1.5.2')
             if inactive:
                 status = tr("Not in use")
             status = self.tile_words.get(key) or status

@@ -17,7 +17,10 @@ from typing import Callable, Optional, Tuple
 
 from . import return_edge as crossing
 from . import peerlist
+from . import port_owner
 from . import protocol
+
+from core.clipboard_history import write_contents
 from .i18n import tr, trc
 from .response_time import ResponseTime
 from .link_timing import LinkTiming
@@ -327,12 +330,14 @@ class PeerBook:
                 return entry
         return None
 
-    def admit(self, key_id: bytes, own_id: bytes, peer_id: bytes, changes: dict):
+    def admit(self, key_id: bytes, own_id: bytes, peer_id: bytes, changes: dict, rehome: bool = False):
         """Section 2's id checks for a link under `key_id` whose first frame named `peer_id`, and on
         success the entry's update from it, in one step under the lock: `(outcome, entry)`.
         WRONG_ID when `peer_id` is this machine's own or is not the entry's; GONE when no entry has
         the key id any longer; ADMITTED otherwise. `changes` and `linked` are applied and saved when
-        they change anything."""
+        they change anything. A saved (pinned or legacy) host stays put unless `rehome`: the link
+        passes it only after authenticating at an address a beacon with this entry's own machine id
+        pointed to, and the entry stays pinned, only its address moves."""
         with self.lock:
             settings = copy.deepcopy(self._load() or {})
             peers = settings.get("peers") or []
@@ -349,7 +354,7 @@ class PeerBook:
             # Old entries have no provenance: preserve their selected interface rather than
             # letting discovery or a reverse link silently replace a cable address.
             if "host" in changes:
-                if entry.get("host") and entry.get("host_pinned") is not False:
+                if entry.get("host") and entry.get("host_pinned") is not False and not rehome:
                     changes.pop("host")
                     changes.pop("port", None)
                 elif changes["host"] and not entry.get("host"):
@@ -421,6 +426,8 @@ class _Link:
             if self.closed.is_set():
                 return False
             if message.get("type") == protocol.MSG_IDENTIFY_SCREENS and "identify_screens" not in self.caps:
+                return True
+            if message.get("type") == protocol.MSG_LOCK and "lock" not in self.caps:
                 return True
             if len(self.outbox) >= OUTBOX_LIMIT:
                 LOGGER.warning("%s stopped reading; closing its link", self.name)
@@ -551,12 +558,16 @@ class LinkResponder:
         settings_callback=None,
         identify_callback=None,
         paired_callback=None,
+        lock_callback=None,
+        file_callback=None,
         link_callback=None,
+        windows_callback=None,
         announce=None,
         listener=None,
         available=None,
         secure_handover=None,
         max_frame_bytes=protocol.MAX_FRAME_BYTES,
+        screen_locked: Optional[Callable[[], bool]] = None,
     ) -> None:
         self._book = book
         self._identity = identity
@@ -565,6 +576,9 @@ class LinkResponder:
         self._desktop = desktop
         self._clipboard = clipboard
         self._unlock = unlock
+        # Optional: True while this machine sits at its lock screen without an unlock being run for it
+        # (the Mac, which has no unlock). Only the ack reads it, so the owner is told; None changes nothing.
+        self._screen_locked = screen_locked
         self._hardware = hardware
         self._available = available
         self._secure_handover = secure_handover
@@ -577,8 +591,8 @@ class LinkResponder:
         self._callbacks = {
             "owner": owner_callback, "arrival": arrival_callback, "pressure": pressure_callback,
             "arrangement": arrangement_callback, "settings": settings_callback, "paired": paired_callback,
-            "identify": identify_callback,
-            "link": link_callback,
+            "identify": identify_callback, "lock": lock_callback, "files": file_callback,
+            "link": link_callback, "windows": windows_callback,
         }
         self._announce = announce or (lambda peer: [])
         self._prebound_listener = listener
@@ -586,6 +600,9 @@ class LinkResponder:
         # its edges are held (Pause crossing, a full-screen app), which keeps the zones from firing.
         self.input_scale: Optional[InputScale] = None
         self.edges_held: Callable[[], bool] = lambda: False
+        # Fase 4: called with the peer's id when this machine's clipboard is synced to it after a visit;
+        # the app offers any copied files then (core/file_bridge). None changes nothing.
+        self.file_offer: Optional[Callable[[bytes], object]] = None
         # One lock for the links, the owner and everything the owner decides. Held while the owner's
         # input is injected, so an ownership ending on another thread cannot release keys between
         # the check and the press. Never held while calling the app, or across a socket write.
@@ -770,8 +787,17 @@ class LinkResponder:
                 _close_socket(listener)
                 if not reported:
                     reported = True
-                    LOGGER.error("Cannot listen on port %s: %s", port, exc)
-                    self._set_status(ServerState.ERROR, tr("Another program is using port {port} — change the port on the Connection page").format(port=port))
+                    owner = port_owner.find_owner(port, "tcp")
+                    if owner is None:
+                        LOGGER.error("Cannot listen on port %s: %s", port, exc)
+                        text = tr("Another program is using port {port} — change the port on the Connection page").format(port=port)
+                    else:
+                        LOGGER.error("Cannot listen on port %s: %s (used by %s)", port, exc, owner.label())
+                        if owner.is_official_beamer():
+                            text = tr("The official Beamer is using port {port} — close it (its tray icon → Quit) or change the port on the Connection page").format(port=port)
+                        else:
+                            text = tr("{program} is using port {port} — change the port on the Connection page").format(program=owner.label(), port=port)
+                    self._set_status(ServerState.ERROR, text)
                 stop_event.wait(BIND_RETRY_SECONDS)
         return None
 
@@ -906,9 +932,9 @@ class LinkResponder:
         self._answer(connection, host, protocol.legacy_version_reply() if version is None else protocol.short_reply())
         who = peerlist.label_for(self._settings_now()[0], host=host) or host
         if version is not None and version > protocol.LINK_VERSION:
-            detail = tr("{name} runs a newer Beamer: update Beamer on this machine").format(name=who)
+            detail = tr("{name} runs a newer BackOS: update BackOS on this machine").format(name=who)
         else:
-            detail = tr("Update Beamer on {name}: it is older than this one").format(name=who)
+            detail = tr("Update BackOS on {name}: it is older than this one").format(name=who)
         LOGGER.warning("%s speaks wire version %r; answered and closed", host, version)
         with self._lock:
             linked = bool(self._links)
@@ -1068,7 +1094,7 @@ class LinkResponder:
                         link.acked, link.last_ack_at, link.pending_since = seq, now, None
                         # Only the owner hears of the lock screen: to anyone else it would say who
                         # has just arrived to drive this machine.
-                        locked = self._unlocking.is_set() and self._owner is link
+                        locked = self._owner is link and (self._unlocking.is_set() or self._screen_is_locked())
                         message = protocol.ack_v6(seq, held_us, locked=locked)
                         is_ack = True
                         break
@@ -1120,6 +1146,16 @@ class LinkResponder:
                 labels = protocol.read_identify_screens(message)
                 if labels is not None and "identify_screens" in link.caps and "identify_screens" in link.own_caps:
                     self._callback("identify", link.peer_id, labels)
+            elif kind == protocol.MSG_LOCK:
+                if protocol.read_lock(message) and "lock" in link.caps and "lock" in link.own_caps:
+                    self._callback("lock", link.peer_id)
+            elif isinstance(kind, str) and kind.startswith("wos_file_"):
+                # Fase 4: only with the cap on both ends; the app's coordinator (core/file_link) reads it.
+                if "wos_files" in link.caps and "wos_files" in link.own_caps:
+                    self._callback("files", link.peer_id, message)
+            elif kind in (protocol.MSG_WINDOWS_ASK, protocol.MSG_WINDOWS):
+                # Janelas (front 09): no cap (MAX_CAPS is full); the app reads and answers it.
+                self._callback("windows", link.peer_id, message)
             elif kind == protocol.MSG_PING:
                 self._on_ping(link, message)
             elif kind == protocol.MSG_PAIRED:
@@ -1809,12 +1845,15 @@ class LinkResponder:
         text = read["text"] if read["text"] and "clipboard" in link.own_caps else None
         image = read["image"] if "clipboard_image" in link.own_caps else None
         if text is None and image is None:
+            LOGGER.info("Clipboard from %s ignored: nothing in it this machine takes", link.name)
             return
+        sensivel = read.get("sensivel") is True
         with self._lock:
             if self._owner is not link:
+                LOGGER.info("Clipboard from %s ignored: it does not drive this machine now", link.name)
                 return
             visit = self._visit
-        self._clipboard_later(lambda: self._set_clipboard(link, visit, text, image), (id(link), visit))
+        self._clipboard_later(lambda t=text, i=image, s=sensivel: self._set_clipboard(link, visit, t, i, s), (id(link), visit))
 
     def _clipboard_later(self, job, write=None) -> None:
         with self._clipboard_jobs_lock:
@@ -1843,7 +1882,7 @@ class LinkResponder:
             except Exception:
                 LOGGER.exception("A clipboard job failed")
 
-    def _set_clipboard(self, link: _Link, visit: int, text, image) -> None:
+    def _set_clipboard(self, link: _Link, visit: int, text, image, sensivel=False) -> None:
         """A write begins only while its sender still owns this machine in the visit it was sent in;
         one already in flight when the ownership ends is not taken back, as it cannot be."""
         initial_stamp = self._clipboard_stamp()
@@ -1854,11 +1893,13 @@ class LinkResponder:
                 break
             with self._lock:
                 if self._owner is not link or self._visit != visit or link.closed.is_set():
+                    LOGGER.info("Clipboard from %s not set: the visit it came in has ended", link.name)
                     return
             if attempt and (initial_stamp is None or self._clipboard_stamp() != initial_stamp):
+                LOGGER.info("Clipboard from %s not set: this machine's clipboard changed meanwhile", link.name)
                 return
             try:
-                written = clipboard.set_contents(text, image)
+                written = write_contents(clipboard, text, image, sensivel=sensivel)
             except Exception:
                 written = False
                 if attempt == CLIPBOARD_RETRY_ATTEMPTS - 1:
@@ -1870,6 +1911,7 @@ class LinkResponder:
                 with self._lock:
                     if self._visit == visit:
                         self._clipboard_mark = stamp
+                LOGGER.info("Clipboard from %s set here (%s)", link.name, protocol.clipboard_summary(text, image))
                 return
             if attempt < CLIPBOARD_RETRY_ATTEMPTS - 1:
                 time.sleep(CLIPBOARD_RETRY_SECONDS)
@@ -1923,15 +1965,28 @@ class LinkResponder:
         else:
             LOGGER.warning("Could not read the clipboard for %s", link.name)
             return
+        offer = self.file_offer
+        if offer is not None:
+            try:
+                offer(link.peer_id)
+            except Exception:
+                LOGGER.exception("Could not offer the copied files to %s", link.name)
         if "clipboard" not in link.caps or not text or len(text.encode("utf-8", "replace")) > protocol.CLIPBOARD_MAX_BYTES:
             text = None
         if "clipboard_image" not in link.caps or image is None or not protocol.png_fits(image):
             image = None
         if text is None and image is None:
             return
+        sensivel = False
+        check = getattr(clipboard, "last_read_sensitive", None)
+        if callable(check):
+            try:
+                sensivel = check() is True
+            except Exception:
+                sensivel = False
         with self._lock:
             if self._visit == visit and self._owner is None and self._clipboard_stamp() == stamp:
-                link.post(protocol.clipboard_msg(text, image))
+                link.post(protocol.clipboard_msg(text, image, sensivel=sensivel))
 
     # Landing and the lock screen
 
@@ -1987,6 +2042,16 @@ class LinkResponder:
             with self._lock:
                 if self._arriving_visit == visit:
                     self._arriving_visit = None
+
+    def _screen_is_locked(self) -> bool:
+        probe = self._screen_locked
+        if probe is None:
+            return False
+        try:
+            return probe() is True
+        except Exception:
+            LOGGER.exception("The screen-lock probe failed")
+            return False
 
     def _begin_unlock(self, link: _Link) -> None:
         unlock = self._unlock

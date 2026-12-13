@@ -1,0 +1,9 @@
+# Testes lentos: a bateria normal (tools/bateria_pc.sh, tools/bateria_mac.sh) PULA estes arquivos.
+# Eles rodam na suite separada, com limite proprio maior:  bash tools/bateria_lentos.sh [segundos] [saida]
+# Um caminho por linha, relativo a raiz do repo. Linha com # e comentario.
+# Origem (NOTA, baterias de 16-17/11): estouraram 90 s ou 240 s por arquivo; win test_core levou 576-583 s.
+core/tests/test_crossing_e2e.py
+win_app/tests/test_core.py
+win_app/tests/test_pc_three_machines.py
+# win_app/tests/test_same_on_both.py  (volta 12: saiu da lista; 146 s -> 41 s com o conserto 169708a, roda na bateria normal)
+mac_app/tests/test_core.py

@@ -30,6 +30,7 @@ class FakePairing:
         self.known = None
         self.discovered = []
         self.nearby_status = {"state": "inactive"}
+        self.identity = None  # this machine's id; the pairing sheet leaves its own beacon out
 
     def cancel_nearby(self):
         self.nearby_status = {"state": "inactive"}
@@ -364,7 +365,18 @@ def main():
     motion.set_shown = lambda w, shown, **_options: w.setVisible(shown)
     motion.should_animate = lambda *_: False
     effects_log = []
-    kvm.autostart_win.set_enabled = lambda *a: effects_log.append(["autostart", bool(a[0])])
+    kvm.autostart_win.set_enabled = lambda *a, **_kw: effects_log.append(["autostart", bool(a[0])])
+    # WindowsOS start modes: never query or register a real scheduled task during the audit.
+    audit_mode = ["manual"]
+    kvm.autostart_win.start_mode = lambda *_a, **_kw: audit_mode[0]
+    kvm.autostart_win.task_mode = lambda *_a, **_kw: audit_mode[0]
+    kvm.autostart_win.remembered_mode = lambda *_a, **_kw: "mac"
+    kvm.autostart_win.migrate_legacy_task = lambda *_a, **_kw: None
+
+    def audit_set_mode(mode, *_a, **_kw):
+        audit_mode[0] = mode
+        effects_log.append(["start_mode", mode])
+    kvm.autostart_win.set_mode = audit_set_mode
     QDesktopServices.openUrl = lambda url: effects_log.append(["url", url.toString()]) or True
     QSystemTrayIcon.show = lambda *_: None
     QSystemTrayIcon.showMessage = lambda _self, title, message, *_: effects_log.append(["notification", title, message])

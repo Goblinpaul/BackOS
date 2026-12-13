@@ -1,4 +1,4 @@
-# Builds dist\Beamer.exe. With -Release it also builds Beamer-Setup-<version>.exe with Inno Setup
+# Builds dist\BackOS.exe. With -Release it also builds BackOS-Setup.exe with Inno Setup
 # into ..\..\docs\beamer-releases\<version>\, from a clean commit.
 param([switch]$Release, [switch]$ExperimentalSecureDesktop)
 
@@ -78,8 +78,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Windows tests failed' }
 Invoke-Native { & .\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm --distpath dist --workpath build build.spec }
 if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
 
-$Output = Join-Path $ScriptDir 'dist\Beamer.exe'
-if (-not (Test-Path $Output)) { throw 'PyInstaller did not create Beamer.exe' }
+$Output = Join-Path $ScriptDir 'dist\BackOS.exe'
+if (-not (Test-Path $Output)) { throw 'PyInstaller did not create BackOS.exe' }
 Sign-BeamerArtifact $Output
 Write-Output "Built $Output"
 
@@ -102,7 +102,7 @@ if ($Release) {
     $IsccArgs += 'Beamer-Setup.iss'
     & $Iscc @IsccArgs
     if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
-    $Setup = Join-Path $ReleaseDir "Beamer-Setup-$Version.exe"
+    $Setup = Join-Path $ReleaseDir "BackOS-Setup.exe"
     Sign-BeamerArtifact $Setup
     $Commit = git -C $ProjectDir rev-parse --short HEAD
     Write-Output "Released $Setup from $Commit"

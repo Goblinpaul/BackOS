@@ -1,0 +1,458 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-BackOS-Status: fragment, win_app/nativo strings only (front 02)\n"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "BackOS 정보"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "BackOS 종료"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#. pt: Um teclado e um mouse para todos os seus Macs e PCs.
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "모든 Mac과 PC에서 하나의 키보드와 마우스를."
+
+#. pt: Compartilhar teclado e mouse
+#: win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "키보드 및 마우스 공유"
+
+#. pt: Use um teclado, um mouse e uma área de transferência entre este PC e seus Macs. Leve o ponteiro à borda da tela para ir ao outro computador.
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "이 PC와 Mac 간에 하나의 키보드, 마우스, 클립보드를 사용합니다. 포인터를 화면 가장자리로 옮기면 다른 컴퓨터로 이동합니다."
+
+#. pt: O WindowsOS segue o modo do Windows em “Sistema”.
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "WindowsOS는 '시스템'의 Windows 모드를 따릅니다."
+
+#. pt: Idioma do app
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "앱 언어"
+
+#. pt: Computadores
+#: win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "컴퓨터"
+
+#. pt: Digitar Código…
+#: win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "코드 입력…"
+
+#. pt: Parear por Perto…
+#: win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "근처 기기와 페어링…"
+
+#. pt: Renomear…
+#: win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "이름 변경…"
+
+#. pt: Nome
+#: win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "이름"
+
+#. pt: Janelas abertas e capturas recentes dos dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "두 컴퓨터의 열린 창과 최근 캡처"
+
+#. pt: Janelas abertas e capturas recentes numa grade só
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "열린 창과 최근 캡처를 하나의 격자에 표시"
+
+#. pt: Experimente agora
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "지금 사용해 보기"
+
+#. pt: Mover a seleção
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "선택 항목 이동"
+
+#. pt: Próximo item
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "다음 항목"
+
+#. pt: Focar a janela ou abrir a captura
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "창에 포커스를 맞추거나 캡처 열기"
+
+#. pt: Visualização Rápida
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "빠른 보기"
+
+#. pt: Copiar a captura
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "캡처 복사"
+
+#. pt: Mover a captura para _desligado
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "캡처를 _desligado로 이동"
+
+#. pt: Origens
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "소스"
+
+#. pt: Janelas neste PC
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "이 PC의 창"
+
+#. pt: Capturas
+#: win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "캡처"
+
+#. pt: Janelas no Mac
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Mac의 창"
+
+#. pt: Aparece só quando o Mac compartilha a lista de janelas. As miniaturas pedem a permissão dele.
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "Mac이 창 목록을 공유할 때만 표시됩니다. 미리보기 이미지에는 Mac의 허용이 필요합니다."
+
+#. pt: Tela inteira, janela, seleção ou texto, depois marque
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "전체 화면, 창, 선택 영역 또는 텍스트를 캡처한 다음 마크업"
+
+#. pt: Cor da anotação
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "주석 색상"
+
+#. pt: Depois de capturar
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "캡처 후"
+
+#. pt: Copiar para a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "클립보드에 복사"
+
+#. pt: Mostrar a barra de Marcação
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "마크업 막대 표시"
+
+#. pt: Atravessar pela borda da tela
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "화면 가장자리에서 전환"
+
+#. pt: Empurre o ponteiro além da borda para ir ao outro computador
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "포인터를 가장자리 너머로 밀면 다른 컴퓨터로 이동합니다"
+
+#. pt: Ctrl e Cmd
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "Ctrl과 Cmd"
+
+#. pt: No Mac, o Ctrl deste PC funciona como Command
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "Mac에서는 이 PC의 Ctrl이 Command로 작동합니다"
+
+#. pt: Bloquear os dois computadores
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "두 컴퓨터 모두 잠금"
+
+#. pt: Compartilhar a área de transferência
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "클립보드 공유"
+
+#. pt: Arquivos
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "파일"
+
+#. pt: Copie arquivos num computador e cole no outro
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "한 컴퓨터에서 파일을 복사해 다른 컴퓨터에 붙여넣기"
+
+#. pt: Cor de destaque
+#: win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "강조 색상"
+
+#. pt: Muda na hora, sem reiniciar.
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "바로 적용됩니다. 다시 시작할 필요가 없습니다."
+
+#. pt: Formato de data e hora
+#: win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "날짜 및 시간 형식"
+
+#. pt: Área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "알림 영역"
+
+#. pt: Mostrar ícone na área de notificação
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "알림 영역에 아이콘 표시"
+
+#. pt: Abrir ao entrar
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "로그인 시 열기"
+
+#. pt: Estado
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "상태"
+
+#. pt: Criptografia
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "암호화"
+
+#. pt: De ponta a ponta entre os computadores pareados
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "페어링된 컴퓨터 간 종단 간 암호화"
+
+#. pt: Não ligado
+#: win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "연결되지 않음"
+
+#. pt: Nenhum computador pareado ainda
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "아직 페어링된 컴퓨터 없음"
+
+#. pt: Ponteiro agora
+#: win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "현재 포인터"
+
+#. pt: Ligado a {name}
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "{name}에 연결됨"
+
+#. pt: Indisponível
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+#. pt: Do Windows (Personalização > Cores)
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "Windows에서 (개인 설정 > 색)"
+
+#. pt: Igual ao sistema
+#: win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "시스템과 동일"
+
+#. pt: Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "창"
+
+#. pt: Janelas…
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "창…"
+
+#. pt: Mostrar Janelas
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "창 보기"
+
+#. pt: Abertas
+#: win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "열린 창"
+
+#. pt: Visão Geral
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "개요"
+
+#. pt: Captura
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "캡처"
+
+#. pt: Travessia
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "전환"
+
+#. pt: Teclado
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "키보드"
+
+#. pt: Área de Transferência
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "클립보드"
+
+#. pt: Aparência e Idioma
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "외관 및 언어"
+
+#. pt: Conexão
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "연결"
+
+#. pt: Tudo
+#: win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "전체"
+
+#. pt: navegar
+#: win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "탐색"
+
+#. pt: abrir
+#: win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "열기"
+
+#. pt: Espaço
+#: win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "Space"
+
+#. pt: visualizar
+#: win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "미리보기"
+
+#. pt: copiar
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "복사"
+
+#. pt: mover para _desligado
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "_desligado로 이동"
+
+#. pt: fechar
+#: win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "닫기"
+
+#. pt: Janela protegida pelo Windows
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "Windows에서 보호됨"
+
+#. pt: Nenhuma captura ainda
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "아직 캡처 없음"
+
+#. pt: {n} neste PC
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "이 PC에 {n}개"
+
+#. pt: {n} no Mac
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "Mac에 {n}개"
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "네트워크에 없음"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "마지막 확인 {time}"
+
+#: win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "오늘"
+
+#: win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "어제"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{name}에 {n}개"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "설정 찾기"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "최소화"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "최대화"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "켬"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "끔"

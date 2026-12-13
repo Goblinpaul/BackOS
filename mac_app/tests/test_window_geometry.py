@@ -1,3 +1,4 @@
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import sys
 import unittest
 import logging

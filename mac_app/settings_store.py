@@ -45,7 +45,7 @@ try:
 except OSError:
     PROFILE_APP_VERSION = profiles.APP_VERSION
 
-APP_SUPPORT_DIRECTORY = Path.home() / "Library" / "Application Support" / "Beamer"
+APP_SUPPORT_DIRECTORY = Path.home() / "Library" / "Application Support" / "WindowsOS"
 DEFAULT_SETTINGS_PATH = APP_SUPPORT_DIRECTORY / "settings.json"
 LEGACY_FILE = "config.json"
 
@@ -119,6 +119,13 @@ def editable_default_config():
         hide_addresses=False,
         language="auto",
         hide_idle_pointer=True,
+        window_switcher=False,
+        window_switcher_local=False,
+        window_switcher_thumbnails=False,
+        clipboard_history=True,
+        files=False,
+        lock_all=True,
+        keep_awake=True,
         same_on_both=False,
         same_set_at=0,
         same_groups=[],
@@ -133,6 +140,7 @@ def editable_default_config():
         appearance="system",
         ignored_inputs=[],
         mouse_only=False,
+        capture_hotkey="cmd+shift+2",
     )
 
 
@@ -159,6 +167,13 @@ def config_to_raw(cfg):
         "hide_addresses": cfg.hide_addresses,
         "language": cfg.language,
         "hide_idle_pointer": cfg.hide_idle_pointer,
+        "window_switcher": cfg.window_switcher,
+        "window_switcher_local": cfg.window_switcher_local,
+        "window_switcher_thumbnails": cfg.window_switcher_thumbnails,
+        "clipboard_history": cfg.clipboard_history,
+        "files": cfg.files,
+        "lock_all": cfg.lock_all,
+        "keep_awake": cfg.keep_awake,
         "same_on_both": cfg.same_on_both,
         "same_set_at": cfg.same_set_at,
         "same_groups": list(cfg.same_groups),
@@ -173,6 +188,7 @@ def config_to_raw(cfg):
         "appearance": cfg.appearance,
         "ignored_inputs": list(cfg.ignored_inputs),
         "mouse_only": cfg.mouse_only,
+        "capture_hotkey": cfg.capture_hotkey,
     }
 
 

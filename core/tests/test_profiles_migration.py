@@ -212,11 +212,18 @@ class MigrationCoreTests(unittest.TestCase):
 
 
 class DowngradeCompatibilityTests(unittest.TestCase):
-    def _frozen_153(self, folder):
+    def _frozen_153(self, folder, revision="v1.5.3"):
+        # Use the 1.5.3 tag that ships with this repo. The short SHA be9661d1 is
+        # not in this history (nor on upstream) and made git archive exit 128.
         archive = subprocess.run(
-            ["git", "archive", "be9661d1", "core", "win_app", "mac_app"],
-            cwd=ROOT, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        ).stdout
+            ["git", "archive", revision, "core", "win_app", "mac_app"],
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        if archive.returncode != 0:
+            err = archive.stderr.decode("utf-8", "replace").strip() or "no stderr"
+            raise AssertionError(
+                f"git archive {revision} failed (rc={archive.returncode}): {err}")
+        archive = archive.stdout
         frozen = folder / "frozen"
         frozen.mkdir()
         with tarfile.open(fileobj=__import__("io").BytesIO(archive)) as bundle:

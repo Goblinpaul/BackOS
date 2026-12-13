@@ -19,10 +19,14 @@ class UpgradeTasks(FakeSchtasks):
         self.replacement_xml = None
         self.arguments = '--hidden'
         self.fail_delete = False
+        self.fail_disable = False
 
     def __call__(self, args):
         if args[1] == '/delete' and self.fail_delete:
             self.calls.append('/delete')
+            return subprocess.CompletedProcess(args, 1, '', 'Access is denied')
+        if args[1] == '/change' and self.fail_disable:
+            self.calls.append('/change')
             return subprocess.CompletedProcess(args, 1, '', 'Access is denied')
         if args[1] == '/change' and '/disable' in args:
             self.enabled = False
@@ -49,8 +53,10 @@ class UpgradeAutostartTests(unittest.TestCase):
     def test_enabled_1_5_1_task_stays_enabled_after_first_1_5_2_status_read(self):
         tasks = UpgradeTasks()
         self.assertTrue(autostart_win.is_enabled(tasks, USER))
-        self.assertEqual(tasks.tasks, {autostart_win.task_name(USER)})
-        self.assertLess(tasks.calls.index('/create'), tasks.calls.index('/delete'))
+        self.assertEqual(tasks.tasks, {'Beamer', autostart_win.task_name(USER)})
+        self.assertFalse(tasks.enabled)
+        self.assertNotIn('/delete', tasks.calls)
+        self.assertLess(tasks.calls.index('/create'), tasks.calls.index('/change'))
 
     def test_was_off_stays_off(self):
         for exists in (False, True):
@@ -87,16 +93,19 @@ class UpgradeAutostartTests(unittest.TestCase):
         tasks = UpgradeTasks(owner='S-1-5-21-123-456-789-1001')
         with patch.object(autostart_win, '_user_sid', return_value=tasks.owner):
             self.assertTrue(autostart_win.is_enabled(tasks, USER))
-        self.assertEqual(tasks.tasks, {autostart_win.task_name(USER)})
+        self.assertEqual(tasks.tasks, {'Beamer', autostart_win.task_name(USER)})
+        self.assertFalse(tasks.enabled)
 
     def test_existing_per_user_task_is_not_registered_again(self):
         tasks = UpgradeTasks()
         tasks.tasks.add(autostart_win.task_name(USER))
         self.assertTrue(autostart_win.is_enabled(tasks, USER))
         self.assertNotIn('/create', tasks.calls)
-        self.assertNotIn('Beamer', tasks.tasks)
+        self.assertIn('Beamer', tasks.tasks)
+        self.assertFalse(tasks.enabled)
+        self.assertNotIn('/delete', tasks.calls)
 
-    def test_broken_replacement_is_repaired_before_legacy_deletion(self):
+    def test_broken_replacement_is_repaired_before_legacy_is_disabled(self):
         valid = autostart_win.task_xml(EXE, USER)
         for broken in (
             valid.replace(
@@ -112,8 +121,10 @@ class UpgradeAutostartTests(unittest.TestCase):
                 tasks.replacement_xml = broken
                 self.assertTrue(autostart_win.is_enabled(tasks, USER))
                 self.assertIn('/create', tasks.calls)
-                self.assertLess(tasks.calls.index('/create'), tasks.calls.index('/delete'))
-                self.assertEqual(tasks.tasks, {autostart_win.task_name(USER)})
+                self.assertLess(tasks.calls.index('/create'), tasks.calls.index('/change'))
+                self.assertNotIn('/delete', tasks.calls)
+                self.assertEqual(tasks.tasks, {'Beamer', autostart_win.task_name(USER)})
+                self.assertFalse(tasks.enabled)
 
     def test_failed_replacement_repair_keeps_legacy_starter(self):
         tasks = UpgradeTasks(fail='Access is denied')
@@ -142,18 +153,31 @@ class UpgradeAutostartTests(unittest.TestCase):
         self.assertEqual(root.findtext('{*}Actions/{*}Exec/{*}Arguments'),
                          '--hidden --config "C:\\User Data\\custom.json"')
 
-    def test_failed_legacy_delete_leaves_one_enabled_starter_and_retries(self):
+    def test_failed_legacy_disable_keeps_both_and_retries(self):
         tasks = UpgradeTasks()
-        tasks.fail_delete = True
+        tasks.fail_disable = True
         with self.assertRaises(OSError):
             autostart_win.is_enabled(tasks, USER)
         self.assertEqual(tasks.tasks, {'Beamer', autostart_win.task_name(USER)})
-        self.assertFalse(tasks.enabled)
-        tasks.fail_delete = False
+        self.assertTrue(tasks.enabled)
+        tasks.fail_disable = False
         tasks.calls.clear()
         self.assertTrue(autostart_win.is_enabled(tasks, USER))
-        self.assertEqual(tasks.tasks, {autostart_win.task_name(USER)})
+        self.assertEqual(tasks.tasks, {'Beamer', autostart_win.task_name(USER)})
+        self.assertFalse(tasks.enabled)
         self.assertNotIn('/create', tasks.calls)
+        self.assertNotIn('/delete', tasks.calls)
+
+    def test_upgrade_never_deletes_the_legacy_task(self):
+        for setup in ('fresh', 'replacement', 'was_off'):
+            with self.subTest(setup=setup):
+                tasks = UpgradeTasks(enabled=(setup != 'was_off'))
+                if setup == 'replacement':
+                    tasks.tasks.add(autostart_win.task_name(USER))
+                autostart_win.is_enabled(tasks, USER)
+                autostart_win.start_mode(tasks, USER)
+                self.assertIn('Beamer', tasks.tasks)
+                self.assertNotIn('/delete', tasks.calls)
 
     def test_wrong_executable_leaves_legacy_task_untouched(self):
         tasks = UpgradeTasks()

@@ -55,7 +55,9 @@ class IdleRefreshTests(unittest.TestCase):
                                measure_notch=mock.Mock(), set_menu_bar_symbol=mock.Mock(),
                                toggle_item=app._tray_item('toggle'), pause_item=app._tray_item('pause'),
                                _machine_items=mock.Mock(), _profile_items=mock.Mock(), _direction_items=mock.Mock(),
-                               _refresh_tray_state=mock.Mock())
+                               _refresh_tray_state=mock.Mock(),
+                               _files_items=mock.Mock(),  # WindowsOS: file progress rows (phase 4 piece 6)
+                               _clip_items=mock.Mock())  # WindowsOS: clipboard history submenu (phase 3)
         with mock.patch.object(self.window.window, 'isVisible', return_value=False), \
                 mock.patch.object(self.window, 'refresh') as refresh, \
                 mock.patch.object(self.window, 'retry_capture') as retry, \

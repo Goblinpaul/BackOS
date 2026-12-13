@@ -783,7 +783,7 @@ def machine_line(settings, machine, *, linked, caps, last_heard):
     changes, so `last_heard` is the time its link came up only while no desk message has arrived
     from it on that link; the caller passes None once one has."""
     if "profiles" not in caps:
-        return tr("An older Beamer. Its ways are set on it; update it to set them here. Read only")
+        return tr("An older BackOS. Its ways are set on it; update it to set them here. Read only")
     if not linked:
         return tr("Offline. It takes these when it next connects")
     desk = settings["crossing_desk"]

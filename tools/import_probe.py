@@ -2,7 +2,7 @@
 not load: each module of the app's own folder and of core/, by name, from the bundle and never
 from this source tree.
 
-    python3 tools/import_probe.py mac mac_app/dist/Beamer.app [--arch x86_64]
+    python3 tools/import_probe.py mac mac_app/dist/BackOS.app [--arch x86_64]
     python  tools/import_probe.py win win_app/dist/Beamer.exe
 
 The Mac bundle carries its own python, which runs this file again inside the bundle (`--arch`
@@ -82,7 +82,7 @@ def main() -> int:
         return inside(sys.argv[2], sys.argv[3:])
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("platform", choices=sorted(APPS))
-    parser.add_argument("build", type=Path, help="Beamer.app on the Mac, Beamer.exe on Windows")
+    parser.add_argument("build", type=Path, help="BackOS.app on the Mac, BackOS.exe on Windows")
     parser.add_argument("--arch", default="", help="Mac only: run the bundle's python as this architecture")
     arguments = parser.parse_args()
     names = module_names(arguments.platform)

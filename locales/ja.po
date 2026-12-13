@@ -1,0 +1,6346 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Beamer\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Beamer-Status: draft, awaiting check\n"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Rectangle"
+msgstr "四角形"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Ellipse"
+msgstr "楕円"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Line"
+msgstr "線"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Arrow"
+msgstr "矢印"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pen"
+msgstr "ペン"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pixelate"
+msgstr "モザイク"
+
+#: core/annotation.py mac_app/capture_mac.py mac_app/timeline_mac.py win_app/screenshot_win.py
+msgid "Text"
+msgstr "テキスト"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Eyedropper"
+msgstr "スポイト"
+
+#: core/annotation.py mac_app/annotate_mac.py win_app/nativo/settings_window.py
+msgid "Red"
+msgstr "赤"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Orange"
+msgstr "オレンジ"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Yellow"
+msgstr "黄"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Green"
+msgstr "緑"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Cyan"
+msgstr "シアン"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Blue"
+msgstr "青"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Purple"
+msgstr "紫"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Pink"
+msgstr "ピンク"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Black"
+msgstr "黒"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py
+msgid "White"
+msgstr "ホワイト"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thin"
+msgstr "細い"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py mac_app/pages.py
+msgid "Medium"
+msgstr "標準"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thick"
+msgstr "太い"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Light"
+msgstr "ライト"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Mono"
+msgstr "モノ"
+
+#: core/effects.py
+msgid "Bright"
+msgstr "ブライト"
+
+#: core/effects.py mac_app/pages.py
+msgid "Quiet"
+msgstr "静か"
+
+#: core/effects.py mac_app/pages.py
+msgid "Showpiece"
+msgstr "ショーピース"
+
+#: core/effects.py mac_app/pages.py
+msgid "Ring"
+msgstr "リング"
+
+#: core/effects.py
+msgid "A ring in the chosen colours closes onto the pointer."
+msgstr "選んだ色のリングがポインターに向かって閉じます。"
+
+#: core/effects.py
+msgid "Membrane"
+msgstr "メンブレン"
+
+#: core/effects.py
+msgid "Sparks"
+msgstr "スパーク"
+
+#: core/effects.py
+msgid "Instrument"
+msgstr "インストゥルメント"
+
+#: core/effects.py
+msgid "Folio"
+msgstr "フォリオ"
+
+#: core/effects.py
+msgid "Selvedge"
+msgstr "セルビッジ"
+
+#: core/effects.py
+msgid "Ink"
+msgstr "インク"
+
+#: core/effects.py
+msgid "Warp"
+msgstr "ワープ"
+
+#: core/effects.py
+msgid "Silver"
+msgstr "シルバー"
+
+#: core/effects.py
+msgid "Graphite"
+msgstr "グラファイト"
+
+#: core/effects.py
+msgid "Warm grey"
+msgstr "ウォームグレー"
+
+#: core/effects.py
+msgid "Citron"
+msgstr "シトロン"
+
+#: core/effects.py
+msgid "Laser"
+msgstr "レーザー"
+
+#: core/effects.py
+msgid "Electric"
+msgstr "エレクトリック"
+
+#: core/effects.py
+msgid "Fuchsia"
+msgstr "フクシア"
+
+#: core/effects.py
+msgid "Ultraviolet"
+msgstr "ウルトラバイオレット"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Glow"
+msgstr "グロー"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A band of light that deepens the harder you push."
+msgstr "押し込むほど濃くなる光の帯。"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Beam"
+msgstr "ビーム"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A thin line with a comet of light running along it."
+msgstr "細い線に沿って彗星のような光が走ります。"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "Aperture"
+msgstr "アパーチャ"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py
+msgid "A fine lens of light opens under pressure and closes softly behind the arriving pointer."
+msgstr "圧力で細いレンズ状の光が開き、到着したポインターの後ろでやさしく閉じます。"
+
+#: core/effects.py
+msgid "Short"
+msgstr "短い"
+
+#: core/effects.py
+msgid "Normal"
+msgstr "標準"
+
+#: core/effects.py
+msgid "Long"
+msgstr "長い"
+
+#: core/effects.py
+msgid "Small"
+msgstr "小"
+
+#: core/effects.py
+msgid "Large"
+msgstr "大"
+
+#: core/effects.py
+msgid "Match display"
+msgstr "ディスプレイに合わせる"
+
+#: core/effects.py
+msgid "Half"
+msgstr "半分"
+
+#: core/effects.py
+msgid "Quarter"
+msgstr "4分の1"
+
+#: core/effects.py mac_app/pages.py
+msgid "Same as crossing"
+msgstr "切り替えと同じ"
+
+#: core/file_bridge.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Cancel transfer"
+msgstr "転送をキャンセル"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% — {name}"
+msgstr "ファイル: {percent}% — {name}"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% ({count} transfers)"
+msgstr "ファイル: {percent}%（{count} 件の転送）"
+
+#: core/fx_folio.py
+msgid "Crease"
+msgstr "クリース"
+
+#: core/fx_folio.py
+msgid "A small paper crease lifts under pressure, parts, then settles flat where you arrive."
+msgstr "小さな紙の折り目が圧力で持ち上がって開き、到着した場所で平らに収まります。"
+
+#: core/fx_folio.py
+msgid "Pleat"
+msgstr "プリーツ"
+
+#: core/fx_folio.py
+msgid "Six alternating folds gather at the edge, slide apart and unfold on the other screen."
+msgstr "6つの交互の折り目が端に集まり、左右に滑って、もう一方の画面で広がります。"
+
+#: core/fx_folio.py
+msgid "Concertina"
+msgstr "コンサーティーナ"
+
+#: core/fx_folio.py
+msgid "A scored paper fan rises along the boundary, opens a passage and folds itself away behind you."
+msgstr "折り目のついた紙の扇が境界に沿って立ち上がり、通り道を開いて、背後で折りたたまれます。"
+
+#: core/fx_folio.py
+msgid "Moss"
+msgstr "モス"
+
+#: core/fx_folio.py
+msgid "Plum"
+msgstr "プラム"
+
+#: core/fx_folio.py
+msgid "Vellum"
+msgstr "ベラム"
+
+#: core/fx_folio.py
+msgid "Carbon copy"
+msgstr "カーボンコピー"
+
+#: core/fx_folio.py
+msgid "Marbled"
+msgstr "マーブル"
+
+#: core/fx_ink.py
+msgid "Capillary"
+msgstr "キャピラリー"
+
+#: core/fx_ink.py
+msgid "A soft pigment meniscus swells against the boundary with viscous surface tension. On breakthrough, it releases cleanly and diffuses as a calm, translucent wash on the arrival screen."
+msgstr "やわらかな顔料のメニスカスが、粘性のある表面張力で境界に向かって膨らみます。突破すると、きれいに解き放たれ、到着した画面に穏やかで半透明のにじみとして広がります。"
+
+#: core/fx_ink.py
+msgid "Viscous drop"
+msgstr "粘性のしずく"
+
+#: core/fx_ink.py
+msgid "An organic ink droplet gathers at the pointer, flattening against the glass edge before necking through the seam. On arrival, it splashes into a multi-lobed pigment bloom that bleeds outward."
+msgstr "有機的なインクの滴がポインターに集まり、ガラスの縁に押しつぶされてから継ぎ目をくびれて通り抜けます。到着すると、複数の葉を持つ顔料の花となって外へにじみます。"
+
+#: core/fx_ink.py
+msgid "Sumi bloom"
+msgstr "墨の花"
+
+#: core/fx_ink.py
+msgid "Dense calligraphic ink pulls from the boundary into a viscous bridge that necks and snaps through the seam. It arrives as an ink-in-water vortex bloom, unfurling delicate pigment filaments that dissolve into the screen."
+msgstr "濃い書道の墨が境界から粘性のある橋となって伸び、くびれて継ぎ目を通り抜けて切れます。水に落とした墨の渦の花として到着し、繊細な顔料の糸がほどけて画面に溶けていきます。"
+
+#: core/fx_ink.py
+msgid "Indigo ink"
+msgstr "藍染め"
+
+#: core/fx_ink.py
+msgid "Matcha"
+msgstr "抹茶"
+
+#: core/fx_ink.py
+msgid "Terracotta"
+msgstr "テラコッタ"
+
+#: core/fx_instrument.py
+msgid "Rule"
+msgstr "ルール"
+
+#: core/fx_instrument.py
+msgid "A fine ruler rises along the edge round the pointer and lights outward one division at a time as the push builds, the three quarter detents marked long. At breakthrough it closes on the pointer in four clicks; on the other screen a short register mark sits where you came in and a four-arm cross steps in three clicks onto the landing point."
+msgstr "細い定規がポインターの周りの端に沿って立ち上がり、押し込むにつれて目盛りが1つずつ外側へ点灯します。4分の1ごとの3つのデテントは長い目盛りで示されます。突破するとポインターに向かって4回のクリックで閉じ、もう一方の画面では入った位置に短い見当マークが現れ、4本腕の十字が3回のクリックで着地点に収まります。"
+
+#: core/fx_instrument.py
+msgid "Gauge"
+msgstr "ゲージ"
+
+#: core/fx_instrument.py
+msgid "A half dial seated on the edge at the pointer, a quarter dial in the corner and a graduated collar round the notch, whose needle clicks round sixteen detents as the push builds. At breakthrough an iris shuts over the dial in four steps; on the other screen a graduated ring contracts onto the landing point, turning one graduation per click, and flashes as it locks."
+msgstr "ポインターの位置の端に置かれた半円のダイヤル、角の4分の1ダイヤル、ノッチを囲む目盛り付きの襟があり、押し込むにつれて針が16段のデテントを順にクリックして進みます。突破すると虹彩がダイヤルの上で4段階で閉じ、もう一方の画面では目盛り付きのリングが着地点に向かって縮み、クリックごとに1目盛り回転して、固定される瞬間に光ります。"
+
+#: core/fx_instrument.py
+msgid "Rangefinder"
+msgstr "レンジファインダー"
+
+#: core/fx_instrument.py
+msgid "A long scale runs along the edge and a pair of caliper jaws closes on the pointer in detents, lighting the divisions it passes, while three tally lamps light at each quarter. At breakthrough shutter blades slide in from both ends and a bright slit at the pointer shuts; on the far screen the jaws open outward from the entry point as a graduated reticle with corner brackets steps in, turns and locks onto the landing point."
+msgstr "長い目盛りが端に沿って走り、一対のキャリパーの顎がデテントごとにポインターへ閉じて、通過した目盛りを点灯させます。同時に4分の1ごとに3つのタリーランプが点灯します。突破するとシャッター羽根が両端から滑り込み、ポインター位置の明るいスリットが閉じます。遠い側の画面では、顎が入った位置から外へ開き、角のブラケットが付いた目盛り付きレチクルが入って回転し、着地点に固定されます。"
+
+#: core/fx_instrument.py
+msgid "Ruby"
+msgstr "ルビー"
+
+#: core/fx_instrument.py
+msgid "Cobalt"
+msgstr "コバルト"
+
+#: core/fx_instrument.py
+msgid "Phosphor"
+msgstr "ホスファー"
+
+#: core/fx_instrument.py
+msgid "Sodium"
+msgstr "ナトリウム"
+
+#: core/fx_instrument.py
+msgid "Contrast"
+msgstr "コントラスト"
+
+#: core/fx_membrane.py
+msgid "Skin"
+msgstr "スキン"
+
+#: core/fx_membrane.py
+msgid "A single iridescent hairline sits just inside the edge and dimples under the pointer as you push, thinning and shifting colour. It parts at the pointer and the two ends pull back; on the other screen the same hairline closes behind the pointer and one ripple spreads out."
+msgstr "虹色の細い線が端のすぐ内側にあり、押し込むとポインターの下でへこみ、細くなって色が変わります。ポインターの位置で分かれて両端が引き下がり、もう一方の画面では同じ細い線がポインターの背後で閉じて、波紋が1つ広がります。"
+
+#: core/fx_membrane.py
+msgid "Film"
+msgstr "フィルム"
+
+#: core/fx_membrane.py
+msgid "A band of interference fringes, one added at each quarter tick, crowds and thins into the dent under the pointer, so the band itself is the pressure meter. At breakthrough the film tears and each fringe peels back with a curled rim; on the other side the skin bulges in around the arriving pointer, springs back, heals, and throws two ripples."
+msgstr "4分の1の目盛りごとに1本ずつ増える干渉縞の帯が、ポインターの下のへこみに向かって密になったり疎になったりするので、帯そのものが圧力計になります。突破するとフィルムが裂け、縞が1本ずつ縁を巻いてはがれます。反対側では、到着するポインターの周りで膜が膨らみ、戻って元通りになり、2つの波紋を広げます。"
+
+#: core/fx_membrane.py
+msgid "Rupture"
+msgstr "ラプチャー"
+
+#: core/fx_membrane.py
+msgid "The whole edge becomes a visible soap film with a sheen behind its fringes; every tick sends a shudder along it, and at breakthrough it bursts, the torn rims racing away along the edge carrying beads of film. The arrival opens a set of Newton's rings around the entry point while the skin bulges in, heals and sends a surface wave along the edge."
+msgstr "端全体がシャボン膜のように見え、縞の奥に光沢が現れます。目盛りごとに震えが走り、突破すると破裂して、裂けた縁が膜のしずくを運びながら端に沿って走り去ります。到着側では入った位置の周りにニュートンリングが現れ、膜が膨らんで元に戻り、端に沿って表面波を送ります。"
+
+#: core/fx_membrane.py
+msgid "Opal"
+msgstr "オパール"
+
+#: core/fx_membrane.py
+msgid "Sea glass"
+msgstr "シーグラス"
+
+#: core/fx_membrane.py
+msgid "Oil slick"
+msgstr "油膜"
+
+#: core/fx_membrane.py
+msgid "Soap bubble"
+msgstr "シャボン玉"
+
+#: core/fx_membrane.py
+msgid "Pearl"
+msgstr "パール"
+
+#: core/fx_selvedge.py
+msgid "Thread"
+msgstr "スレッド"
+
+#: core/fx_selvedge.py
+msgid "Two fine yarns tighten, part for the pointer and stitch the seam closed behind it."
+msgstr "2本の細い糸がきゅっと締まり、ポインターのために分かれて、背後で継ぎ目を縫い閉じます。"
+
+#: core/fx_selvedge.py
+msgid "Weave"
+msgstr "ウィーブ"
+
+#: core/fx_selvedge.py
+msgid "A woven border gathers tension, opens between its strands and gently mends on arrival."
+msgstr "織りの縁が張りつめ、糸の間が開いて、到着するとやさしく繕われます。"
+
+#: core/fx_selvedge.py
+msgid "Jacquard"
+msgstr "ジャカード"
+
+#: core/fx_selvedge.py
+msgid "A diamond-patterned textile tightens across the edge, opens its weave and settles behind you."
+msgstr "ひし形模様の布が端いっぱいに張りつめ、織り目が開いて、背後で落ち着きます。"
+
+#: core/fx_selvedge.py
+msgid "Woad"
+msgstr "ウォード"
+
+#: core/fx_selvedge.py
+msgid "Saffron"
+msgstr "サフラン"
+
+#: core/fx_selvedge.py
+msgid "Flax"
+msgstr "フラックス"
+
+#: core/fx_selvedge.py
+msgid "Madder"
+msgstr "マダー"
+
+#: core/fx_selvedge.py
+msgid "Tide"
+msgstr "タイド"
+
+#: core/fx_sparks.py
+msgid "Flint"
+msgstr "フリント"
+
+#: core/fx_sparks.py
+msgid "A single hot point at the pointer draws in a few close sparks as you push, snaps them through the edge, and a pinch of sparks pops out where you land. Small enough to leave on all day."
+msgstr "ポインター位置の1つの熱い点が、押し込むと近くの火花をいくつか引き寄せ、端を通して弾き出し、着地した場所で火花がぱっと散ります。一日中オンにしておけるほど控えめです。"
+
+#: core/fx_sparks.py
+msgid "Filings"
+msgstr "砂鉄"
+
+#: core/fx_sparks.py
+msgid "Scattered sparks swing round to point at the pointer and creep in like iron filings to a magnet, the edge warming beside it; at breakthrough they are sucked through the point, and on the other screen the same sparks are thrown back out and fall."
+msgstr "散らばった火花がポインターのほうを向き、磁石に引かれる砂鉄のように近づいてきて、そばの端が温まります。突破すると火花はその点に吸い込まれ、もう一方の画面では同じ火花が投げ返されて落ちていきます。"
+
+#: core/fx_sparks.py
+msgid "Discharge"
+msgstr "放電"
+
+#: core/fx_sparks.py
+msgid "The boundary charges up: sparks crawl along it and forty filings wheel in, with a crackle arcing to the pointer at every tick. At breakthrough the whole charge implodes through the point with a last arc; where it lands it goes off like a sparkler, stars splitting as they fall."
+msgstr "境界に電気が溜まり、火花が境界を這い、40本の砂鉄が旋回して、目盛りごとにポインターへ向かってパチパチと放電します。突破すると蓄えた電気が最後の放電とともにその点へ一気に収束し、着地した場所では線香花火のように弾けて、星が分かれながら落ちていきます。"
+
+#: core/fx_sparks.py
+msgid "Arc"
+msgstr "アーク"
+
+#: core/fx_sparks.py
+msgid "Magnesium"
+msgstr "マグネシウム"
+
+#: core/fx_sparks.py
+msgid "Ember"
+msgstr "エンバー"
+
+#: core/fx_sparks.py
+msgid "Forge"
+msgstr "フォージ"
+
+#: core/fx_sparks.py
+msgid "Sparkler gold"
+msgstr "線香花火ゴールド"
+
+#: core/fx_warp.py
+msgid "Neon"
+msgstr "ネオン"
+
+#: core/fx_warp.py
+msgid "Vaporwave"
+msgstr "ヴェイパーウェイヴ"
+
+#: core/fx_warp.py
+msgid "Cyber"
+msgstr "サイバー"
+
+#: core/fx_warp.py
+msgid "Light slit"
+msgstr "光のスリット"
+
+#: core/fx_warp.py
+msgid "A subtle slit opens, pulling in faint trails."
+msgstr "控えめなスリットが開き、かすかな軌跡を引き込みます。"
+
+#: core/fx_warp.py
+msgid "Hyperdrive"
+msgstr "ハイパードライブ"
+
+#: core/fx_warp.py
+msgid "Speed lines accelerate towards the portal."
+msgstr "スピード線がポータルに向かって加速します。"
+
+#: core/fx_warp.py
+msgid "Wormhole"
+msgstr "ワームホール"
+
+#: core/fx_warp.py
+msgid "A dynamic stretching grid of light."
+msgstr "動的に伸び縮みする光のグリッド。"
+
+#. the separator between all but the last two names in a list, "Mac, PC and Laptop".
+#: core/i18n.py core/receiver.py core/settings_sync.py core/ways.py
+msgctxt "list"
+msgid ", "
+msgstr "、"
+
+#. the last two names of a list; {first} may itself be several names.
+#: core/i18n.py
+#, python-brace-format
+msgctxt "list"
+msgid "{first} and {last}"
+msgstr "{first}、{last}"
+
+#: core/link.py win_app/sender.py
+msgid "The other machine"
+msgstr "もう一方のマシン"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connection failed: {error}"
+msgstr "接続に失敗しました: {error}"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} closed the connection: it may have removed this machine, or be too busy to answer"
+msgstr "{name} が接続を閉じました。このマシンが削除されたか、応答できないほど混み合っている可能性があります"
+
+#: core/link.py
+msgid "This pairing was removed"
+msgstr "このペアリングは削除されました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} is unreachable from this machine. Check that both can communicate on the local network."
+msgstr "このマシンから {name} に到達できません。両方がローカルネットワークで通信できるか確認してください。"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} is reachable, but BackOS is not listening on this port."
+msgstr "{name} には到達できますが、BackOS がこのポートで待ち受けていません。"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer before the connection timed out."
+msgstr "接続がタイムアウトするまでに {name} から応答がありませんでした。"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connecting to {host}:{port}"
+msgstr "{host}:{port} に接続しています"
+
+#: core/link.py
+msgid "This link was stopped"
+msgstr "このリンクは停止されました"
+
+#: core/link.py
+#, python-brace-format
+msgid "Update BackOS on {name} to 1.5.0; if it is up to date, pair the two again"
+msgstr "{name} の BackOS を 1.5.0 に更新してください。最新の場合は、2台を再度ペアリングしてください"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connected to {name} via the secure macOS 27 fallback"
+msgstr "安全な macOS 27 のフォールバック経由で {name} に接続しました"
+
+#: core/link.py
+#, python-brace-format
+msgid "Connected to {name}"
+msgstr "{name} に接続しました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} closed the connection"
+msgstr "{name} が接続を閉じました"
+
+#: core/link.py
+msgid "Sending to this machine was switched off"
+msgstr "このマシンへの送信はオフになりました"
+
+#: core/link.py
+#, python-brace-format
+msgid "A different BackOS answered at {host}"
+msgstr "{host} で別の BackOS が応答しました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped acknowledging input"
+msgstr "{name} が入力の確認応答を停止しました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped accepting data"
+msgstr "{name} がデータの受け付けを停止しました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer as a BackOS: it is probably running one from before version 4"
+msgstr "{name} が BackOS として応答しませんでした。バージョン 4 より前のものが動作している可能性があります"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} could not be authenticated: something on the path altered the link"
+msgstr "{name} を認証できませんでした。経路上の何かがリンクを改ざんしました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer like BackOS: {error}"
+msgstr "{name} が BackOS のように応答しませんでした: {error}"
+
+#: core/link.py core/receiver.py
+#, python-brace-format
+msgid "{name} runs a newer BackOS: update BackOS on this machine"
+msgstr "{name} はより新しい BackOS を使用しています。このマシンの BackOS を更新してください"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} could not read what this machine sent first; BackOS on the two machines may differ"
+msgstr "{name} がこのマシンが最初に送った内容を読み取れませんでした。2台の BackOS が異なる可能性があります"
+
+#: core/link.py
+#, python-brace-format
+msgid "Could not save what {name} told this machine"
+msgstr "{name} がこのマシンに伝えた内容を保存できませんでした"
+
+#: core/link.py
+#, python-brace-format
+msgid "The link to {name} failed: {error}"
+msgstr "{name} へのリンクに失敗しました: {error}"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} took too long to send one message"
+msgstr "{name} が1つのメッセージを送るのに時間がかかりすぎました"
+
+#: core/link.py
+msgid "The link failed"
+msgstr "リンクに失敗しました"
+
+#: core/link.py
+msgid "macOS 27 blocked direct LAN access. Open /Applications/Beamer Tunnel.command."
+msgstr "macOS 27 が LAN への直接アクセスをブロックしました。/Applications/Beamer Tunnel.command を開いてください。"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} stopped responding"
+msgstr "{name} が応答しなくなりました"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} did not answer as a BackOS"
+msgstr "{name} が BackOS として応答しませんでした"
+
+#: core/link.py core/receiver.py
+#, python-brace-format
+msgid "Update BackOS on {name}: it is older than this one"
+msgstr "{name} の BackOS を更新してください。このマシンのものより古いバージョンです"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} has this pairing under another machine: use Re-pair on Overview."
+msgstr "{name} はこのペアリングを別のマシンとして保持しています。概要の「再ペアリング」を使ってください。"
+
+#: core/link.py
+#, python-brace-format
+msgid "{name} no longer has this pairing: use Re-pair on Overview"
+msgstr "{name} にはこのペアリングが残っていません。概要の「再ペアリング」を使ってください"
+
+#: core/pairing.py
+#, python-brace-format
+msgid "The official Beamer is already using port {port}; close it (its tray icon → Quit)"
+msgstr "公式の Beamer がすでにポート {port} を使用しています。閉じてください（トレイアイコン → 終了）"
+
+#: core/pairing.py
+#, python-brace-format
+msgid "{program} is already using port {port}"
+msgstr "{program} がすでにポート {port} を使用しています"
+
+#: core/peerlist.py
+msgid "This pairing needs to be set up again."
+msgstr "このペアリングは再設定が必要です。"
+
+#: core/peerlist.py
+msgid "Pairing finished, but BackOS could not save it on this machine. Try again in a moment."
+msgstr "ペアリングは完了しましたが、BackOS がこのマシンに保存できませんでした。しばらくしてからもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "Another pairing is still finishing. Try again in a moment."
+msgstr "別のペアリングがまだ完了していません。しばらくしてからもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "A wrong code was tried, so this code was cancelled. Show a new one to try again."
+msgstr "誤ったコードが入力されたため、このコードはキャンセルされました。新しいコードを表示してもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "A machine on an older BackOS tried to pair. Update BackOS on it to 1.5.0, then show a new code."
+msgstr "古い BackOS のマシンがペアリングを試みました。そのマシンの BackOS を 1.5.0 に更新してから、新しいコードを表示してください。"
+
+#: core/peerlist.py
+msgid "The code expired. Show a new one."
+msgstr "コードの有効期限が切れました。新しいコードを表示してください。"
+
+#: core/peerlist.py
+msgid "That machine may already be paired here, or the code was wrong. Show a new code to try again."
+msgstr "そのマシンはすでにここでペアリング済みか、コードが間違っていた可能性があります。新しいコードを表示してもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "BackOS could not save the pairing on this machine, so it did not complete. Show a new code to try again."
+msgstr "BackOS がこのマシンにペアリングを保存できず、完了しませんでした。新しいコードを表示してもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "That is this machine, not another one."
+msgstr "これはこのマシン自身で、別のマシンではありません。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Pairing failed: {reason}."
+msgstr "ペアリングに失敗しました: {reason}。"
+
+#: core/peerlist.py
+msgid "That machine gave this machine's own identity, so nothing was paired. Show a new code to try again."
+msgstr "そのマシンがこのマシン自身の ID を返したため、ペアリングされませんでした。新しいコードを表示してもう一度お試しください。"
+
+#: core/peerlist.py
+msgid "The saved pairing now identifies a different machine."
+msgstr "保存されたペアリングは、現在は別のマシンを指しています。"
+
+#: core/peerlist.py
+msgid "The other machine no longer has this pairing."
+msgstr "もう一方のマシンにはこのペアリングが残っていません。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired with this machine. Remove it from the list first to pair again."
+msgstr "{name} はすでにこのマシンとペアリング済みです。もう一度ペアリングするには、先にリストから削除してください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is not showing a code. Show one in BackOS on it, then try again."
+msgstr "{name} はコードを表示していません。{name} の BackOS でコードを表示してから、もう一度お試しください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "That code was not accepted, and {name} has cancelled it. Show a new one there to try again."
+msgstr "そのコードは受け付けられず、{name} がキャンセルしました。そちらで新しいコードを表示してもう一度お試しください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} runs an older BackOS. Update BackOS on it to 1.5.0, then pair again."
+msgstr "{name} は古い BackOS を使用しています。BackOS を 1.5.0 に更新してから、もう一度ペアリングしてください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} did not answer. Check both machines are on the same network, then try again."
+msgstr "{name} が応答しませんでした。両方のマシンが同じネットワークにあるか確認してから、もう一度お試しください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Either this machine or {name} already has {n} machines paired, the most BackOS keeps. Remove one, then try again."
+msgstr "このマシンまたは {name} のどちらかが、BackOS が保持できる上限の {n} 台とすでにペアリングしています。1台削除してから、もう一度お試しください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} already has this machine paired. Remove this machine from its list there, then pair again."
+msgstr "{name} はすでにこのマシンとペアリング済みです。そちらのリストからこのマシンを削除してから、もう一度ペアリングしてください。"
+
+#: core/peerlist.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Paired with {name}."
+msgstr "{name} とペアリングしました。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired here. Remove it from the list first to pair again."
+msgstr "{name} はすでにここでペアリング済みです。もう一度ペアリングするには、先にリストから削除してください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "This machine already has {n} machines paired, the most BackOS keeps. Remove one, then show a new code."
+msgstr "このマシンは、BackOS が保持できる上限の {n} 台とすでにペアリングしています。1台削除してから、新しいコードを表示してください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired with this machine, since {when}. Remove it from the list first to pair again."
+msgstr "{name} は {when} からすでにこのマシンとペアリング済みです。もう一度ペアリングするには、先にリストから削除してください。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is being driven from {other}."
+msgstr "{name} へ切り替えられません。{other} から操作されています。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: another machine is driving it."
+msgstr "{name} へ切り替えられません。別のマシンから操作されています。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is driving {other}."
+msgstr "{name} へ切り替えられません。{other} を操作しています。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "Can't cross to {name}: it is driving another machine."
+msgstr "{name} へ切り替えられません。別のマシンを操作しています。"
+
+#: core/peerlist.py
+#, python-brace-format
+msgid "{name} is already paired here, since {when}. Remove it from the list first to pair again."
+msgstr "{name} は {when} からすでにここでペアリング済みです。もう一度ペアリングするには、先にリストから削除してください。"
+
+#: core/profiles.py
+msgid "Uses the desk's ways"
+msgstr "デスクの経路を使用"
+
+#. on a map tile, a machine running a Beamer too old to share ways. Keep it short.
+#: core/profiles.py
+msgid "Older"
+msgstr "旧版"
+
+#: core/profiles.py mac_app/diagram.py
+msgid "Offline"
+msgstr "オフライン"
+
+#: core/profiles.py mac_app/diagram.py win_app/diagram.py
+msgid "Own"
+msgstr "個別"
+
+#: core/profiles.py mac_app/diagram.py win_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Desk"
+msgstr "デスク"
+
+#: core/profiles.py
+msgid "An older BackOS. Its ways are set on it; update it to set them here. Read only"
+msgstr "古い BackOS です。経路はそのマシンで設定されています。ここで設定するには更新してください。読み取り専用"
+
+#: core/profiles.py
+msgid "Offline. It takes these when it next connects"
+msgstr "オフラインです。次に接続したときに適用されます"
+
+#: core/profiles.py
+msgid "Sending…"
+msgstr "送信中…"
+
+#: core/profiles.py
+msgid "Keeps its own ways. The desk's are saved for when it uses them"
+msgstr "独自の経路を使用します。デスクの設定は、使用時のために保存されます"
+
+#: core/profiles.py win_app/kvm_bridge_win.py
+msgid "This machine"
+msgstr "このマシン"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "Last heard {time}"
+msgstr "最後の通信 {time}"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "Needs pairing with {name}"
+msgstr "{name} とのペアリングが必要です"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "{name} is off on that machine"
+msgstr "そのマシンでは {name} がオフです"
+
+#: core/profiles.py
+#, python-brace-format
+msgid "{name} · {date}"
+msgstr "{name} · {date}"
+
+#: core/receiver.py
+msgid "Listening stopped"
+msgstr "待ち受けを停止しました"
+
+#: core/receiver.py
+msgid "Unlocking Windows…"
+msgstr "Windows のロックを解除しています…"
+
+#: core/receiver.py
+msgid "Windows is locked — unlock it at the PC"
+msgstr "Windows はロックされています — PC で解除してください"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Starting on port {port}"
+msgstr "ポート {port} で開始しています"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Input error from {name}; see log"
+msgstr "{name} からの入力エラー。ログを確認してください"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Connected to {names}"
+msgstr "{names} に接続しました"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Waiting on port {port}"
+msgstr "ポート {port} で待機しています"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Listener failed: {error}"
+msgstr "リスナーが失敗しました: {error}"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "Another program is using port {port} — change the port on the Connection page"
+msgstr "別のプログラムがポート {port} を使用しています — 接続ページでポートを変更してください"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "The official Beamer is using port {port} — close it (its tray icon → Quit) or change the port on the Connection page"
+msgstr "公式の Beamer がポート {port} を使用しています — 閉じる（トレイアイコン → 終了）か、接続ページでポートを変更してください"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "{program} is using port {port} — change the port on the Connection page"
+msgstr "{program} がポート {port} を使用しています — 接続ページでポートを変更してください"
+
+#: core/settings_sync.py
+msgid "Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later."
+msgstr "デザインはまだ利用できません。BackOS 1.5.0 beta.6 以降でこのマシンに接続してください。"
+
+#: core/settings_sync.py
+msgid "Needs beta.6 or later"
+msgstr "beta.6 以降が必要です"
+
+#: core/settings_sync.py
+msgid "A connected machine is unavailable until it has beta.6 or later."
+msgstr "接続中のマシンは、beta.6 以降になるまで利用できません。"
+
+#: core/settings_sync.py
+msgid "No paired machine is connected."
+msgstr "ペアリング済みのマシンが接続されていません。"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Crossing"
+msgstr "切り替え"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Design"
+msgstr "デザイン"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Names"
+msgstr "名前"
+
+#: core/settings_sync.py mac_app/diagram.py mac_app/kvm_bridge_app.py win_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Resistance"
+msgstr "抵抗"
+
+#: core/settings_sync.py
+msgid "drag protection"
+msgstr "ドラッグ保護"
+
+#: core/settings_sync.py
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine."
+msgstr "互換性のある BackOS バージョンの接続済みマシンはすぐに更新され、それ以外は再接続時に追いつきます。ゾーン、側、ジャンプキー、フルスクリーン保持、アニメーションの有効化、外観は各マシンで個別のままです。"
+
+#: core/settings_sync.py
+msgid "Off: each machine keeps its current values."
+msgstr "オフ: 各マシンは現在の値を保持します。"
+
+#: core/settings_sync.py
+msgid "Style, colour, length, size and landing animation stay in step. Animation enable and window appearance stay local."
+msgstr "スタイル、色、長さ、サイズ、着地アニメーションが同期されます。アニメーションの有効化とウィンドウの外観はローカルのままです。"
+
+#: core/settings_sync.py
+msgid "Off: each machine keeps its current values; previous separate values are not restored."
+msgstr "オフ: 各マシンは現在の値を保持します。以前の個別の値は復元されません。"
+
+#: core/settings_sync.py
+msgid "compatible paired machines"
+msgstr "互換性のあるペアリング済みマシン"
+
+#: core/settings_sync.py
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac."
+msgstr "互換性のある BackOS バージョンの接続済みマシンはすぐに更新され、それ以外は再接続時に追いつきます。ゾーン、側、ジャンプキー、フルスクリーン保持、アニメーションの有効化、外観は各マシンで個別のままです。ノッチとトラックパッドの操作はこの Mac のままです。"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Following {name}'s design"
+msgstr "{name} のデザインに従っています"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Shares {groups} with compatible paired machines."
+msgstr "{groups} を互換性のあるペアリング済みマシンと共有します。"
+
+#: core/settings_sync.py
+msgid "Resistance, drag protection and Shortcut stay in step. Ways and jump keys below are local; each side is shared with its paired machine."
+msgstr "抵抗、ドラッグ保護、ショートカットが同期されます。下の経路とジャンプキーはローカルで、各側はペアリング済みのマシンと共有されます。"
+
+#: core/settings_sync.py
+msgid "Style, colour, length, size and landing animation stay in step. Animation enable and window appearance stay local. Notch and trackpad controls stay local."
+msgstr "スタイル、色、長さ、サイズ、着地アニメーションが同期されます。アニメーションの有効化とウィンドウの外観はローカルのままです。ノッチとトラックパッドの操作もローカルのままです。"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "Shares resistance, drag protection, Shortcut and six animation settings with {machines}."
+msgstr "抵抗、ドラッグ保護、ショートカット、6つのアニメーション設定を {machines} と共有します。"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "{name}'s BackOS is too old to keep settings in step. Update it to turn this on."
+msgstr "{name} の BackOS は古すぎて設定を同期できません。オンにするには更新してください。"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "compatible versions of {name}"
+msgstr "{name} の互換性のあるバージョン"
+
+#: core/settings_sync.py
+#, python-brace-format
+msgid "{shared} stay in step. Ways and jump keys below are local; each side is shared with its paired machine."
+msgstr "{shared} が同期されます。下の経路とジャンプキーはローカルで、各側はペアリング済みのマシンと共有されます。"
+
+#: core/ways.py win_app/diagram.py
+msgid "left"
+msgstr "左"
+
+#: core/ways.py win_app/diagram.py
+msgid "right"
+msgstr "右"
+
+#: core/ways.py win_app/diagram.py
+msgid "top"
+msgstr "上"
+
+#: core/ways.py win_app/diagram.py
+msgid "bottom"
+msgstr "下"
+
+#: core/ways.py
+msgid "this PC"
+msgstr "この PC"
+
+#: core/ways.py
+msgid "this Mac"
+msgstr "この Mac"
+
+#: core/ways.py
+msgid "this computer"
+msgstr "このコンピューター"
+
+#: core/ways.py mac_app/diagram.py
+msgid "middle"
+msgstr "中央"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Top left"
+msgstr "左上"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Top right"
+msgstr "右上"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Bottom left"
+msgstr "左下"
+
+#: core/ways.py mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Bottom right"
+msgstr "右下"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "top left"
+msgstr "左上"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "top right"
+msgstr "右上"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "bottom left"
+msgstr "左下"
+
+#: core/ways.py mac_app/kvm_bridge_app.py
+msgid "bottom right"
+msgstr "右下"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py
+msgid "Top"
+msgstr "上"
+
+#: core/ways.py mac_app/ledger.py
+msgid "Middle"
+msgstr "中央"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py
+msgid "Bottom"
+msgstr "下"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py win_app/pages_win.py
+msgid "Left"
+msgstr "左"
+
+#: core/ways.py mac_app/ledger.py mac_app/pages.py win_app/crossing_ledger.py win_app/pages_win.py
+msgid "Right"
+msgstr "右"
+
+#: core/ways.py
+#, python-brace-format
+msgid "Set on {first} or {second}."
+msgstr "{first} または {second} で設定します。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "Crosses between {first} and {second}."
+msgstr "{first} と {second} の間で切り替えます。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "No edge leads to {name}. The shortcut and the menu still reach it."
+msgstr "{name} へ向かう端がありません。ショートカットとメニューからは引き続き切り替えられます。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "Edge to {name} is off. Tick Edge to turn it back on."
+msgstr "{name} への端はオフです。「端」にチェックを入れるとオンに戻ります。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "None of the thirds picked for {name} touch its tile. Click a third along its edge."
+msgstr "{name} に選ばれた3分割のどれも、そのタイルに接していません。タイルの端に沿った3分割をクリックしてください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{first} overlaps {second}. Drag them apart."
+msgstr "{first} が {second} と重なっています。ドラッグして離してください。"
+
+#: core/ways.py
+msgid "Whole edge or the thirds you pick"
+msgstr "端全体、または選んだ3分割"
+
+#: core/ways.py
+msgid "Whole edge"
+msgstr "端全体"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, next in order"
+msgstr "{key}、順番に次へ"
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {parts} of the {edge} edge"
+msgstr "{edge}の端の{parts}"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {last} thirds"
+msgstr "{first} と {last} の3分割"
+
+#: core/ways.py
+msgid "a phone cannot be a jump target"
+msgstr "スマートフォンはジャンプ先にできません"
+
+#: core/ways.py
+msgid "choose a modifier and one non-modifier key"
+msgstr "修飾キーと、修飾キー以外のキーを1つ選んでください"
+
+#: core/ways.py
+msgid "that key is the trigger shortcut's: pick a chord without it"
+msgstr "そのキーはトリガーショートカットで使われています。それを含まない組み合わせを選んでください"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Move one of them to another side, or give each its own thirds of the edge."
+msgstr "{first} と {second} はどちらも {here} の{where}から切り替わることになります。どちらか一方を別の側へ移動するか、それぞれに端の別の3分割を割り当ててください。"
+
+#. {here} is this PC or Mac; {side} is the side of its screen.
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has no way in: {other} already leads from the {side} edge of {here}. Give each its own thirds of that edge by moving the machines on the map, or move one to another side."
+msgstr "{name} には入る経路がありません。{other} がすでに {here} の{side}の端から切り替わります。マップ上でマシンを動かしてその端の別の3分割をそれぞれに割り当てるか、どちらかを別の側へ移動してください。"
+
+#: core/ways.py mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "another machine"
+msgstr "別のマシン"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has no way back to this machine: none of its edges leads here. Its own Crossing page says why."
+msgstr "{name} からこのマシンへ戻る経路がありません。どの端もここへ向かっていません。理由は {name} の切り替えページに表示されます。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} no longer has this pairing, so it has no way in. Remove {name} here and pair the two again."
+msgstr "{name} にはこのペアリングが残っていないため、入る経路がありません。ここで {name} を削除して、もう一度ペアリングしてください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, next among ticked"
+msgstr "{key}、チェック済みの次へ"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{key}, to where input last went"
+msgstr "{key}、最後に入力が向かった先へ"
+
+#: core/ways.py
+#, python-brace-format
+msgctxt "ways alternatives"
+msgid "{head} or {last}"
+msgstr "{head} または {last}"
+
+#. {drivers} is a list of machine names; {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "While {drivers} drives {here}, this way to {target} does nothing: none of them is paired with {target}. Pair them to use it from there too."
+msgstr "{drivers} が {here} を操作している間、{target} へのこの経路は何も行いません。どちらも {target} とペアリングされていないためです。そこからも使うにはペアリングしてください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "Place it beside {here} on the map"
+msgstr "マップで {here} の隣に配置してください"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} third"
+msgstr "{name} の3分割"
+
+#: core/ways.py
+msgid "that key is already assigned to another machine"
+msgstr "そのキーはすでに別のマシンに割り当てられています"
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {edge} edge of display {display}"
+msgstr "ディスプレイ {display} の{edge}の端"
+
+#: core/ways.py mac_app/kvm_bridge_app.py mac_app/pages.py
+msgid "the notch"
+msgstr "ノッチ"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "Two of the ways to {name} cover {where} of {here}. Keep one of them."
+msgstr "{name} への経路のうち2つが {here} の{where}を占めています。どちらか一方を残してください。"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Turn the notch off for one of them."
+msgstr "{first} と {second} はどちらも {here} の{where}から切り替わることになります。どちらか一方のノッチをオフにしてください。"
+
+#. {where} names the screen region and {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{first} and {second} would both lead from {where} of {here}. Choose another corner for one of them."
+msgstr "{first} と {second} はどちらも {here} の{where}から切り替わることになります。どちらか一方に別の角を選んでください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has {other} too, so none of its edges leads back here. On {name}'s Crossing page, share that side by thirds or move one of them."
+msgstr "{name} には {other} もあるため、どの端もここへ戻りません。{name} の切り替えページで、その側を3分割で共有するか、どちらかを移動してください。"
+
+#. {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "{name} no longer has this pairing. If another machine takes its side, {here} gives it up. Remove {name} here and pair the two again."
+msgstr "{name} にはこのペアリングが残っていません。別のマシンがその側を使う場合、{here} はそれを手放します。ここで {name} を削除して、もう一度ペアリングしてください。"
+
+#. {here} is this PC or Mac; {name} and {target} are machine names.
+#: core/ways.py
+#, python-brace-format
+msgid "While {name} drives {here}, this way to {target} does nothing: {name} is not paired with {target}. Pair them to use it from there too."
+msgstr "{name} が {here} を操作している間、{target} へのこの経路は何も行いません。{name} が {target} とペアリングされていないためです。そこからも使うにはペアリングしてください。"
+
+#: core/ways.py
+#, python-brace-format
+msgctxt "ways alternatives"
+msgid "{first} or {last}"
+msgstr "{first} または {last}"
+
+#. {drivers} is a list of machine names; {here} is this PC or Mac.
+#: core/ways.py
+#, python-brace-format
+msgid "While {drivers} drives {here}, this way to {target} does nothing: neither is paired with {target}. Pair them to use it from there too."
+msgstr "{drivers} が {here} を操作している間、{target} へのこの経路は何も行いません。どちらも {target} とペアリングされていないためです。そこからも使うにはペアリングしてください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "the {corner} corner of display {display}"
+msgstr "ディスプレイ {display} の{corner}の角"
+
+#: core/ways.py
+#, python-brace-format
+msgid "{name} has {other} on its {facing} too, so none of its edges leads back here. On {name}'s Crossing page, share that side by thirds or move one of them."
+msgstr "{name} の{facing}にも {other} があるため、どの端もここへ戻りません。{name} の切り替えページで、その側を3分割で共有するか、どちらかを移動してください。"
+
+#: core/ways.py
+#, python-brace-format
+msgid "That shortcut clashes with the jump key {key}; the jump key has been kept."
+msgstr "そのショートカットはジャンプキー {key} と競合しています。ジャンプキーを優先しました。"
+
+#: core/ways.py mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "the {corner} corner"
+msgstr "{corner}の角"
+
+#: core/ways.py win_app/pages_win.py
+#, python-brace-format
+msgid "the {edge} edge"
+msgstr "{edge}の端"
+
+#: mac_app/annotate_mac.py
+msgid "Pinned capture: drag to move, double-click or Esc to close"
+msgstr "固定したキャプチャ: ドラッグで移動、ダブルクリックまたは Esc で閉じる"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} does not accept input from this Mac"
+msgstr "{name} はこの Mac からの入力を受け付けません"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} could not read the request to take it"
+msgstr "{name} が引き継ぎのリクエストを読み取れませんでした"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} refused the input"
+msgstr "{name} が入力を拒否しました"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "{name} did not answer"
+msgstr "{name} が応答しませんでした"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Lost the link to {name}"
+msgstr "{name} とのリンクが切れました"
+
+#: mac_app/bridge.py
+msgid "Waiting to connect"
+msgstr "接続を待っています"
+
+#: mac_app/bridge.py
+msgid "Settings saved; reconnecting"
+msgstr "設定を保存しました。再接続しています"
+
+#: mac_app/bridge.py mac_app/kvm_bridge_app.py mac_app/link_state.py mac_app/wake.py win_app/pages_win.py
+msgid "the other machine"
+msgstr "もう一方のマシン"
+
+#: mac_app/bridge.py win_app/kvm_bridge_win.py
+msgid "BackOS"
+msgstr "BackOS"
+
+#: mac_app/bridge.py
+msgid "Input returned to this Mac"
+msgstr "入力がこの Mac に戻りました"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Skipped {name}: not connected."
+msgstr "{name} をスキップしました: 接続されていません。"
+
+#: mac_app/bridge.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Shook home from {name}. Turn this off in Crossing → Way home."
+msgstr "{name} からシェイクで戻りました。オフにするには、切り替え → 戻る方法 で設定してください。"
+
+#: mac_app/bridge.py win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {status}"
+msgstr "切り替えできません — {status}"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{machine} took over {name}"
+msgstr "{machine} が {name} を引き継ぎました"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "Another machine took over {name}"
+msgstr "別のマシンが {name} を引き継ぎました"
+
+#: mac_app/bridge.py
+#, python-brace-format
+msgid "{name} could not be reached"
+msgstr "{name} に到達できませんでした"
+
+#: mac_app/capture_mac.py
+msgid "Don't translate"
+msgstr "翻訳しない"
+
+#: mac_app/capture_mac.py
+msgid "Portuguese"
+msgstr "ポルトガル語"
+
+#: mac_app/capture_mac.py
+msgid "English"
+msgstr "英語"
+
+#: mac_app/capture_mac.py
+msgid "Spanish"
+msgstr "スペイン語"
+
+#: mac_app/capture_mac.py
+msgid "Capture the screen"
+msgstr "画面をキャプチャ"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Close"
+msgstr "閉じる"
+
+#: mac_app/capture_mac.py
+msgid "Close without capturing (Esc)"
+msgstr "キャプチャせずに閉じる（Esc）"
+
+#: mac_app/capture_mac.py
+msgid "Whole screen"
+msgstr "画面全体"
+
+#: mac_app/capture_mac.py
+msgid "Click to capture the whole screen"
+msgstr "クリックして画面全体をキャプチャ"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Window"
+msgstr "ウィンドウ"
+
+#: mac_app/capture_mac.py
+msgid "Click a window to capture it"
+msgstr "ウィンドウをクリックしてキャプチャ"
+
+#: mac_app/capture_mac.py
+msgid "Area"
+msgstr "範囲"
+
+#: mac_app/capture_mac.py
+msgid "Drag to select an area"
+msgstr "ドラッグして範囲を選択"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Read text"
+msgstr "テキストを読み取る"
+
+#: mac_app/capture_mac.py
+msgid "Select an area to copy its text"
+msgstr "範囲を選択してテキストをコピー"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Options"
+msgstr "オプション"
+
+#: mac_app/capture_mac.py
+msgid "Save, pin or read the selection"
+msgstr "選択範囲を保存、固定、または読み取り"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Capture"
+msgstr "キャプチャ"
+
+#: mac_app/capture_mac.py
+msgid "Capture the selection, or the whole screen"
+msgstr "選択範囲または画面全体をキャプチャ"
+
+#: mac_app/capture_mac.py
+msgid "Draw a rectangle (Shift: a square)"
+msgstr "四角形を描く（Shift: 正方形）"
+
+#: mac_app/capture_mac.py
+msgid "Draw an ellipse (Shift: a circle)"
+msgstr "楕円を描く（Shift: 円）"
+
+#: mac_app/capture_mac.py
+msgid "Draw a line (Shift: at 45°)"
+msgstr "線を描く（Shift: 45°）"
+
+#: mac_app/capture_mac.py
+msgid "Draw an arrow (Shift: at 45°)"
+msgstr "矢印を描く（Shift: 45°）"
+
+#: mac_app/capture_mac.py
+msgid "Draw freehand"
+msgstr "フリーハンドで描く"
+
+#: mac_app/capture_mac.py
+msgid "Hide an area behind blocks"
+msgstr "範囲をブロックで隠す"
+
+#: mac_app/capture_mac.py
+msgid "Click where the text goes, type, then Enter"
+msgstr "テキストを入れる位置をクリックして入力し、Enter を押す"
+
+#: mac_app/capture_mac.py
+msgid "Click a pixel to copy its colour as #RRGGBB"
+msgstr "ピクセルをクリックして色を #RRGGBB でコピー"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Undo"
+msgstr "元に戻す"
+
+#: mac_app/capture_mac.py
+msgid "Undo the last drawing (Cmd+Z)"
+msgstr "直前の描画を元に戻す（Cmd+Z）"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text in the selection"
+msgstr "選択範囲のテキストをコピー"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Pin"
+msgstr "ピン留め"
+
+#: mac_app/capture_mac.py
+msgid "Keep the capture floating on the screen"
+msgstr "キャプチャを画面上に浮かせたままにする"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Save"
+msgstr "保存"
+
+#: mac_app/capture_mac.py
+msgid "Save to the Desktop (Cmd+S)"
+msgstr "デスクトップに保存（Cmd+S）"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/dialogs.py
+msgid "OK"
+msgstr "OK"
+
+#: mac_app/capture_mac.py
+msgid "Already on the clipboard: close (Enter)"
+msgstr "すでにクリップボードにあります: 閉じる（Enter）"
+
+#: mac_app/capture_mac.py
+msgid "Text in the capture"
+msgstr "キャプチャ内のテキスト"
+
+#: mac_app/capture_mac.py
+msgid "Translate to"
+msgstr "翻訳先"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Copy"
+msgstr "コピー"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text and close (⌘↩)"
+msgstr "テキストをコピーして閉じる（⌘↩）"
+
+#: mac_app/capture_mac.py
+msgid "Reading the text…"
+msgstr "テキストを読み取っています…"
+
+#: mac_app/capture_mac.py
+msgid "Screen capture"
+msgstr "画面キャプチャ"
+
+#: mac_app/capture_mac.py
+msgid "Allow BackOS in Screen & System Audio Recording, then capture again."
+msgstr "「画面収録とシステムオーディオ収録」で BackOS を許可してから、もう一度キャプチャしてください。"
+
+#: mac_app/capture_mac.py
+msgid "Translating…"
+msgstr "翻訳しています…"
+
+#: mac_app/capture_mac.py
+msgid "Could not read text from the selection."
+msgstr "選択範囲からテキストを読み取れませんでした。"
+
+#: mac_app/capture_mac.py
+msgid "No text found in the selection."
+msgstr "選択範囲にテキストが見つかりませんでした。"
+
+#: mac_app/capture_mac.py
+msgid "Colour copied"
+msgstr "色をコピーしました"
+
+#: mac_app/capture_mac.py
+msgid "Saved to the Desktop."
+msgstr "デスクトップに保存しました。"
+
+#: mac_app/capture_mac.py
+msgid "Translation needs macOS 26 or later."
+msgstr "翻訳には macOS 26 以降が必要です。"
+
+#: mac_app/capture_mac.py
+msgid "Could not translate the text."
+msgstr "テキストを翻訳できませんでした。"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Colour"
+msgstr "色"
+
+#: mac_app/capture_mac.py
+msgid "Copied to the clipboard."
+msgstr "クリップボードにコピーしました。"
+
+#: mac_app/capture_mac.py
+msgid "The text is already in this language; copied."
+msgstr "テキストはすでにこの言語です。コピーしました。"
+
+#: mac_app/capture_mac.py
+msgid "This pair is not downloaded: System Settings > General > Language & Region > Translation Languages."
+msgstr "この言語の組み合わせはダウンロードされていません: システム設定 > 一般 > 言語と地域 > 翻訳言語。"
+
+#: mac_app/capture_mac.py
+msgid "Apple does not translate between these languages."
+msgstr "Apple はこれらの言語間の翻訳に対応していません。"
+
+#: mac_app/capture_mac.py
+msgid "Could not tell which language the text is in."
+msgstr "テキストの言語を判別できませんでした。"
+
+#: mac_app/capture_mac.py
+#, python-brace-format
+msgid "Translated from {language} and copied."
+msgstr "{language} から翻訳してコピーしました。"
+
+#: mac_app/diagram.py
+msgid "right of"
+msgstr "の右"
+
+#: mac_app/diagram.py
+msgid "left of"
+msgstr "の左"
+
+#: mac_app/diagram.py mac_app/pages.py
+msgid "below"
+msgstr "の下"
+
+#: mac_app/diagram.py mac_app/pages.py
+msgid "above"
+msgstr "の上"
+
+#: mac_app/diagram.py
+msgid "start"
+msgstr "先頭"
+
+#: mac_app/diagram.py
+msgid "end"
+msgstr "末尾"
+
+#: mac_app/diagram.py win_app/kvm_bridge_win.py
+msgid "Crosses"
+msgstr "切り替え可"
+
+#: mac_app/diagram.py
+msgid "Overlaps"
+msgstr "重なり"
+
+#: mac_app/diagram.py
+msgid "Drag to connect"
+msgstr "ドラッグして接続"
+
+#: mac_app/diagram.py
+msgid "Edge off"
+msgstr "端オフ"
+
+#: mac_app/diagram.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/diagram.py win_app/machines_win.py
+msgid "In the shortcut's cycle"
+msgstr "ショートカットの巡回対象"
+
+#: mac_app/diagram.py win_app/crossing_ledger.py win_app/diagram.py win_app/sender.py
+msgid "Other machine"
+msgstr "別のマシン"
+
+#: mac_app/diagram.py mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py
+msgid "This Mac"
+msgstr "この Mac"
+
+#: mac_app/diagram.py mac_app/machines_panel.py
+msgid "Selected"
+msgstr "選択中"
+
+#: mac_app/diagram.py
+msgid "Drag a corner to resize, or use Option and the arrow keys."
+msgstr "角をドラッグしてサイズを変更するか、Option と矢印キーを使ってください。"
+
+#: mac_app/diagram.py
+msgid "Whole desk layout"
+msgstr "デスク全体の配置"
+
+#: mac_app/diagram.py
+msgid "No machines paired."
+msgstr "ペアリング済みのマシンはありません。"
+
+#. {third} is one of the three sections along an edge.
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {side} This Mac, {third} third. {outcome}."
+msgstr "{name}、この Mac の{side}、{third}の3分割。{outcome}。"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {side} This Mac. {outcome}."
+msgstr "{name}、この Mac の{side}。{outcome}。"
+
+#. third names are one of the three sections of a screen edge.
+#: mac_app/diagram.py
+msgid "click to turn it off"
+msgstr "クリックしてオフにする"
+
+#. third names are one of the three sections of a screen edge.
+#: mac_app/diagram.py
+msgid "click to turn it on"
+msgstr "クリックしてオンにする"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "Current pressure {pressure} of {value} pointer units at the {edge} edge."
+msgstr "{edge}の端での現在の圧力: ポインター単位 {value} のうち {pressure}。"
+
+#: mac_app/diagram.py
+msgid "machine"
+msgstr "マシン"
+
+#: mac_app/diagram.py
+msgid "Not in use"
+msgstr "未使用"
+
+#: mac_app/diagram.py win_app/diagram.py
+msgid "Recentre"
+msgstr "中央に戻す"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} third: {detail}"
+msgstr "{name}の3分割: {detail}"
+
+#: mac_app/diagram.py
+msgid "Rename this Mac on Overview."
+msgstr "この Mac の名前は概要で変更してください。"
+
+#: mac_app/diagram.py win_app/diagram.py
+#, python-brace-format
+msgid "Recentre {name}"
+msgstr "{name} を中央に戻す"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "Machine · {id}"
+msgstr "マシン · {id}"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, In the shortcut's cycle"
+msgstr "{name}、ショートカットの巡回対象"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}, {status}"
+msgstr "{name}、{status}"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} is in the shortcut's cycle."
+msgstr "{name} はショートカットの巡回対象です。"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} is out of the shortcut's cycle."
+msgstr "{name} はショートカットの巡回対象外です。"
+
+#: mac_app/diagram.py win_app/diagram.py
+#, python-brace-format
+msgid "{name} resized."
+msgstr "{name} のサイズを変更しました。"
+
+#: mac_app/diagram.py
+msgid "Set elsewhere"
+msgstr "別の場所で設定"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "No push. Current pressure is 0 of {value} pointer units."
+msgstr "押し込みなし。現在の圧力はポインター単位 {value} のうち 0 です。"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name} · macOS"
+msgstr "{name} · macOS"
+
+#: mac_app/diagram.py mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{platform} · {status}"
+msgstr "{platform} · {status}"
+
+#: mac_app/diagram.py mac_app/ledger.py
+#, python-brace-format
+msgid "BackOS {version} · only sees which side"
+msgstr "BackOS {version} · 側のみ認識"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{name}: drag a corner to resize, or use Option and the arrow keys."
+msgstr "{name}: 角をドラッグしてサイズを変更するか、Option と矢印キーを使ってください。"
+
+#: mac_app/diagram.py win_app/crossing_ledger.py
+msgid "Computer"
+msgstr "コンピューター"
+
+#: mac_app/diagram.py mac_app/ledger.py mac_app/link_state.py mac_app/machines.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Linked"
+msgstr "リンク済み"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, {outcome}."
+msgstr "{label}、{outcome}。"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, {name}, this Mac."
+msgstr "{label}、{name}、この Mac。"
+
+#: mac_app/diagram.py
+#, python-brace-format
+msgid "{label}, this Mac."
+msgstr "{label}、この Mac。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input on this Mac"
+msgstr "この Mac で入力中"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input held on this Mac; crossing is off"
+msgstr "入力はこの Mac に保持されています。切り替えはオフです"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Input on another machine"
+msgstr "別のマシンで入力中"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "BackOS について"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hide BackOS"
+msgstr "BackOS を隠す"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hide Others"
+msgstr "ほかを隠す"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "BackOS を終了"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Edit"
+msgstr "編集"
+
+#: mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Redo"
+msgstr "やり直す"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Cut"
+msgstr "切り取り"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Paste"
+msgstr "ペースト"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Select All"
+msgstr "すべてを選択"
+
+#: mac_app/kvm_bridge_app.py
+msgid "View"
+msgstr "表示"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Minimise"
+msgstr "しまう"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Open BackOS's website, kalkmancode.co.uk/beamer"
+msgstr "BackOS の Web サイト kalkmancode.co.uk/beamer を開く"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Shortcut: {style} {key} ·"
+msgstr "ショートカット: {style} {key} ·"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Idle"
+msgstr "待機中"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Search"
+msgstr "検索"
+
+#. {name} is a settings page name.
+#: mac_app/kvm_bridge_app.py mac_app/widgets.py
+#, python-brace-format
+msgid "{name}, needs attention"
+msgstr "{name}、確認が必要"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Get update"
+msgstr "アップデートを入手"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "What's new"
+msgstr "新機能"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines.py mac_app/machines_panel.py mac_app/nativo_mac.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py win_app/nativo/timeline_view.py
+msgid "Mac"
+msgstr "Mac"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Quit BackOS and start it again."
+msgstr "BackOS を終了してから、もう一度起動してください。"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Rename this Mac"
+msgstr "この Mac の名前を変更"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Rename"
+msgstr "名前を変更"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Name for this Mac"
+msgstr "この Mac の名前"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Everything"
+msgstr "すべて"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shares every group and can replace local values on this machine."
+msgstr "すべてのグループを共有し、このマシンのローカルの値を置き換えることがあります。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Older BackOS versions share known Crossing and Design settings without group choices."
+msgstr "古い BackOS バージョンは、グループの選択なしで既知の切り替えとデザインの設定を共有します。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Revert"
+msgstr "元に戻す"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Start BackOS when you log in"
+msgstr "ログイン時に BackOS を起動"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Open Login Items settings"
+msgstr "ログイン項目の設定を開く"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Show in Dock"
+msgstr "Dock に表示"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Show in menu bar"
+msgstr "メニューバーに表示"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Automatically check for updates"
+msgstr "アップデートを自動的に確認"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Check for updates"
+msgstr "アップデートを確認"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Download"
+msgstr "ダウンロード"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Mouse only"
+msgstr "マウスのみ"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Reverse other machines' scrolling"
+msgstr "ほかのマシンのスクロール方向を反転"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Delay"
+msgstr "遅延"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py
+msgid "Machine"
+msgstr "マシン"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Send input"
+msgstr "入力を送信"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Pause crossing"
+msgstr "切り替えを一時停止"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hold this Mac's edges while an app on it is full screen"
+msgstr "この Mac のアプリがフルスクリーンの間は端を保持"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This screen decides, including when another machine drives it. On, a full-screen app here holds pointer crossings; shortcuts and jump keys still work. Off, another machine's pointer can go home or onward through the configured ways."
+msgstr "この画面の設定が優先されます。ほかのマシンから操作されている場合も同様です。オンにすると、ここでフルスクリーンのアプリがポインターの切り替えを保持します。ショートカットとジャンプキーは引き続き動作します。オフにすると、ほかのマシンのポインターは、設定された経路で戻ったり先へ進んだりできます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This screen's setting applies to every pointer on it."
+msgstr "この画面の設定は、この画面上のすべてのポインターに適用されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hide the pointer on the machine not in use"
+msgstr "使用していないマシンでポインターを隠す"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Screen capture shortcut (Cmd+Shift+2)"
+msgstr "画面キャプチャのショートカット（Cmd+Shift+2）"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The PC's Alt+Tab opens this Mac's window switcher"
+msgstr "PC の Alt+Tab でこの Mac のウィンドウスイッチャーを開く"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac's Option+Tab opens it too (needs the switch above)"
+msgstr "この Mac の Option+Tab でも開く（上のスイッチが必要）"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Copied files cross with the clipboard"
+msgstr "コピーしたファイルをクリップボードとともに転送"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Keep clipboard history"
+msgstr "クリップボードの履歴を保持"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Lock the other machines when this one locks"
+msgstr "このマシンのロック時にほかのマシンもロック"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keep this Mac awake while another machine drives it"
+msgstr "ほかのマシンが操作している間、この Mac をスリープさせない"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same ways on every machine"
+msgstr "すべてのマシンで同じ経路"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Set every machine's ways from this screen. Turning it on changes nothing until you do; each machine's own ways are kept."
+msgstr "この画面からすべてのマシンの経路を設定します。オンにしても、操作するまでは何も変わりません。各マシン固有の経路は保持されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Identify screens"
+msgstr "画面を識別"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show these numbers on every linked machine's screens for 3 seconds."
+msgstr "リンクされたすべてのマシンの画面に、この番号を3秒間表示します。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Option-click a display to split or group · drag to move · click a third of a lit edge to leave it out · drag a corner to resize"
+msgstr "Option キーを押しながらディスプレイをクリックして分割またはグループ化 · ドラッグして移動 · 点灯した端の3分割をクリックして除外 · 角をドラッグしてサイズ変更"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Switching moves every machine to this profile's places and ways."
+msgstr "切り替えると、すべてのマシンがこのプロファイルの配置と経路に移ります。"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py win_app/machines_win.py
+msgid "Machines"
+msgstr "マシン"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keep this machine's own ways"
+msgstr "このマシン固有の経路を保持"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Use the desk's ways"
+msgstr "デスクの経路を使用"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Share mine with the desk"
+msgstr "自分の経路をデスクと共有"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac keeps its own ways"
+msgstr "この Mac は独自の経路を保持します"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Don't cross while dragging with this Mac's pointer"
+msgstr "この Mac のポインターでドラッグ中は切り替えない"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake to come home"
+msgstr "シェイクして戻る"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Delete…"
+msgstr "削除…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Profile name"
+msgstr "プロファイル名"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Earlier ways ▾"
+msgstr "以前の経路 ▾"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Earlier ways ▴"
+msgstr "以前の経路 ▴"
+
+#: mac_app/kvm_bridge_app.py
+msgid "hold"
+msgstr "長押し"
+
+#: mac_app/kvm_bridge_app.py
+msgid "double-tap"
+msgstr "ダブルタップ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Time between taps"
+msgstr "タップの間隔"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "With Hold, input goes to the last machine."
+msgstr "長押しの場合、入力は最後のマシンに移ります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing yet. Every key and button goes to the machine that has input."
+msgstr "まだありません。すべてのキーとボタンは、入力のあるマシンに送られます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Animate crossings on this Mac"
+msgstr "この Mac で切り替えをアニメーション表示"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show where the pointer lands"
+msgstr "ポインターの着地点を表示"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hover to preview"
+msgstr "ホバーでプレビュー"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Length"
+msgstr "長さ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Sets the effect's playback time."
+msgstr "エフェクトの再生時間を設定します。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Size"
+msgstr "サイズ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Sets effect depth relative to the shorter screen edge."
+msgstr "短い方の画面端を基準にエフェクトの深さを設定します。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Tick as the push builds"
+msgstr "押し込みに合わせてカチカチ鳴らす"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Ticks at"
+msgstr "カチッと鳴る位置"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Try it"
+msgstr "試す"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Modifier keys"
+msgstr "修飾キー"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hide addresses"
+msgstr "アドレスを隠す"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "BackOS changes language when it next opens."
+msgstr "BackOS は次回の起動時に言語を切り替えます。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "Relaunch BackOS"
+msgstr "BackOS を再起動"
+
+#: mac_app/kvm_bridge_app.py
+msgid "First paired machine's port"
+msgstr "最初のペアリング済みマシンのポート"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS move this Mac's pointer and type on it when another machine drives."
+msgstr "ほかのマシンが操作するとき、BackOS がこの Mac のポインターを動かし、入力できるようにします。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Input Monitoring"
+msgstr "入力監視"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS read this keyboard and trackpad, to send them to another machine."
+msgstr "BackOS がこのキーボードとトラックパッドを読み取り、ほかのマシンへ送信できるようにします。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Required"
+msgstr "必須"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Grant"
+msgstr "許可"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Saved. Connecting…"
+msgstr "保存しました。接続しています…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Current chain: Idle"
+msgstr "現在のチェーン: 待機中"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac drives other machines"
+msgstr "この Mac がほかのマシンを操作"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Other machines drive this Mac"
+msgstr "ほかのマシンがこの Mac を操作"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clipboard history"
+msgstr "クリップボード履歴"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Profile"
+msgstr "プロファイル"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Configuration reloaded"
+msgstr "設定を再読み込みしました"
+
+#: mac_app/kvm_bridge_app.py
+msgid "BackOS is using the config on disk."
+msgstr "BackOS はディスク上の設定を使用しています。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid ""
+"BackOS {version}\n"
+"BackOS's website"
+msgstr ""
+"BackOS {version}\n"
+"BackOS の Web サイト"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Click a machine on the map to set its ways. The ledger says how it reaches each other machine."
+msgstr "マップ上のマシンをクリックして経路を設定します。一覧には、ほかの各マシンへの到達方法が表示されます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Back"
+msgstr "戻る"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Forward"
+msgstr "進む"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Off: the trackpad stays still while you push."
+msgstr "オフ: 押し込んでいる間、トラックパッドは動きません。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Switches the moment this Mac's pointer touches the edge. Each screen supplies its own zones."
+msgstr "この Mac のポインターが端に触れた瞬間に切り替わります。各画面が独自のゾーンを持ちます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Custom: the key map in settings.json is kept as it is."
+msgstr "カスタム: settings.json のキーマップはそのまま保持されます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Refused: that position is already occupied."
+msgstr "拒否されました: その位置はすでに使われています。"
+
+#: mac_app/kvm_bridge_app.py mac_app/link_state.py
+msgid "Not paired"
+msgstr "未ペアリング"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines.py win_app/peers_view.py
+msgid "No address"
+msgstr "アドレスなし"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Settings"
+msgstr "設定"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same on all machines"
+msgstr "すべてのマシンで共通"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "At login"
+msgstr "ログイン時"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Dock and menu bar"
+msgstr "Dock とメニューバー"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Updates"
+msgstr "アップデート"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Checking for updates…"
+msgstr "アップデートを確認しています…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "BackOS is up to date."
+msgstr "BackOS は最新です。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Update available."
+msgstr "アップデートがあります。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Could not check for updates. Check your connection and try again."
+msgstr "アップデートを確認できませんでした。接続を確認して、もう一度お試しください。"
+
+#: mac_app/kvm_bridge_app.py mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Match design with"
+msgstr "デザインを合わせる相手"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "None"
+msgstr "なし"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Appearance"
+msgstr "外観"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keyboard sharing"
+msgstr "キーボード共有"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Another machine's pointer here"
+msgstr "ここに表示されるほかのマシンのポインター"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Pointer speed"
+msgstr "ポインターの速度"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Scrolling"
+msgstr "スクロール"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Scroll speed"
+msgstr "スクロール速度"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keyboard and pointer"
+msgstr "キーボードとポインター"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "New profile…"
+msgstr "新規プロファイル…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This machine kept the ways set while it ran an older BackOS."
+msgstr "このマシンは、古い BackOS で動作していたときに設定した経路を保持しています。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "●  Crosses"
+msgstr "●  切り替え可"
+
+#: mac_app/kvm_bridge_app.py
+msgid "●  Offline, ways kept"
+msgstr "●  オフライン、経路を保持"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Back to This Mac"
+msgstr "この Mac に戻る"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The desk is full. Remove an unused profile before adding more ways."
+msgstr "デスクがいっぱいです。経路を追加する前に、未使用のプロファイルを削除してください。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake sensitivity"
+msgstr "シェイクの感度"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same → Shortcut"
+msgstr "同じ → ショートカット"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Rename profile"
+msgstr "プロファイル名を変更"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "New profile"
+msgstr "新規プロファイル"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Add"
+msgstr "追加"
+
+#: mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py
+msgid "Drag a machine on the map to where it sits. The ledger says how each one is reached; click a row to pick it on the map."
+msgstr "マシンをマップ上の実際の位置にドラッグします。一覧には各マシンへの到達方法が表示されます。行をクリックするとマップ上で選択されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Click a machine to set its ways · Tab and Return pick one from the keyboard"
+msgstr "マシンをクリックして経路を設定 · キーボードでは Tab と Return で選択"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before BackOS 1.5.5"
+msgstr "BackOS 1.5.5 より前"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "From an older BackOS"
+msgstr "古い BackOS から"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "When Same ways went off"
+msgstr "同じ経路がオフになったとき"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "When Same ways went on"
+msgstr "同じ経路がオンになったとき"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before you changed it"
+msgstr "変更する前"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "Before a restore"
+msgstr "復元の前"
+
+#: mac_app/kvm_bridge_app.py
+msgid "With Hold, input goes to the first ready machine in order. Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "長押しの場合、入力は順番で最初の準備ができたマシンに移ります。巡回に含めるマシンは、タイルのチェックボックスで選びます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Stays on this Mac"
+msgstr "この Mac に残る"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Remove"
+msgstr "削除"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "That key is the shortcut; it always stays with BackOS."
+msgstr "そのキーはショートカットです。常に BackOS が使います。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "On screen"
+msgstr "画面上"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Notch style"
+msgstr "ノッチのスタイル"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Style"
+msgstr "スタイル"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Style for"
+msgstr "スタイルの対象"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Show at"
+msgstr "表示するタイミング"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Frame rate"
+msgstr "フレームレート"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/machines_win.py
+msgid "Address"
+msgstr "アドレス"
+
+#: mac_app/kvm_bridge_app.py
+msgctxt "list"
+msgid " or "
+msgstr "、または"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Hold {key}, or push through {ways}"
+msgstr "{key} を長押しするか、{ways} を押し抜ける"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Double-tap {key}, or push through {ways}"
+msgstr "{key} をダブルタップするか、{ways} を押し抜ける"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Saved. Changes apply as you make them."
+msgstr "保存しました。変更は操作と同時に反映されます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Grant both Mac permissions first."
+msgstr "先に Mac の2つの権限を両方とも許可してください。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Current chain: {route}"
+msgstr "現在のチェーン: {route}"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Granted"
+msgstr "許可済み"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Both granted. Relaunch BackOS so macOS passes it the keyboard."
+msgstr "どちらも許可されました。macOS がキーボードを渡せるよう、BackOS を再起動してください。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Resume crossing"
+msgstr "切り替えを再開"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Return input to Mac"
+msgstr "入力を Mac に戻す"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Not yet learned"
+msgstr "未学習"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Read from the network the first time this Mac connects; nothing to type."
+msgstr "この Mac が初めて接続するときにネットワークから読み取られます。入力は不要です。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "BackOS • Local"
+msgstr "BackOS • ローカル"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clear history"
+msgstr "履歴を消去"
+
+#: mac_app/kvm_bridge_app.py
+msgid " macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr " macOS は指がトラックパッドに触れている間だけ再生するため、「試す」を押し続けてください。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Once the pointer is through to another machine the notch keeps playing for {seconds} seconds. Outline and Island apply to Glow and Beam; other styles draw their own notch."
+msgstr "ポインターがほかのマシンに抜けたあとも、ノッチは {seconds} 秒間再生を続けます。アウトラインとアイランドはグローとビームに適用され、ほかのスタイルは独自のノッチを描画します。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Input is on another machine for as long as the key is held. If you jump while holding the shortcut, releasing it brings input home."
+msgstr "キーを押している間、入力はほかのマシンにあります。ショートカットを押したままジャンプした場合、キーを離すと入力が戻ります。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Tap twice to switch; tap twice again to come back."
+msgstr "2回タップして切り替え、もう一度2回タップして戻ります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Follows this Mac's mouse or trackpad on every screen; each screen supplies its own zones."
+msgstr "すべての画面で、この Mac のマウスまたはトラックパッドに従います。各画面が独自のゾーンを持ちます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Crossing shares resistance and drag protection. Design shares effects, colour, length, size and arrival animation. Shortcut shares shortcut on/off, trigger key and style, and destination. Names shares this machine's name and paired-machine labels."
+msgstr "切り替えは抵抗とドラッグ保護を共有します。デザインはエフェクト、色、長さ、サイズ、到着アニメーションを共有します。ショートカットはショートカットのオン/オフ、トリガーキー、スタイル、移動先を共有します。名前はこのマシンの名前とペアリング済みマシンのラベルを共有します。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Ways: set on the Crossing page · {state}"
+msgstr "経路: 切り替えページで設定 · {state}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "For menu-bar-only use, turn off Show in Dock and close this window. BackOS stays in the menu bar. Its Dock icon appears while this window is open."
+msgstr "メニューバーのみで使うには、「Dock に表示」をオフにしてこのウィンドウを閉じます。BackOS はメニューバーに残ります。このウィンドウが開いている間は Dock アイコンが表示されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Checks GitHub at startup and once a day. Updates are downloaded and installed by you."
+msgstr "起動時と1日1回、GitHub を確認します。アップデートのダウンロードとインストールはご自身で行います。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "System"
+msgstr "システム"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgctxt "appearance"
+msgid "Light"
+msgstr "ライト"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Dark"
+msgstr "ダーク"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This window"
+msgstr "このウィンドウ"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "System follows your Mac's light or dark setting."
+msgstr "「システム」は、Mac のライト/ダーク設定に従います。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Keep this machine's keyboard here. Pointer and clipboard sharing stay on."
+msgstr "このマシンのキーボードをここに保持します。ポインターとクリップボードの共有はオンのままです。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Pointer speed for another machine's mouse or trackpad while it drives this Mac."
+msgstr "ほかのマシンのマウスまたはトラックパッドがこの Mac を操作するときのポインター速度。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Link"
+msgstr "リンク"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac's pointer always hides while it drives another machine. On, it also hides after another machine stops driving it, until its own mouse or trackpad moves."
+msgstr "この Mac がほかのマシンを操作している間、ポインターは常に非表示になります。オンにすると、ほかのマシンの操作が終わったあとも、この Mac のマウスまたはトラックパッドが動くまで非表示のままになります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Off, this Mac also ignores a lock from another machine. Esc three times always works."
+msgstr "オフの場合、この Mac はほかのマシンからのロックも無視します。Esc を3回押せば常に有効です。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "These are this Mac's own choice, never shared with other machines."
+msgstr "これらはこの Mac 固有の選択で、ほかのマシンと共有されることはありません。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map. The notch is this Mac only."
+msgstr "各チップはこの画面の1つの側を表します。クリックして追加または削除します。マシンが接する側は点灯した3分割で切り替わり、ほかの空いている側は回り込んで反対側に到着します。角は斜めの押し込みで、マップ上では四角で表示されます。ノッチはこの Mac のみです。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "This machine's pointer"
+msgstr "このマシンのポインター"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Applies when this physical pointer pushes through this screen's ways; visiting pointers are not protected by this switch."
+msgstr "この物理ポインターがこの画面の経路を押し抜けるときに適用されます。訪問中のポインターは、このスイッチでは保護されません。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Way home"
+msgstr "戻る方法"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shake the mouse or trackpad left and right a few times while you drive another machine, and input comes straight back to the machine you are using."
+msgstr "ほかのマシンを操作中にマウスまたはトラックパッドを左右に数回振ると、入力が使用中のマシンにすぐ戻ります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Push back the way you came: where an edge leads back to This Mac"
+msgstr "来た方向に押し戻す: 端がこの Mac に戻る場所"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "+"
+msgstr "+"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Double-tap"
+msgstr "ダブルタップ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Hold"
+msgstr "長押し"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "How you press it"
+msgstr "押し方"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Last machine"
+msgstr "最後のマシン"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Next in order"
+msgstr "順番に次へ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Next among ticked"
+msgstr "チェック済みの次へ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shortcut goes to"
+msgstr "ショートカットの移動先"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+msgid "With Hold, input goes to the first ready machine in order."
+msgstr "長押しの場合、入力は順番で最初の準備ができたマシンに移ります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "These keys and buttons keep working on this Mac while its input is on another machine: a mouse's back button for this Mac's browser, say, or a volume key for its speakers."
+msgstr "入力がほかのマシンにある間も、これらのキーとボタンはこの Mac で動作し続けます。たとえば、この Mac のブラウザ用のマウスの戻るボタンや、スピーカー用の音量キーです。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Turns crossing and landing animations on or off on this screen. Saved style choices stay in place."
+msgstr "この画面の切り替えと着地のアニメーションをオン/オフします。保存済みのスタイルの選択はそのまま残ります。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "For shortcut, menu and jump arrivals; requires Animate crossings on this screen."
+msgstr "ショートカット、メニュー、ジャンプでの到着用。この画面の「切り替えをアニメーション表示」が必要です。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Outline"
+msgstr "アウトライン"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A line of colour runs round the notch, faster the harder you push."
+msgstr "色の線がノッチの周りを走り、強く押すほど速くなります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Island"
+msgstr "アイランド"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The notch grows as you push, with a meter inside, and flashes as you go through."
+msgstr "押し込むとノッチが大きくなり、内側にメーターが表示され、通り抜けるときに光ります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keep animating"
+msgstr "アニメーションを続ける"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Shortcut and menu"
+msgstr "ショートカットとメニュー"
+
+#: mac_app/kvm_bridge_app.py
+msgid "What plays around the pointer for shortcut, menu and jump arrivals. Same as crossing uses this screen's crossing style."
+msgstr "ショートカット、メニュー、ジャンプでの到着時にポインターの周りで再生されるもの。「切り替えと同じ」はこの画面の切り替えスタイルを使います。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Any colour works with any style. The notch's Outline uses it too; Island keeps BackOS's own cyan."
+msgstr "どの色もどのスタイルでも使えます。ノッチのアウトラインも使いますが、アイランドは BackOS 固有のシアンのままです。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Every quarter"
+msgstr "4分の1ごと"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Halfway"
+msgstr "中間"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Only when through"
+msgstr "通り抜けたときのみ"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Feel it"
+msgstr "体感する"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same shortcuts"
+msgstr "同じショートカット"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Same positions"
+msgstr "同じ位置"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Hides every IP and hardware address in this window and its menu."
+msgstr "このウィンドウとメニュー内のすべての IP アドレスとハードウェアアドレスを隠します。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Automatic"
+msgstr "自動"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Language"
+msgstr "言語"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Wake-on-LAN"
+msgstr "Wake-on-LAN"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A new address or port takes effect when you connect."
+msgstr "新しいアドレスまたはポートは、接続時に有効になります。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Connect"
+msgstr "接続"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "On Overview, turn on Start BackOS when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
+msgstr "概要で「ログイン時に BackOS を起動」をオンにしてください。macOS の承認が必要な場合は、そのページに状態が表示され、ログイン項目の設定が開きます。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Push through {ways}"
+msgstr "{ways} を押し抜ける"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Input capture ready."
+msgstr "入力キャプチャの準備ができました。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing is paired yet. Pairing fills the address and port in."
+msgstr "まだペアリングされていません。ペアリングするとアドレスとポートが入力されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Nothing copied yet"
+msgstr "まだコピーされていません"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac drives every machine"
+msgstr "この Mac がすべてのマシンを操作"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Every machine drives this Mac"
+msgstr "すべてのマシンがこの Mac を操作"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Configuration not reloaded"
+msgstr "設定は再読み込みされませんでした"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Driving {name}"
+msgstr "{name} を操作中"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Driven by {name}"
+msgstr "{name} から操作中"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Plays {name}"
+msgstr "{name} を再生"
+
+#: mac_app/kvm_bridge_app.py
+msgid "On a PC, Command arrives as Control, so Command-C copies there too, and Control arrives as the Windows key. Between two Macs every key arrives as itself."
+msgstr "PC では、Command が Control として届くため、Command-C はそちらでもコピーになり、Control は Windows キーとして届きます。Mac 同士では、すべてのキーがそのまま届きます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "On a PC, each key arrives as the key in its place, so Command arrives as the Windows key. Between two Macs every key arrives as itself."
+msgstr "PC では、各キーは同じ位置のキーとして届くため、Command は Windows キーとして届きます。Mac 同士では、すべてのキーがそのまま届きます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "On"
+msgstr "オン"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Off"
+msgstr "オフ"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS {version} is available."
+msgstr "BackOS {version} が利用可能です。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Download BackOS {version}"
+msgstr "BackOS {version} をダウンロード"
+
+#. {reason} is the system's reason for refusing the login item.
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "macOS refused: {reason}"
+msgstr "macOS が拒否しました: {reason}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Requires approval. Allow BackOS in System Settings, General, Login Items."
+msgstr "ログイン項目の状態: 承認が必要です。システム設定の一般 > ログイン項目で BackOS を許可してください。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Requires approval. Move BackOS to Applications and reopen it before allowing it in Login Items."
+msgstr "ログイン項目の状態: 承認が必要です。BackOS を「アプリケーション」に移動して開き直してから、ログイン項目で許可してください。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name}'s ways"
+msgstr "{name} の経路"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Editing {name}'s ways ·"
+msgstr "{name} の経路を編集中 ·"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Jump keys and permissions are set on {name}."
+msgstr "ジャンプキーと権限は {name} で設定します。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Changes go to {name} at once."
+msgstr "変更はすぐに {name} に反映されます。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Restore"
+msgstr "復元"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Delete"
+msgstr "削除"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The order follows the tiles from top to bottom, then left to right. This Mac is always in the cycle. Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "順序はタイルの上から下、次に左から右の順です。この Mac は常に巡回に含まれます。巡回に含めるマシンは、タイルのチェックボックスで選びます。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The order follows the tiles from top to bottom, then left to right. This Mac is always in the cycle."
+msgstr "順序はタイルの上から下、次に左から右の順です。この Mac は常に巡回に含まれます。"
+
+#. {name} is the machine name.
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Remove {name}"
+msgstr "{name} を削除"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "the {side} edge"
+msgstr "{side}の端"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Hold {key}"
+msgstr "{key} を長押し"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Double-tap {key}"
+msgstr "{key} をダブルタップ"
+
+#: mac_app/kvm_bridge_app.py mac_app/link_state.py
+#, python-brace-format
+msgid "Waking {name}. It connects on its own once it is up."
+msgstr "{name} を起動しています。起動すると自動的に接続されます。"
+
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "BackOS needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch BackOS once you have given them."
+msgstr "BackOS には両方が必要で、それぞれ別々に許可します。macOS は許可後に起動したプロセスにのみキーボードイベントを渡すため、許可したら BackOS を再起動してください。"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Settings…"
+msgstr "設定…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Reload configuration"
+msgstr "設定を再読み込み"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Open log folder"
+msgstr "ログフォルダを開く"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS {version} is available…"
+msgstr "BackOS {version} が利用可能です…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "This Mac drives {name}"
+msgstr "この Mac が {name} を操作"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "{name} drives this Mac"
+msgstr "{name} がこの Mac を操作"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Same as crossing: {name}"
+msgstr "切り替えと同じ: {name}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name}, {intensity}"
+msgstr "{name}、{intensity}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "A tick at a quarter, half and three quarters of the push, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "押し込みの4分の1、半分、4分の3でカチッと鳴り、ポインターが通り抜けるときに2回鳴ります。macOS は指がトラックパッドに触れている間だけ再生するため、「試す」を押し続けてください。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "One tick halfway through the push, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "押し込みの途中で1回カチッと鳴り、ポインターが通り抜けるときに2回鳴ります。macOS は指がトラックパッドに触れている間だけ再生するため、「試す」を押し続けてください。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Nothing on the way in, then a double tick as the pointer goes through. macOS plays them only while a finger is on the trackpad, so press and hold Try it."
+msgstr "手前では鳴らず、ポインターが通り抜けるときに2回鳴ります。macOS は指がトラックパッドに触れている間だけ再生するため、「試す」を押し続けてください。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Follows this Mac's mouse or trackpad on every screen; each screen supplies its own zones. This screen's {side} edge lights to show the resistance."
+msgstr "すべての画面で、この Mac のマウスまたはトラックパッドに従います。各画面が独自のゾーンを持ちます。この画面の{side}の端が点灯して抵抗を示します。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not save this Mac's name: {error}"
+msgstr "この Mac の名前を保存できませんでした: {error}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not save the machine's name: {error}"
+msgstr "マシンの名前を保存できませんでした: {error}"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Not found. Check BackOS is installed in Applications, then turn it on again."
+msgstr "ログイン項目の状態: 見つかりません。BackOS が「アプリケーション」にインストールされているか確認して、もう一度オンにしてください。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not open Login Items settings: {reason}"
+msgstr "ログイン項目の設定を開けませんでした: {reason}"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{name} has no way back to {machine} except the shortcut and a shake."
+msgstr "{name} には、ショートカットとシェイク以外に {machine} へ戻る経路がありません。"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "Before {name} changed it"
+msgstr "{name} が変更する前"
+
+#: mac_app/kvm_bridge_app.py win_app/pages_win.py
+#, python-brace-format
+msgid "{date} · {reason}"
+msgstr "{date} · {reason}"
+
+#. {detail} is a diagnostic reason supplied by macOS.
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Retrying input capture…"
+msgstr "入力キャプチャを再試行しています…"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "The address and port of {name}, the first machine paired. Another machine is changed by pairing it again."
+msgstr "最初にペアリングされたマシン {name} のアドレスとポート。ほかのマシンは、もう一度ペアリングすると変更されます。"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Crossing to {name} while it sleeps sends a wake-up packet and waits for it."
+msgstr "スリープ中の {name} へ切り替えると、起動パケットを送信して待機します。"
+
+#. {error} is the system error message.
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Could not save the change: {error}"
+msgstr "変更を保存できませんでした: {error}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "{error}"
+msgstr "{error}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Login item status: {status}. Move BackOS to Applications and open it there to start at login."
+msgstr "ログイン項目の状態: {status}。ログイン時に起動するには、BackOS を「アプリケーション」に移動してそこから開いてください。"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Enabled. BackOS will start when you log in."
+msgstr "ログイン項目の状態: 有効。ログイン時に BackOS が起動します。"
+
+#: mac_app/kvm_bridge_app.py mac_app/wake.py win_app/peers_view.py win_app/sender.py
+#, python-brace-format
+msgid "Waking {name}…"
+msgstr "{name} を起動しています…"
+
+#: mac_app/kvm_bridge_app.py mac_app/pages.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Send input to {name}"
+msgstr "{name} に入力を送信"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Login item status: Not registered. Turn on Start BackOS when you log in."
+msgstr "ログイン項目の状態: 未登録。「ログイン時に BackOS を起動」をオンにしてください。"
+
+#. {detail} is a diagnostic reason supplied by macOS.
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+#, python-brace-format
+msgid "Retrying input capture… {detail}"
+msgstr "入力キャプチャを再試行しています… {detail}"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Wake {name}"
+msgstr "{name} を起動"
+
+#: mac_app/kvm_bridge_app.py
+#, python-brace-format
+msgid "Login item status: {status}."
+msgstr "ログイン項目の状態: {status}。"
+
+#: mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/machines_win.py
+msgid "Leave out"
+msgstr "除外"
+
+#: mac_app/ledger.py
+msgid "Return saves, Escape cancels"
+msgstr "Return で保存、Escape でキャンセル"
+
+#: mac_app/ledger.py mac_app/machines_panel.py
+msgid "Only on this Mac"
+msgstr "この Mac のみ"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Place it on the map"
+msgstr "マップに配置"
+
+#: mac_app/ledger.py
+msgid "No notch"
+msgstr "ノッチなし"
+
+#: mac_app/ledger.py
+msgid "Return through the notch"
+msgstr "ノッチ経由で戻る"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Jump"
+msgstr "ジャンプ"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Clear"
+msgstr "クリア"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out"
+msgstr "除外済み"
+
+#: mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/machines_win.py
+msgid "Put back"
+msgstr "戻す"
+
+#: mac_app/ledger.py
+msgid "Machines and crossing ways"
+msgstr "マシンと切り替えの経路"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Edges"
+msgstr "端"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Corners"
+msgstr "角"
+
+#: mac_app/ledger.py mac_app/previews.py win_app/crossing_ledger.py
+msgid "Notch"
+msgstr "ノッチ"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Keys"
+msgstr "キー"
+
+#: mac_app/ledger.py mac_app/widgets.py win_app/widgets.py
+msgid "Press a key combination…"
+msgstr "キーの組み合わせを押してください…"
+
+#: mac_app/ledger.py mac_app/widgets.py win_app/kvm_bridge_win.py win_app/widgets.py
+msgid "Click again to cancel"
+msgstr "もう一度クリックでキャンセル"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py
+msgid "Offline, ways kept"
+msgstr "オフライン、経路を保持"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out machines stay paired and linked. The shortcut, menu and clipboard still reach them."
+msgstr "除外したマシンはペアリングとリンクが維持されます。ショートカット、メニュー、クリップボードは引き続き届きます。"
+
+#: mac_app/ledger.py
+msgid "Leave this machine out of pointer crossings"
+msgstr "このマシンをポインターの切り替えから除外"
+
+#: mac_app/ledger.py
+msgid "Notch, no notch"
+msgstr "ノッチ、ノッチなし"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Return through the notch, on"
+msgstr "ノッチ経由で戻る、オン"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Return through the notch, off"
+msgstr "ノッチ経由で戻る、オフ"
+
+#: mac_app/ledger.py
+msgctxt "switch state"
+msgid "on"
+msgstr "オン"
+
+#: mac_app/ledger.py
+msgctxt "switch state"
+msgid "off"
+msgstr "オフ"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Notch, on"
+msgstr "ノッチ、オン"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Notch, off"
+msgstr "ノッチ、オフ"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Push into the notch to reach {name}"
+msgstr "ノッチに押し込んで {name} へ移動"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Coming back from {name}, arrive just below the notch"
+msgstr "{name} から戻るときは、ノッチのすぐ下に到着"
+
+#. {key} is the recorded key combination; {name} is the machine name.
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Press {key} to send input to {name}; press again to bring it home."
+msgstr "{key} を押すと {name} に入力を送り、もう一度押すと戻します。"
+
+#: mac_app/ledger.py mac_app/machines_panel.py
+#, python-brace-format
+msgid "Rename {name}"
+msgstr "{name} の名前を変更"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{side} edge"
+msgstr "{side}の端"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "Left out: Put back to change its ways"
+msgstr "除外済み: 経路を変更するには「戻す」を押してください"
+
+#: mac_app/ledger.py
+msgid "unavailable"
+msgstr "利用不可"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+msgid "macOS"
+msgstr "macOS"
+
+#: mac_app/ledger.py mac_app/machines.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Windows"
+msgstr "Windows"
+
+#: mac_app/ledger.py mac_app/machines.py win_app/crossing_ledger.py win_app/peers_view.py
+msgid "Linux"
+msgstr "Linux"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Put back {name}"
+msgstr "{name} を戻す"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Leave out {name}"
+msgstr "{name} を除外"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: touches {name}; click to turn it {state}"
+msgstr "{edge}: {name} に接しています。クリックして{state}にします"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, touches {name}, {state}"
+msgstr "{edge}、{name} に接している、{state}"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, {state}"
+msgstr "{corner}の角、{state}"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side}, wraps"
+msgstr "{side}、回り込み"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge} wraps round to {name}; click to remove"
+msgstr "{edge}は {name} に回り込みます。クリックして削除"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, wraps round, {state}"
+msgstr "{edge}、回り込み、{state}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it off"
+msgstr "{corner}の角: クリックしてオフにする"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it on"
+msgstr "{corner}の角: クリックしてオンにする"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{name}'s corner"
+msgstr "{name} の角"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "Place {name} beside this Mac first"
+msgstr "先に {name} をこの Mac の隣に配置してください"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "held by {name}"
+msgstr "{name} が使用中"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, wraps round, kept"
+msgstr "{edge}、回り込み、保持"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, {third} third, {state}"
+msgstr "{edge}、{third}の3分割、{state}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge} wraps round to {name} once Edge is on; click to turn Edge on"
+msgstr "「端」がオンになると{edge}は {name} に回り込みます。クリックして「端」をオンにする"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: none of it is free just now; click to remove"
+msgstr "{edge}: 現在空きがありません。クリックして削除"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: click to wrap round to {name}"
+msgstr "{edge}: クリックして {name} に回り込ませる"
+
+#: mac_app/ledger.py win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side}, {name}"
+msgstr "{side}、{name}"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}: {name}'s"
+msgstr "{edge}: {name} の"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{edge}, held by {name}"
+msgstr "{edge}、{name} が使用中"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{third} third: click to leave it out"
+msgstr "{third}の3分割: クリックして除外"
+
+#: mac_app/ledger.py
+#, python-brace-format
+msgid "{third} third: click to turn it on"
+msgstr "{third}の3分割: クリックしてオンにする"
+
+#: mac_app/link_state.py
+msgid "BackOS keeps trying to reconnect."
+msgstr "BackOS は再接続を試み続けます。"
+
+#: mac_app/link_state.py
+msgid "Disconnected"
+msgstr "切断"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Dropped"
+msgstr "切断された"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Live"
+msgstr "接続中"
+
+#: mac_app/link_state.py
+msgid "Waking"
+msgstr "起動中"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Tunnel"
+msgstr "トンネル"
+
+#: mac_app/link_state.py
+msgid "On Mac"
+msgstr "Mac 上"
+
+#: mac_app/link_state.py
+msgid "Setup"
+msgstr "セットアップ"
+
+#: mac_app/link_state.py
+msgid "Pair a machine on Overview and BackOS connects on its own."
+msgstr "概要でマシンをペアリングすると、BackOS が自動的に接続します。"
+
+#. a machine's address and port, as in "192.0.2.20 port 24820".
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{host} port {port}"
+msgstr "{host} ポート {port}"
+
+#: mac_app/link_state.py
+msgid "Pairing removed"
+msgstr "ペアリング削除済み"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/pages_win.py win_app/peers_view.py
+msgid "Refused"
+msgstr "拒否"
+
+#: mac_app/link_state.py
+msgid "Token mismatch"
+msgstr "トークン不一致"
+
+#: mac_app/link_state.py
+msgid "Version mismatch"
+msgstr "バージョン不一致"
+
+#: mac_app/link_state.py
+msgid "Did not wake"
+msgstr "起動せず"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "No reply"
+msgstr "応答なし"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Blocked"
+msgstr "ブロック"
+
+#: mac_app/link_state.py
+msgid "macOS 27 blocked direct LAN access. Open BackOS Tunnel from Applications."
+msgstr "macOS 27 が LAN への直接アクセスをブロックしました。「アプリケーション」から BackOS Tunnel を開いてください。"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Unreachable"
+msgstr "到達不可"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+msgid "Not listening"
+msgstr "待ち受けなし"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "No receiver"
+msgstr "受信側なし"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/kvm_bridge_win.py win_app/peers_view.py
+msgid "Waiting"
+msgstr "待機中"
+
+#: mac_app/link_state.py mac_app/machines.py
+msgid "Looking"
+msgstr "検索中"
+
+#: mac_app/link_state.py
+msgid "Unlocking"
+msgstr "ロック解除中"
+
+#: mac_app/link_state.py
+msgid "Paused"
+msgstr "一時停止中"
+
+#: mac_app/link_state.py
+msgid "Held"
+msgstr "保持中"
+
+#: mac_app/link_state.py mac_app/pages.py win_app/pages_win.py
+msgid "Held: an app is full screen."
+msgstr "保持中: アプリがフルスクリーンです。"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "{status}. BackOS keeps trying to reconnect."
+msgstr "{status}。BackOS は再接続を試み続けます。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "From {name}"
+msgstr "{name} から"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this Mac. Push its pointer back through the edge it arrived by to send them home."
+msgstr "{name} のキーボードとポインターがこの Mac にあります。戻すには、ポインターが入ってきた端から押し戻してください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Connected to {name} through the macOS 27 tunnel."
+msgstr "macOS 27 のトンネル経由で {name} に接続しました。"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Connected to {name}."
+msgstr "{name} に接続しました。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} no longer has this pairing: remove {name} here and pair the two again."
+msgstr "{name} にはこのペアリングが残っていません。ここで {name} を削除して、もう一度ペアリングしてください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} refused this Mac's token. Remove it, then pair again to write a fresh one."
+msgstr "{name} がこの Mac のトークンを拒否しました。削除してからもう一度ペアリングし、新しいトークンを書き込んでください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} runs a different BackOS from this Mac. Update both to the same version."
+msgstr "{name} はこの Mac と異なる BackOS を使用しています。両方を同じバージョンに更新してください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} did not answer within a minute of the wake-up packet."
+msgstr "{name} は起動パケットから1分以内に応答しませんでした。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{address} is not answering. {name} may be asleep or off this network."
+msgstr "{address} が応答しません。{name} はスリープ中か、このネットワークから外れている可能性があります。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} answers, but BackOS is not listening on port {port}. Open BackOS on {name}."
+msgstr "{name} は応答しますが、BackOS がポート {port} で待ち受けていません。{name} で BackOS を開いてください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} stopped responding. BackOS keeps trying to reconnect."
+msgstr "{name} が応答しなくなりました。BackOS は再接続を試み続けます。"
+
+#: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Looking for {name}. It connects on its own once BackOS is open there."
+msgstr "{name} を探しています。そこで BackOS が開かれると自動的に接続されます。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "{name} is at its lock screen and is unlocking itself; input follows once the desktop is back."
+msgstr "{name} はロック画面で、自動的にロックを解除しています。デスクトップに戻ると入力が続きます。"
+
+#: mac_app/link_state.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "On {name}"
+msgstr "{name} 上"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "キーボードとポインターは {name} にあります。戻すには、同じ操作をもう一度行ってください。"
+
+#: mac_app/link_state.py
+#, python-brace-format
+msgid "Connected to {name}. Crossing is held, so you can lean on an edge."
+msgstr "{name} に接続しました。切り替えは保持されているので、端に寄りかかっても大丈夫です。"
+
+#: mac_app/login_item.py
+msgid "Not registered"
+msgstr "未登録"
+
+#: mac_app/login_item.py
+msgid "Enabled"
+msgstr "有効"
+
+#: mac_app/login_item.py
+msgid "Requires approval"
+msgstr "承認が必要"
+
+#: mac_app/login_item.py
+msgid "Not found"
+msgstr "見つかりません"
+
+#: mac_app/login_item.py win_app/kvm_bridge_win.py
+msgid "Unknown"
+msgstr "不明"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "iPhone"
+msgstr "iPhone"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Android"
+msgstr "Android"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Other"
+msgstr "その他"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Needs re-pair"
+msgstr "再ペアリングが必要"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "NOT IN USE"
+msgstr "未使用"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Pair again"
+msgstr "再ペアリング"
+
+#: mac_app/machines.py
+msgid "Driving this Mac"
+msgstr "この Mac を操作中"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Input here"
+msgstr "ここで入力中"
+
+#: mac_app/machines.py win_app/peers_view.py
+msgid "Version"
+msgstr "バージョン"
+
+#: mac_app/machines.py mac_app/machines_panel.py win_app/peers_view.py
+#, python-brace-format
+msgid "{address} · port {port}"
+msgstr "{address} · ポート {port}"
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "{name} is not in use on this Mac."
+msgstr "{name} はこの Mac では使用されていません。"
+
+#: mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "{name} was paired on BackOS 1.4. Pair the two again to link them on 1.5.0."
+msgstr "{name} は BackOS 1.4 でペアリングされました。1.5.0 でリンクするには、もう一度ペアリングしてください。"
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this Mac. Push the pointer back through the edge it arrived by to send them home."
+msgstr "{name} のキーボードとポインターがこの Mac にあります。戻すには、ポインターが入ってきた端から押し戻してください。"
+
+#: mac_app/machines.py
+#, python-brace-format
+msgid "This Mac's keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "この Mac のキーボードとポインターは {name} にあります。戻すには、同じ操作をもう一度行ってください。"
+
+#: mac_app/machines.py win_app/peers_view.py
+#, python-brace-format
+msgid "Waiting for {name} to connect."
+msgstr "{name} の接続を待っています。"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Expires in {n} s"
+msgstr "{n} 秒後に期限切れ"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair nearby"
+msgstr "近くでペアリング"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair a phone"
+msgstr "スマートフォンをペアリング"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair a machine"
+msgstr "マシンをペアリング"
+
+#: mac_app/machines_panel.py
+msgid "No machines paired yet."
+msgstr "ペアリング済みのマシンはまだありません。"
+
+#: mac_app/machines_panel.py
+msgid "BackOS connects to each machine on its own whenever both are running."
+msgstr "両方が起動している間、BackOS は各マシンに自動的に接続します。"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Show a code"
+msgstr "コードを表示"
+
+#: mac_app/machines_panel.py
+msgid "The pairing code as a QR code"
+msgstr "QR コードとしてのペアリングコード"
+
+#: mac_app/machines_panel.py
+msgid "Cancel code"
+msgstr "コードをキャンセル"
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing digits"
+msgstr "近くのペアリングの数字"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Confirm"
+msgstr "確認"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pair"
+msgstr "ペアリング"
+
+#: mac_app/machines_panel.py
+msgid "Choose a machine, or type its address, then type the code it shows."
+msgstr "マシンを選ぶか、アドレスを入力してから、表示されているコードを入力してください。"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "In use"
+msgstr "使用中"
+
+#: mac_app/machines_panel.py
+msgid "This Mac drives it"
+msgstr "この Mac が操作"
+
+#: mac_app/machines_panel.py
+msgid "It drives this Mac"
+msgstr "この Mac を操作"
+
+#: mac_app/machines_panel.py
+msgid "Press Pair nearby on the other machine within 60 seconds."
+msgstr "60秒以内に、もう一方のマシンで「近くでペアリング」を押してください。"
+
+#: mac_app/machines_panel.py
+msgid "Choose a machine to pair nearby."
+msgstr "近くでペアリングするマシンを選んでください。"
+
+#: mac_app/machines_panel.py
+msgid "Compare all six digits on both machines, then confirm on each."
+msgstr "両方のマシンで6桁すべてを照合し、それぞれで確認してください。"
+
+#: mac_app/machines_panel.py
+msgid "Waiting for confirmation on the other machine."
+msgstr "もう一方のマシンでの確認を待っています。"
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing complete."
+msgstr "近くでのペアリングが完了しました。"
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing expired. Press Pair nearby to try again."
+msgstr "近くでのペアリングの期限が切れました。「近くでペアリング」を押してもう一度お試しください。"
+
+#: mac_app/machines_panel.py
+msgid "Nearby pairing refused. Use a new window to try again."
+msgstr "近くでのペアリングが拒否されました。新しいウィンドウでもう一度お試しください。"
+
+#: mac_app/machines_panel.py
+msgid "The new peer could not be saved."
+msgstr "新しいピアを保存できませんでした。"
+
+#: mac_app/machines_panel.py
+msgid "That machine"
+msgstr "そのマシン"
+
+#: mac_app/machines_panel.py
+msgid "Show a code on this Mac"
+msgstr "この Mac にコードを表示"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Enter a code from another machine"
+msgstr "ほかのマシンのコードを入力"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "On this network"
+msgstr "このネットワーク上"
+
+#: mac_app/machines_panel.py
+msgid "Address of a machine that is not listed"
+msgstr "一覧にないマシンのアドレス"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Not listed? Type its address."
+msgstr "一覧にありませんか？ アドレスを入力してください。"
+
+#: mac_app/machines_panel.py
+msgid "Code shown on the other machine"
+msgstr "もう一方のマシンに表示されたコード"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Re-pair"
+msgstr "再ペアリング"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Pin address"
+msgstr "アドレスを固定"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Keeps this address through reconnects and re-pairing. Turn off to follow address changes automatically."
+msgstr "再接続や再ペアリングの間もこのアドレスを保持します。オフにすると、アドレスの変更に自動で追従します。"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Hide directions"
+msgstr "方向を隠す"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Directions"
+msgstr "方向"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Keep"
+msgstr "保持"
+
+#: mac_app/machines_panel.py
+msgid "Pairing is not available on this Mac."
+msgstr "この Mac ではペアリングを利用できません。"
+
+#: mac_app/machines_panel.py
+msgid "Connecting to the selected machine…"
+msgstr "選択したマシンに接続しています…"
+
+#: mac_app/machines_panel.py win_app/crossing_ledger.py win_app/sender.py
+msgid "Another machine"
+msgstr "別のマシン"
+
+#: mac_app/machines_panel.py
+msgid "Looking for machines running BackOS. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."
+msgstr "BackOS を実行しているマシンを探しています。もう一方のマシンで BackOS を開くとここに表示されます。VPN 越しやゲスト Wi-Fi では表示されないことがあるため、その場合は下にアドレスを入力してください。"
+
+#. {name} and {address} come from the other machine.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, older BackOS"
+msgstr "{name}、{address}、古い BackOS"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, showing a code"
+msgstr "{name}、{address}、コード表示中"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, already paired"
+msgstr "{name}、{address}、ペアリング済み"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, open pairing on it"
+msgstr "{name}、{address}、そちらでペアリングを開いてください"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Older BackOS"
+msgstr "古い BackOS"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "showing a code"
+msgstr "コード表示中"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Already paired"
+msgstr "ペアリング済み"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Open pairing on it"
+msgstr "そちらでペアリングを開く"
+
+#: mac_app/machines_panel.py
+msgid "On the other machine, open BackOS, choose this Mac in its list and type the code."
+msgstr "もう一方のマシンで BackOS を開き、一覧からこの Mac を選んでコードを入力してください。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {state}"
+msgstr "{name}、{state}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Name for {name}"
+msgstr "{name} の名前"
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Off: no input or settings link to {name}. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "オフ: {name} への入力・設定のリンクはありません。ペアリング、方向、経路、ジャンプキーは保持されます。再接続するには、ここでオンに戻してください。"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "{action} {name}"
+msgstr "{action} {name}"
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Input moves only when this Mac enables this switch and {name} enables It drives this Mac."
+msgstr "この Mac がこのスイッチをオンにし、{name} が「この Mac を操作」をオンにしたときのみ、入力が移動します。"
+
+#. {name} is the other machine's chosen name.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Input moves only when {name} enables This machine drives it and this Mac enables this switch."
+msgstr "{name} が「このマシンが操作」をオンにし、この Mac がこのスイッチをオンにしたときのみ、入力が移動します。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{action} directions for {name}"
+msgstr "{name} の方向を{action}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Remove {name}? It stays paired on that machine until you remove this one there too."
+msgstr "{name} を削除しますか？ そのマシンでもこの Mac を削除するまで、そちらではペアリングされたままです。"
+
+#: mac_app/machines_panel.py
+msgid "The QR is hidden while addresses are hidden."
+msgstr "アドレスを隠している間、QR は非表示です。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Pairing with {name}…"
+msgstr "{name} とペアリングしています…"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Paired with {name}. Connecting…"
+msgstr "{name} とペアリングしました。接続しています…"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+#, python-brace-format
+msgid "Re-pair {name}"
+msgstr "{name} を再ペアリング"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Left out of the layout. The shortcut and the menu still reach it."
+msgstr "配置から除外されています。ショートカットとメニューは引き続き届きます。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Off: {name} cannot connect or drive this Mac. Turn it back on here to reconnect."
+msgstr "オフ: {name} はこの Mac に接続も操作もできません。再接続するには、ここでオンに戻してください。"
+
+#: mac_app/machines_panel.py
+msgid "Hide"
+msgstr "隠す"
+
+#: mac_app/machines_panel.py
+msgid "Show"
+msgstr "表示"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Confirm removing {name}"
+msgstr "{name} の削除を確認"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Keep {name}"
+msgstr "{name} を保持"
+
+#: mac_app/machines_panel.py
+msgid "this machine"
+msgstr "このマシン"
+
+#: mac_app/machines_panel.py
+msgid "The same code as a QR, for a phone to scan."
+msgstr "同じコードの QR。スマートフォンでスキャンできます。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "BackOS cannot look for machines: {reason}"
+msgstr "BackOS はマシンを探せません: {reason}"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Code shown on {name}"
+msgstr "{name} に表示されたコード"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "The code is {n} digits."
+msgstr "コードは {n} 桁です。"
+
+#. {error} is the system error message.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Could not remove it: {error}"
+msgstr "削除できませんでした: {error}"
+
+#. {error} is the system error message.
+#: mac_app/machines_panel.py win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Nearby pairing is not available: {error}"
+msgstr "近くでのペアリングは利用できません: {error}"
+
+#: mac_app/machines_panel.py
+msgid "Not selected"
+msgstr "未選択"
+
+#: mac_app/machines_panel.py
+msgid "No network address found"
+msgstr "ネットワークアドレスが見つかりません"
+
+#: mac_app/machines_panel.py
+msgid "No QR while this Mac has no address."
+msgstr "この Mac にアドレスがない間は QR を表示できません。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name} is not showing a code yet. Show one in BackOS on it first."
+msgstr "{name} はまだコードを表示していません。先に {name} の BackOS でコードを表示してください。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "Six digits, as shown on {name}."
+msgstr "{name} に表示された6桁の数字。"
+
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "No QR: {reason}"
+msgstr "QR なし: {reason}"
+
+#: mac_app/nativo_mac.py
+msgid ""
+"No Screen Recording permission.\n"
+"Turn it on in System Settings › Privacy."
+msgstr ""
+"画面収録の許可がありません。\n"
+"システム設定 › プライバシーでオンにしてください。"
+
+#: mac_app/nativo_mac.py
+msgid "Open Settings…"
+msgstr "設定を開く…"
+
+#: mac_app/nativo_mac.py
+msgid "Appearance and Language"
+msgstr "外観と言語"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "近くのコンピュータとペアリング…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "コードを入力…"
+
+#: mac_app/nativo_mac.py
+msgid "to the left of this Mac"
+msgstr "この Mac の左側"
+
+#: mac_app/nativo_mac.py
+msgid "to the right of this Mac"
+msgstr "この Mac の右側"
+
+#: mac_app/nativo_mac.py
+msgid "above this Mac"
+msgstr "この Mac の上"
+
+#: mac_app/nativo_mac.py
+msgid "below this Mac"
+msgstr "この Mac の下"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "未接続"
+
+#: mac_app/nativo_mac.py
+msgid "Menu bar"
+msgstr "メニューバー"
+
+#: mac_app/nativo_mac.py
+msgid "Use one keyboard, mouse and clipboard across this Mac and your other computers. Move the pointer to the edge of the screen to cross."
+msgstr "この Mac とほかのコンピュータで、キーボード・マウス・クリップボードを共有します。ポインタを画面の端に動かすと切り替わります。"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "名前"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "名前を変更…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "現在のポインタ"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "コンピュータ"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "キーボードとマウスを共有"
+
+#. the name of Beamer's window switcher section (Option-Tab), not the operating system.
+#. name of the section with the open windows and the captures (Alt+Tab), not the OS.
+#: mac_app/nativo_mac.py mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#: mac_app/nativo_mac.py
+msgid "Open windows and recent captures from both computers"
+msgstr "両方のコンピュータの開いているウィンドウと最近のキャプチャ"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "{name}に接続中"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "日付と時刻の形式"
+
+#: mac_app/nativo_mac.py
+msgid "No machines paired yet"
+msgstr "ペアリングされたマシンはまだありません"
+
+#: mac_app/nativo_mac.py
+msgid "From System Settings"
+msgstr "システム設定から"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "システムと同じ"
+
+#: mac_app/pages.py
+msgid "This Mac only."
+msgstr "この Mac のみ。"
+
+#: mac_app/pages.py
+msgid "The notch is this Mac only."
+msgstr "ノッチはこの Mac のみです。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Changes apply as you make them."
+msgstr "変更は操作と同時に反映されます。"
+
+#: mac_app/pages.py
+msgid "Closing this window keeps BackOS running in the menu bar."
+msgstr "このウィンドウを閉じても、BackOS はメニューバーで動作し続けます。"
+
+#: mac_app/pages.py
+msgid "Simple"
+msgstr "シンプル"
+
+#: mac_app/pages.py
+msgid "Ways below lead to the selected machine. Its side is shared with that machine. Resistance, drag protection and Shortcut apply to this Mac's input for every destination."
+msgstr "下の経路は選択したマシンへ向かいます。その側はそのマシンと共有されます。抵抗、ドラッグ保護、ショートカットは、すべての移動先でこの Mac の入力に適用されます。"
+
+#: mac_app/pages.py
+msgid "Used on this screen. Shared animation settings may follow another machine; Animate, window appearance, notch and trackpad controls stay on this Mac."
+msgstr "この画面で使用されます。共有されたアニメーション設定はほかのマシンに従うことがあります。アニメーション、ウィンドウの外観、ノッチ、トラックパッドの操作はこの Mac に残ります。"
+
+#: mac_app/pages.py
+msgid "Modifier keys and Stays here belong to this Mac's input. Pointer speed and scrolling belong to this screen when another machine drives it. Every machine keeps its own."
+msgstr "修飾キーと「ここに残す」は、この Mac の入力に属します。ポインター速度とスクロールは、ほかのマシンがこの画面を操作するときのこの画面の設定です。各マシンがそれぞれ保持します。"
+
+#: mac_app/pages.py
+msgid "Classic"
+msgstr "クラシック"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Signal"
+msgstr "シグナル"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Colourful"
+msgstr "カラフル"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Ocean"
+msgstr "オーシャン"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Sunset"
+msgstr "サンセット"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Aurora"
+msgstr "オーロラ"
+
+#: mac_app/pages.py
+msgid "to the left of"
+msgstr "の左側"
+
+#: mac_app/pages.py
+msgid "to the right of"
+msgstr "の右側"
+
+#: mac_app/pages.py
+msgid "This corner crosses its left or right edge."
+msgstr "この角は左端または右端を通って切り替わります。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "On. Pause it to lean on an edge without switching."
+msgstr "オン。端に寄りかかって切り替えないようにするには、一時停止してください。"
+
+#: mac_app/pages.py
+msgid "the edge"
+msgstr "端"
+
+#: mac_app/pages.py
+msgid "a corner"
+msgstr "角"
+
+#: mac_app/pages.py
+msgid "With only the notch or a corner on, input arrives by the notch's or corner's own side, so this choice does nothing on this Mac; the other machine's own push still follows it."
+msgstr "ノッチまたは角だけがオンの場合、入力はノッチまたは角自身の側から到着するため、この選択はこの Mac では何もしません。もう一方のマシン側の押し込みは引き続きこれに従います。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Overview"
+msgstr "概要"
+
+#: mac_app/pages.py
+msgid "Where input is, whether each link is up, and the controls you reach for every day. Pair your machines here first."
+msgstr "入力の場所、各リンクの状態、毎日使う操作です。まずここでマシンをペアリングしてください。"
+
+#: mac_app/pages.py
+msgid "Permissions"
+msgstr "権限"
+
+#: mac_app/pages.py
+msgid "macOS must allow BackOS to read this Mac's input and to move its pointer and type when another machine drives it."
+msgstr "macOS で、BackOS がこの Mac の入力を読み取り、ほかのマシンが操作するときにポインターを動かして入力することを許可する必要があります。"
+
+#: mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: mac_app/pages.py
+msgid "How this Mac's modifier keys arrive on other machines, which keys and buttons stay on this Mac, and how fast another machine's pointer moves here. The switch key is on the Crossing page."
+msgstr "この Mac の修飾キーがほかのマシンにどう届くか、どのキーとボタンをこの Mac に残すか、ほかのマシンのポインターがここでどれだけ速く動くか。切り替えキーは「切り替え」ページにあります。"
+
+#: mac_app/pages.py
+msgid "How crossing looks and feels on this Mac: the edge, the corner, the notch and the trackpad."
+msgstr "この Mac での切り替えの見た目と操作感: 端、角、ノッチ、トラックパッド。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Connection"
+msgstr "接続"
+
+#: mac_app/pages.py
+msgid "Local connection details for the first machine you paired. Pair again to change another machine's entry."
+msgstr "最初にペアリングしたマシンのローカル接続の詳細。ほかのマシンの項目を変更するには、もう一度ペアリングしてください。"
+
+#: mac_app/pages.py
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the menu bar."
+msgstr "変更は操作と同時に反映されます。このウィンドウを閉じても、BackOS はメニューバーで動作し続けます。"
+
+#: mac_app/pages.py
+msgid "Where the other machine is"
+msgstr "もう一方のマシンの場所"
+
+#: mac_app/pages.py
+msgid "Not paired yet, so no edge or shortcut moves input until you pair a machine on Overview."
+msgstr "まだペアリングされていないため、概要でマシンをペアリングするまで、端やショートカットでは入力が移動しません。"
+
+#: mac_app/pages.py
+msgid "No machine is driven by this Mac, so edges and the shortcut do nothing."
+msgstr "この Mac が操作するマシンがないため、端とショートカットは何もしません。"
+
+#: mac_app/pages.py
+msgid "Not connected to any machine, so edges and the shortcut do nothing yet."
+msgstr "どのマシンにも接続されていないため、端とショートカットはまだ何もしません。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Only the shortcut is switched on; there is nothing to pause."
+msgstr "ショートカットだけがオンです。一時停止するものはありません。"
+
+#: mac_app/pages.py win_app/pages_win.py
+msgid "Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when BackOS restarts."
+msgstr "ほかのマシンのポインターを含め、この画面を通るポインターの切り替えを一時停止します。ショートカットとジャンプキーは引き続き動作します。BackOS を再起動するとリセットされます。"
+
+#: mac_app/pages.py
+msgid "This Mac has no notch, so this only shows how it would look."
+msgstr "この Mac にはノッチがないため、ここでは見た目の例のみが表示されます。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{names} already cross from the {side} edge of this Mac. The thirds you pick go to {name}; the rest stay where they are."
+msgstr "{names} はすでにこの Mac の{side}の端から切り替わります。選んだ3分割は {name} に割り当てられ、残りはそのままです。"
+
+#: mac_app/pages.py
+msgid "At the notch, Glow and Beam do not draw: the notch style you choose here plays instead, and their tiles show it."
+msgstr "ノッチではグローとビームは描画されません。ここで選んだノッチのスタイルが再生され、タイルにもそれが表示されます。"
+
+#: mac_app/pages.py
+msgid "Plays Glow"
+msgstr "グローを再生"
+
+#: mac_app/pages.py
+msgid "Closes onto the pointer"
+msgstr "ポインターに向かって閉じる"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{names} already crosses from the {side} edge of this Mac. The thirds you pick go to {name}; the rest stay with {holder}."
+msgstr "{names} はすでにこの Mac の{side}の端から切り替わります。選んだ3分割は {name} に割り当てられ、残りは {holder} のままです。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "Not placed yet: {names}"
+msgstr "未配置: {names}"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "Where {name} is"
+msgstr "{name} の場所"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing. {name} draws its own form round the notch."
+msgstr "{place} は入る経路に含まれていないため、ここでは見た目の例のみが表示されます。「切り替え」でオンにしてください。{name} はノッチの周りに独自の形を描画します。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} draws its own form round the notch."
+msgstr "{name} はノッチの周りに独自の形を描画します。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "With only the notch or a corner on, input arrives by the notch's or corner's own side, so this choice does nothing on this Mac; {name}'s own push still follows it."
+msgstr "ノッチまたは角だけがオンの場合、入力はノッチまたは角自身の側から到着するため、この選択はこの Mac では何もしません。{name} 側の押し込みは引き続きこれに従います。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is {position} this Mac."
+msgstr "{name} はこの Mac の{position}にあります。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is not placed yet."
+msgstr "{name} はまだ配置されていません。"
+
+#: mac_app/pages.py
+msgid "No way in is on."
+msgstr "入る経路がオンになっていません。"
+
+#: mac_app/pages.py
+msgid "Bring input back"
+msgstr "入力を戻す"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing."
+msgstr "{place} は入る経路に含まれていないため、ここでは見た目の例のみが表示されます。「切り替え」でオンにしてください。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{place} is not one of your ways in, so this only shows how it would look. Turn it on under Crossing. At the notch, Glow and Beam do not draw: the notch style you choose here plays instead, and their tiles show it."
+msgstr "{place} は入る経路に含まれていないため、ここでは見た目の例のみが表示されます。「切り替え」でオンにしてください。ノッチではグローとビームは描画されません。ここで選んだノッチのスタイルが再生され、タイルにもそれが表示されます。"
+
+#: mac_app/pages.py
+#, python-brace-format
+msgid "{name} is unavailable"
+msgstr "{name} は利用できません"
+
+#: mac_app/previews.py win_app/kvm_bridge_win.py
+msgid "Edge"
+msgstr "端"
+
+#: mac_app/previews.py win_app/kvm_bridge_win.py
+msgid "Corner"
+msgstr "角"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "今日"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "昨日"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "移動"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "開く"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "スペース"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "プレビュー"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "閉じる"
+
+#: mac_app/timeline_mac.py win_app/crossing_ledger.py
+msgid "PC"
+msgstr "PC"
+
+#: mac_app/timeline_mac.py
+#, python-brace-format
+msgid "{n} on this Mac"
+msgstr "このMacに{n}件"
+
+#: mac_app/timeline_mac.py
+msgid "Open windows"
+msgstr "開いているウィンドウ"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "すべて"
+
+#. filter chip in the Windows section: only the open windows ("All · Open · Captures").
+#: mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "開いている"
+
+#: mac_app/timeline_mac.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "キャプチャ"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{name}に{n}件"
+
+#: mac_app/wake.py win_app/sender.py
+#, python-brace-format
+msgid "{name} did not wake"
+msgstr "{name} が起動しませんでした"
+
+#: mac_app/wake.py win_app/sender.py
+msgid "Could not send the wake-up packet"
+msgstr "起動パケットを送信できませんでした"
+
+#: mac_app/wake.py win_app/sender.py
+#, python-brace-format
+msgid "{name} is awake — switch again to send input"
+msgstr "{name} は起動しました — もう一度切り替えて入力を送信してください"
+
+#: mac_app/widgets.py
+msgid "Press a key…"
+msgstr "キーを押してください…"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Click, then press the key"
+msgstr "クリックしてから、キーを押してください"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Click, then press a key combination"
+msgstr "クリックしてから、キーの組み合わせを押してください"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py
+msgid "Add a key or button"
+msgstr "キーまたはボタンを追加"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Press a key or button…"
+msgstr "キーまたはボタンを押してください…"
+
+#: mac_app/widgets.py win_app/kvm_bridge_win.py win_app/widgets.py
+msgid "Click, then press it"
+msgstr "クリックしてから、押してください"
+
+#: mac_app/widgets.py win_app/widgets.py
+msgid "Choose a key combination"
+msgstr "キーの組み合わせを選択"
+
+#: mac_app/widgets.py
+msgid "Add a key or button that stays on this Mac"
+msgstr "この Mac に残すキーまたはボタンを追加"
+
+#. {key} is the key combination recorded by the person.
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "Shortcut key, {key}"
+msgstr "ショートカットキー、{key}"
+
+#. {key} is the key combination recorded by the person.
+#. {key} is the key combination recorded for a machine.
+#: mac_app/widgets.py win_app/widgets.py
+#, python-brace-format
+msgid "Jump straight here key, {key}"
+msgstr "ここへ直接ジャンプするキー、{key}"
+
+#: mac_app/widgets.py win_app/crossing_ledger.py
+msgid "Set a key"
+msgstr "キーを設定"
+
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "Digit {n}"
+msgstr "数字 {n}"
+
+#: mac_app/widgets.py
+#, python-brace-format
+msgid "{name}  ⌘{key}"
+msgstr "{name}  ⌘{key}"
+
+#: win_app/admin_mode.py
+msgid "This setting is only available on Windows."
+msgstr "この設定は Windows でのみ利用できます。"
+
+#: win_app/admin_mode.py
+msgid "Install BackOS to control administrator windows. This setting is unavailable in portable mode."
+msgstr "管理者ウィンドウを操作するには BackOS をインストールしてください。ポータブルモードではこの設定は利用できません。"
+
+#: win_app/admin_mode.py
+msgid "This setting needs BackOS to run as the signed-in account."
+msgstr "この設定には、BackOS がサインイン中のアカウントで実行されている必要があります。"
+
+#: win_app/admin_mode.py
+msgid "This setting needs a Windows administrator account."
+msgstr "この設定には Windows の管理者アカウントが必要です。"
+
+#: win_app/admin_mode.py
+msgid "Enable Windows User Account Control to use this setting."
+msgstr "この設定を使うには、Windows のユーザーアカウント制御を有効にしてください。"
+
+#: win_app/admin_mode.py
+msgid "Windows could not check this account's administrator permission."
+msgstr "Windows がこのアカウントの管理者権限を確認できませんでした。"
+
+#: win_app/admin_mode.py
+msgid "Windows could not start the administrator setting change."
+msgstr "Windows が管理者設定の変更を開始できませんでした。"
+
+#: win_app/admin_mode.py
+msgid "The administrator setting could not be changed. Your previous setting has been kept."
+msgstr "管理者設定を変更できませんでした。以前の設定は保持されています。"
+
+#: win_app/admin_mode.py
+msgid "Start at sign-in could not be changed. Your previous setting has been kept."
+msgstr "サインイン時の起動を変更できませんでした。以前の設定は保持されています。"
+
+#: win_app/admin_mode.py
+msgid "Windows could not find the desktop shell. Start Windows Explorer and try again. Your previous setting has been kept."
+msgstr "Windows がデスクトップシェルを見つけられませんでした。Windows エクスプローラーを起動して、もう一度お試しください。以前の設定は保持されています。"
+
+#: win_app/admin_mode.py
+msgid "Administrator permission was cancelled. Your previous setting has been kept."
+msgstr "管理者権限の操作がキャンセルされました。以前の設定は保持されています。"
+
+#: win_app/crossing_ledger.py
+msgid "Return saves, Escape cancels · Only on this PC"
+msgstr "Return で保存、Escape でキャンセル · この PC のみ"
+
+#: win_app/crossing_ledger.py
+msgid "Clear jump key"
+msgstr "ジャンプキーをクリア"
+
+#: win_app/crossing_ledger.py
+msgid "Return here"
+msgstr "ここに戻る"
+
+#: win_app/crossing_ledger.py
+msgid "Leave this machine out of crossings"
+msgstr "このマシンを切り替えから除外"
+
+#: win_app/crossing_ledger.py
+msgid "How each machine is reached"
+msgstr "各マシンへの到達方法"
+
+#: win_app/crossing_ledger.py
+msgid "turn it off"
+msgstr "オフにする"
+
+#: win_app/crossing_ledger.py
+msgid "turn it on"
+msgstr "オンにする"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, {third} third, {state}"
+msgstr "{side}の端、{third}の3分割、{state}"
+
+#: win_app/crossing_ledger.py
+msgid "on"
+msgstr "オン"
+
+#: win_app/crossing_ledger.py
+msgid "off"
+msgstr "オフ"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{third} third: click to {action}"
+msgstr "{third}の3分割: クリックして{action}"
+
+#: win_app/crossing_ledger.py
+msgid "leave it out"
+msgstr "除外する"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Choose a key combination to jump to {name} and back."
+msgstr "{name} へジャンプして戻るためのキーの組み合わせを選択してください。"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, touches {name}, {state}"
+msgstr "{side}の端、{name} に接している、{state}"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, held by {name}"
+msgstr "{corner}の角、{name} が使用中"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: touches {name}; click to {action}"
+msgstr "{side}の端: {name} に接しています。クリックして{action}"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, on"
+msgstr "{side}の端、回り込み、オン"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner, unavailable"
+msgstr "{corner}の角、利用不可"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge wraps round to {name}; click to remove"
+msgstr "{side}の端は {name} に回り込みます。クリックして削除"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, kept"
+msgstr "{side}の端、回り込み、保持"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "Place {name} beside this {platform} first"
+msgstr "先に {name} をこの {platform} の隣に配置してください"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{corner} corner: click to turn it {state}"
+msgstr "{corner}の角: クリックして{state}にする"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge wraps round to {name} once Edge is on; click to turn Edge on"
+msgstr "「端」がオンになると{side}の端は {name} に回り込みます。クリックして「端」をオンにする"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: none of it is free just now; click to remove"
+msgstr "{side}の端: 現在空きがありません。クリックして削除"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: {name}'s"
+msgstr "{side}の端: {name} の"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, held by {name}"
+msgstr "{side}の端、{name} が使用中"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge, wraps round, off"
+msgstr "{side}の端、回り込み、オフ"
+
+#: win_app/crossing_ledger.py
+#, python-brace-format
+msgid "{side} edge: click to wrap round to {name}"
+msgstr "{side}の端: クリックして {name} に回り込ませる"
+
+#: win_app/diagram.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "This PC"
+msgstr "この PC"
+
+#: win_app/diagram.py
+msgid "Tile size can be changed by dragging a corner or pressing Alt+arrow."
+msgstr "タイルのサイズは、角をドラッグするか Alt+矢印キーで変更できます。"
+
+#: win_app/diagram.py
+msgid "Arrangement"
+msgstr "配置"
+
+#: win_app/diagram.py
+msgid "Crossing layout"
+msgstr "切り替えの配置"
+
+#: win_app/diagram.py
+msgid "at a corner of This PC"
+msgstr "この PC の角"
+
+#: win_app/diagram.py
+msgid "Crosses."
+msgstr "切り替え可。"
+
+#: win_app/diagram.py
+msgid "THIS PC"
+msgstr "この PC"
+
+#. {name} is a machine name; {position} is relative to this PC; {detail} optionally names the third crossed.
+#: win_app/diagram.py
+#, python-brace-format
+msgid "{name}, {position}{detail}. {result}"
+msgstr "{name}、{position}{detail}。{result}"
+
+#: win_app/diagram.py
+msgctxt "list"
+msgid "; "
+msgstr "；"
+
+#: win_app/diagram.py
+msgid "Rename this computer on Overview."
+msgstr "このコンピューターの名前は概要で変更してください。"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "{side} of This PC"
+msgstr "この PC の{side}"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid ", {part} third"
+msgstr "、{part}の3分割"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "Current pressure {pressure} of {threshold} pointer units at the {edge} edge."
+msgstr "{edge}の端での現在の圧力: ポインター単位 {threshold} のうち {pressure}。"
+
+#: win_app/diagram.py
+#, python-brace-format
+msgid "No push. Current pressure is 0 of {threshold} pointer units."
+msgstr "押し込みなし。現在の圧力はポインター単位 {threshold} のうち 0 です。"
+
+#: win_app/firewall_win.py
+msgid "Windows treats this network as public; if you trust it, change its network profile to Private in Windows Settings."
+msgstr "Windows はこのネットワークをパブリックとして扱っています。信頼できる場合は、Windows の設定でネットワークプロファイルをプライベートに変更してください。"
+
+#: win_app/firewall_win.py
+msgid "BackOS's firewall rules need attention; run the BackOS installer again to repair them for private networks."
+msgstr "BackOS のファイアウォール規則の確認が必要です。BackOS のインストーラーをもう一度実行して、プライベートネットワーク用に修復してください。"
+
+#: win_app/firewall_win.py win_app/linux_stand_ins.py
+msgid "Check again"
+msgstr "再確認"
+
+#: win_app/firewall_win.py
+msgid "BackOS cannot check Windows Firewall without administrator permission; run the BackOS installer again to repair its rules."
+msgstr "BackOS は管理者権限なしでは Windows ファイアウォールを確認できません。BackOS のインストーラーをもう一度実行して、規則を修復してください。"
+
+#: win_app/firewall_win.py
+msgid "BackOS could not check Windows Firewall. Check again; if the problem continues, run the BackOS installer again to repair its rules."
+msgstr "BackOS が Windows ファイアウォールを確認できませんでした。再確認してください。問題が続く場合は、BackOS のインストーラーをもう一度実行して規則を修復してください。"
+
+#: win_app/firewall_win.py
+msgid "Windows Firewall has a block rule affecting BackOS's input or pairing traffic; ask your administrator to review BackOS's inbound block rules in Windows Firewall."
+msgstr "Windows ファイアウォールに、BackOS の入力またはペアリングの通信に影響するブロック規則があります。管理者に、Windows ファイアウォールの BackOS の受信ブロック規則を確認してもらってください。"
+
+#: win_app/firewall_win.py
+msgid "this private network"
+msgstr "このプライベートネットワーク"
+
+#: win_app/firewall_win.py
+msgid "this network"
+msgstr "このネットワーク"
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "Windows Firewall lets your other machines reach BackOS on port {port} on {where}, and lets a new machine discover this PC."
+msgstr "Windows ファイアウォールは、{where}でほかのマシンがポート {port} 経由で BackOS に到達することと、新しいマシンがこの PC を検出することを許可しています。"
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "This managed network needs Windows Firewall rules for BackOS; ask your administrator to allow its receiver on TCP {port} and pairing on UDP and TCP {pairing_port} for the Domain profile."
+msgstr "この管理対象ネットワークには、BackOS 用の Windows ファイアウォール規則が必要です。管理者に、ドメインプロファイルで TCP {port} の受信側と、UDP および TCP {pairing_port} のペアリングを許可してもらってください。"
+
+#: win_app/firewall_win.py
+#, python-brace-format
+msgid "BackOS uses custom port {port}; ask your administrator to allow that port for BackOS on trusted networks."
+msgstr "BackOS はカスタムポート {port} を使用しています。管理者に、信頼できるネットワークで BackOS にそのポートを許可してもらってください。"
+
+#: win_app/global_shortcut_portal.py
+msgid "Send input to another machine"
+msgstr "ほかのマシンに入力を送信"
+
+#: win_app/identify_overlay.py
+msgid "BackOS — Identify screens"
+msgstr "BackOS — 画面を識別"
+
+#: win_app/input_blocker.py
+msgid "the foreground window"
+msgstr "最前面のウィンドウ"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input while {app} was in front. Click a normal window on this PC to continue."
+msgstr "{app} が前面にある間、Windows が BackOS の入力をブロックしました。続けるには、この PC の通常のウィンドウをクリックしてください。"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
+msgstr "{app} が GameInput のシステムウィンドウであるため、Windows が BackOS の入力をブロックしました。続けるには、この PC の通常のウィンドウをクリックしてください。"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
+msgstr "{app} がシステムレベルのウィンドウであるため、Windows が BackOS の入力をブロックしました。ローカルで操作してから、この PC の通常のウィンドウをクリックして続けてください。"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input because {app} is running as administrator. Click a normal window on this PC to continue."
+msgstr "{app} が管理者として実行されているため、Windows が BackOS の入力をブロックしました。続けるには、この PC の通常のウィンドウをクリックしてください。"
+
+#: win_app/input_blocker.py
+#, python-brace-format
+msgid "Windows blocked BackOS's input while {app} was in front. Windows did not allow BackOS to inspect this window's process. Click a normal window on this PC to continue."
+msgstr "{app} が前面にある間、Windows が BackOS の入力をブロックしました。Windows は BackOS がこのウィンドウのプロセスを調べることを許可しませんでした。続けるには、この PC の通常のウィンドウをクリックしてください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS's website"
+msgstr "BackOS の Web サイト"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receiver stopped"
+msgstr "受信側が停止しました"
+
+#: win_app/kvm_bridge_win.py
+msgid "Waiting for a machine"
+msgstr "マシンを待っています"
+
+#: win_app/kvm_bridge_win.py
+msgid "Machine connected"
+msgstr "マシンが接続されました"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receiver needs attention"
+msgstr "受信側の確認が必要です"
+
+#: win_app/kvm_bridge_win.py
+msgid "Stopped"
+msgstr "停止"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Connected"
+msgstr "接続済み"
+
+#: win_app/kvm_bridge_win.py
+msgid "Error"
+msgstr "エラー"
+
+#: win_app/kvm_bridge_win.py
+msgid "On a Mac, Ctrl arrives as Command and the Windows key as Control, so Ctrl+C copies there too. Between two PCs every key arrives as itself."
+msgstr "Mac では、Ctrl が Command として、Windows キーが Control として届くため、Ctrl+C はそちらでもコピーになります。PC 同士では、すべてのキーがそのまま届きます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "On a Mac, each key arrives as the Mac key in the same place: Ctrl as Control, the Windows key as Command. Between two PCs every key arrives as itself."
+msgstr "Mac では、各キーは同じ位置の Mac のキーとして届きます。Ctrl は Control、Windows キーは Command です。PC 同士では、すべてのキーがそのまま届きます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "To a Mac: Alt becomes Command and Win becomes Option; Ctrl stays Control."
+msgstr "Mac へ: Alt は Command、Win は Option になり、Ctrl は Control のままです。"
+
+#: win_app/kvm_bridge_win.py
+msgid "These keep working on this PC while its input is on another machine: a mouse's back button for this PC's browser, say, or a volume key for its speakers."
+msgstr "入力がほかのマシンにある間も、これらはこの PC で動作し続けます。たとえば、この PC のブラウザ用のマウスの戻るボタンや、スピーカー用の音量キーです。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Nothing yet. Every key and button goes to the machine that has input. Add one to keep it here: a mouse's back button for this PC's browser, say, or a volume key for its speakers."
+msgstr "まだありません。すべてのキーとボタンは、入力のあるマシンに送られます。ここに残すものを追加してください。たとえば、この PC のブラウザ用のマウスの戻るボタンや、スピーカー用の音量キーです。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Top-left"
+msgstr "左上"
+
+#: win_app/kvm_bridge_win.py
+msgid "Top-right"
+msgstr "右上"
+
+#: win_app/kvm_bridge_win.py
+msgid "Bottom-left"
+msgstr "左下"
+
+#: win_app/kvm_bridge_win.py
+msgid "Bottom-right"
+msgstr "右下"
+
+#: win_app/kvm_bridge_win.py
+msgid "Mac keyboard layout"
+msgstr "Mac のキーボード配列"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Sets the effect's playback time. Current value: {value}."
+msgstr "エフェクトの再生時間を設定します。現在の値: {value}。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Sets effect depth relative to the shorter screen edge. Current value: {value}."
+msgstr "短い方の画面端を基準にエフェクトの深さを設定します。現在の値: {value}。"
+
+#: win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Only on this computer"
+msgstr "このコンピューターのみ"
+
+#: win_app/kvm_bridge_win.py win_app/machines_win.py
+msgid "Only on this PC"
+msgstr "この PC のみ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Linux permissions"
+msgstr "Linux の権限"
+
+#: win_app/kvm_bridge_win.py
+msgid "Send input — Input Capture"
+msgstr "入力を送信 — 入力キャプチャ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Receive input — Remote Desktop"
+msgstr "入力を受信 — リモートデスクトップ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Tray"
+msgstr "トレイ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Show in tray"
+msgstr "トレイに表示"
+
+#: win_app/kvm_bridge_win.py
+msgid "Keyboard and mouse"
+msgstr "キーボードとマウス"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Send input across"
+msgstr "入力を送信"
+
+#: win_app/kvm_bridge_win.py
+msgid "Switch on This PC drives it for a machine above to send input from here."
+msgstr "ここから入力を送るには、上のマシンで「この PC が操作」をオンにしてください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the desktop lets input go to another machine only when the pointer pushes through an edge, so this button cannot send it."
+msgstr "Wayland では、ポインターが端を押し抜けたときにのみデスクトップがほかのマシンへの入力を許可するため、このボタンでは送信できません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Hold this PC's edges while an app on it is full screen"
+msgstr "この PC のアプリがフルスクリーンの間は端を保持"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's pointer hides while it drives another machine, and after another machine stops driving it, until its own mouse moves."
+msgstr "この PC がほかのマシンを操作している間、およびほかのマシンの操作が終わったあと、この PC のマウスが動くまで、ポインターは非表示になります。"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland your desktop controls pointer hiding while this PC drives another machine. BackOS cannot hide the pointer after another machine stops driving this PC."
+msgstr "Wayland では、この PC がほかのマシンを操作している間のポインターの非表示はデスクトップが制御します。ほかのマシンの操作が終わったあとにポインターを隠すことは BackOS にはできません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland BackOS cannot see a full-screen app, or a mouse button held before the pointer reaches an edge, so the edges are never held for one and a drag can cross."
+msgstr "Wayland では、BackOS はフルスクリーンのアプリや、ポインターが端に届く前に押されたマウスボタンを検出できないため、そのために端が保持されることはなく、ドラッグが切り替わることがあります。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Keep this PC awake while another machine drives it"
+msgstr "ほかのマシンが操作している間、この PC をスリープさせない"
+
+#: win_app/kvm_bridge_win.py
+msgid "Control administrator windows"
+msgstr "管理者ウィンドウを操作"
+
+#: win_app/kvm_bridge_win.py
+msgid "Waiting for Windows permission…"
+msgstr "Windows の許可を待っています…"
+
+#: win_app/kvm_bridge_win.py
+msgid "At sign-in"
+msgstr "サインイン時"
+
+#: win_app/kvm_bridge_win.py
+msgid "Windows could not identify the signed-in account, so start at sign-in is unavailable."
+msgstr "Windows がサインイン中のアカウントを識別できなかったため、サインイン時の起動は利用できません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "In the tray, with no window."
+msgstr "トレイ内で起動し、ウィンドウは表示しません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Alt-click a display to split or group · drag to move · click a third of a lit edge to leave it out · drag a corner to resize"
+msgstr "Alt キーを押しながらディスプレイをクリックして分割またはグループ化 · ドラッグして移動 · 点灯した端の3分割をクリックして除外 · 角をドラッグしてサイズ変更"
+
+#: win_app/kvm_bridge_win.py
+msgid "Back to This PC"
+msgstr "この PC に戻る"
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Earlier ways"
+msgstr "以前の経路"
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+#, python-brace-format
+msgid "hold {key}"
+msgstr "{key} を長押し"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "double-tap {key}"
+msgstr "{key} をダブルタップ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Don't cross while dragging with this PC's pointer"
+msgstr "この PC のポインターでドラッグ中は切り替えない"
+
+#: win_app/kvm_bridge_win.py
+msgid "Switches the moment this PC's pointer touches the edge. Each screen supplies its own zones."
+msgstr "この PC のポインターが端に触れた瞬間に切り替わります。各画面が独自のゾーンを持ちます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Reverse scrolling from other machines"
+msgstr "ほかのマシンからのスクロール方向を反転"
+
+#: win_app/kvm_bridge_win.py
+msgid "Stays on this PC"
+msgstr "この PC に残す"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the shortcut only brings input back: the desktop lets input go to another machine only when the pointer pushes through an edge, and keys on the Stays on this PC list cannot stay here while input is away."
+msgstr "Wayland では、ショートカットは入力を戻すだけです。ポインターが端を押し抜けたときにのみデスクトップがほかのマシンへの入力を許可し、「この PC に残す」リストのキーは入力が離れている間ここに残せません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Send input out with Super+Shift+B"
+msgstr "Super+Shift+B で入力を送り出す"
+
+#: win_app/kvm_bridge_win.py
+msgid "From here, where the double-tap cannot be seen, the key combination pushes the pointer through the edge to the machine the shortcut goes to. The desktop asks once to allow it, and its keyboard settings can change the keys."
+msgstr "ダブルタップを検出できないここからは、このキーの組み合わせで、ショートカットの移動先のマシンに向けてポインターを端から押し出します。デスクトップが一度だけ許可を求め、キーはそのキーボード設定で変更できます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "None: this PC keeps its own Design."
+msgstr "なし: この PC は独自のデザインを保持します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "System follows your Linux desktop's light or dark setting."
+msgstr "「システム」は、Linux デスクトップのライト/ダーク設定に従います。"
+
+#: win_app/kvm_bridge_win.py
+msgid "System follows Windows' light or dark setting."
+msgstr "「システム」は、Windows のライト/ダーク設定に従います。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Animate crossings on this PC"
+msgstr "この PC で切り替えをアニメーション表示"
+
+#: win_app/kvm_bridge_win.py
+msgid "Jump arrivals use this screen's landing animation too."
+msgstr "ジャンプでの到着にも、この画面の着地アニメーションが使われます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "For shortcut, menu and jump arrivals. Same as crossing uses this screen's crossing style."
+msgstr "ショートカット、メニュー、ジャンプでの到着用。「切り替えと同じ」はこの画面の切り替えスタイルを使います。"
+
+#: win_app/kvm_bridge_win.py
+msgid "For the crossing and the shortcut alike"
+msgstr "切り替えとショートカットの両方に適用"
+
+#: win_app/kvm_bridge_win.py
+msgid "Addresses"
+msgstr "アドレス"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's address"
+msgstr "この PC のアドレス"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's listening port"
+msgstr "この PC の待ち受けポート"
+
+#: win_app/kvm_bridge_win.py
+msgid "Save and reconnect"
+msgstr "保存して再接続"
+
+#: win_app/kvm_bridge_win.py
+msgid "Saved."
+msgstr "保存しました。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Linux firewall"
+msgstr "Linux ファイアウォール"
+
+#: win_app/kvm_bridge_win.py win_app/linux_stand_ins.py
+msgid "BackOS's firewall check is not yet on Linux."
+msgstr "BackOS のファイアウォール確認は、まだ Linux では利用できません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Windows Firewall"
+msgstr "Windows ファイアウォール"
+
+#: win_app/kvm_bridge_win.py
+msgid "Checking Windows Firewall…"
+msgstr "Windows ファイアウォールを確認しています…"
+
+#: win_app/kvm_bridge_win.py
+msgid "Checking…"
+msgstr "確認しています…"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "This PC drives machines"
+msgstr "この PC がマシンを操作"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Machines drive this PC"
+msgstr "マシンがこの PC を操作"
+
+#: win_app/kvm_bridge_win.py
+msgid "On this PC"
+msgstr "この PC 上"
+
+#: win_app/kvm_bridge_win.py
+msgid "Protect BackOS Portable"
+msgstr "BackOS Portable を保護"
+
+#: win_app/kvm_bridge_win.py
+msgid "Unlock BackOS Portable"
+msgstr "BackOS Portable のロックを解除"
+
+#: win_app/kvm_bridge_win.py
+msgid "Choose a passphrase of at least 12 characters. You need it each time BackOS starts. It protects pairing keys if this folder is lost. A forgotten passphrase cannot be recovered."
+msgstr "12文字以上のパスフレーズを選んでください。BackOS の起動のたびに必要です。このフォルダを紛失した場合に、ペアリングキーを保護します。忘れたパスフレーズは復元できません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Enter the passphrase for this portable folder."
+msgstr "このポータブルフォルダのパスフレーズを入力してください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS requests keyboard and pointer access when each Wayland session starts."
+msgstr "BackOS は、各 Wayland セッションの開始時にキーボードとポインターへのアクセスを要求します。"
+
+#: win_app/kvm_bridge_win.py win_app/pages_win.py
+msgid "Not requested"
+msgstr "未要求"
+
+#: win_app/kvm_bridge_win.py
+msgid "Ask again"
+msgstr "再度要求"
+
+#: win_app/kvm_bridge_win.py
+msgid "Download portable zip"
+msgstr "ポータブル版の zip をダウンロード"
+
+#: win_app/kvm_bridge_win.py
+msgid "Input:"
+msgstr "入力:"
+
+#: win_app/kvm_bridge_win.py
+msgid "Delay:"
+msgstr "遅延:"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Off until you turn it on."
+msgstr "この PC 固有の選択で、ほかのマシンと共有されることはありません。オンにするまでオフです。"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Turning it off forgets what was kept."
+msgstr "この PC 固有の選択で、ほかのマシンと共有されることはありません。オフにすると、保持されていた内容は消去されます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Off, this PC also ignores a lock from another machine. Esc three times always works."
+msgstr "オフの場合、この PC はほかのマシンからのロックも無視します。Esc を3回押せば常に有効です。"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines."
+msgstr "この PC 固有の選択で、ほかのマシンと共有されることはありません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Use Windows permission prompts locally."
+msgstr "Windows の許可プロンプトはローカルで使用してください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS could not read this PC's administrator setting. Restart BackOS to try again."
+msgstr "BackOS がこの PC の管理者設定を読み取れませんでした。BackOS を再起動して、もう一度お試しください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS will run as administrator on this PC. Changing this restarts BackOS; Windows may ask for permission."
+msgstr "BackOS はこの PC で管理者として実行されます。変更すると BackOS が再起動し、Windows が許可を求めることがあります。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Start BackOS when you sign in"
+msgstr "サインイン時に BackOS を起動"
+
+#: win_app/kvm_bridge_win.py
+msgid "Start at sign-in needs BackOS to run as the signed-in account."
+msgstr "サインイン時の起動には、BackOS がサインイン中のアカウントで実行されている必要があります。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map."
+msgstr "各チップはこの画面の1つの側を表します。クリックして追加または削除します。マシンが接する側は点灯した3分割で切り替わり、ほかの空いている側は回り込んで反対側に到着します。角は斜めの押し込みで、マップ上では四角で表示されます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Push back the way you came: where an edge leads back to This PC"
+msgstr "来た方向に押し戻す: 端がこの PC に戻る場所"
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC keeps its own ways"
+msgstr "この PC は独自の経路を保持します"
+
+#: win_app/kvm_bridge_win.py
+msgid "Follows this PC's mouse or trackpad on every screen; each screen supplies its own zones."
+msgstr "すべての画面で、この PC のマウスまたはトラックパッドに従います。各画面が独自のゾーンを持ちます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "For the trackpad or mouse of whichever machine drives this PC."
+msgstr "この PC を操作するマシンのトラックパッドまたはマウス用。"
+
+#: win_app/kvm_bridge_win.py
+msgid "That could not be saved, so the list is unchanged."
+msgstr "保存できなかったため、リストは変更されていません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Shortcut key"
+msgstr "ショートカットキー"
+
+#: win_app/kvm_bridge_win.py
+msgid "That key cannot be the shortcut. Choose a modifier such as Right Ctrl, a function key, or a key like Insert or Scroll Lock."
+msgstr "そのキーはショートカットにできません。右 Ctrl などの修飾キー、ファンクションキー、または Insert や Scroll Lock のようなキーを選んでください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Sets depth relative to the shorter screen edge."
+msgstr "短い方の画面端を基準に深さを設定します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "On Wayland the desktop does not let BackOS draw at the edges of the screen, so crossings show no effect on this machine. The other machines still show theirs."
+msgstr "Wayland では、デスクトップが BackOS による画面の端への描画を許可しないため、このマシンでは切り替えのエフェクトが表示されません。ほかのマシンでは引き続き表示されます。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Current chain: {names}"
+msgstr "現在のチェーン: {names}"
+
+#: win_app/kvm_bridge_win.py
+msgid "Pairing is not available: this PC's settings could not be read."
+msgstr "ペアリングは利用できません: この PC の設定を読み取れませんでした。"
+
+#: win_app/kvm_bridge_win.py
+msgid "The QR holds this PC's address, so it is not shown while Hide addresses is on."
+msgstr "QR にはこの PC のアドレスが含まれるため、「アドレスを隠す」がオンの間は表示されません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Hides every IP and hardware address in this window and the tray."
+msgstr "このウィンドウとトレイ内のすべての IP アドレスとハードウェアアドレスを隠します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Not known yet"
+msgstr "まだ不明"
+
+#: win_app/kvm_bridge_win.py
+msgid "Portable mode leaves Windows Firewall unchanged. Your network must already allow BackOS."
+msgstr "ポータブルモードでは Windows ファイアウォールは変更されません。ネットワークがすでに BackOS を許可している必要があります。"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Portable — settings and pairing keys stay in this folder, protected by your passphrase. Administrator apps cannot be controlled."
+msgstr "ポータブル — 設定とペアリングキーはこのフォルダ内に保存され、パスフレーズで保護されます。管理者アプリは操作できません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Enter the passphrase again."
+msgstr "パスフレーズをもう一度入力してください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "With it off, closing the window quits BackOS. Open BackOS again to bring the window back."
+msgstr "オフの場合、ウィンドウを閉じると BackOS が終了します。ウィンドウを戻すには、BackOS をもう一度開いてください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "This desktop has no system tray, so BackOS's window is all there is: closing it quits BackOS."
+msgstr "このデスクトップにはシステムトレイがないため、BackOS のウィンドウがすべてです。閉じると BackOS が終了します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Update through your software store, or download the Flatpak from the release page and open it."
+msgstr "ソフトウェアストアからアップデートするか、リリースページから Flatpak をダウンロードして開いてください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS waits for your Mac and opens in the tray when it turns on."
+msgstr "BackOS は Mac を待ち、Mac がオンになるとトレイで開きます。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS will not start by itself."
+msgstr "BackOS は自動では起動しません。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Seam crossings need X11 on Linux."
+msgstr "継ぎ目での切り替えには、Linux では X11 が必要です。"
+
+#: win_app/kvm_bridge_win.py
+msgid "These ways could not be saved. Try again."
+msgstr "これらの経路を保存できませんでした。もう一度お試しください。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Shortcut: {shortcut} (set in {link})"
+msgstr "ショートカット: {shortcut}（{link} で設定）"
+
+#: win_app/kvm_bridge_win.py
+msgid "That position cannot connect this machine."
+msgstr "その位置ではこのマシンに接続できません。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{value} px"
+msgstr "{value} px"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{value} ms"
+msgstr "{value} ms"
+
+#: win_app/kvm_bridge_win.py
+msgid "The effects stopped working and are off until BackOS restarts, so crossings show Glow in the same colours. The log says why."
+msgstr "エフェクトが動作しなくなり、BackOS を再起動するまでオフになります。そのため、切り替えは同じ色のグローで表示されます。理由はログに記録されています。"
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS could not save the removal. Try again in a moment."
+msgstr "BackOS が削除を保存できませんでした。しばらくしてからもう一度お試しください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "port must be an integer from 1 to 65535"
+msgstr "ポートは 1 から 65535 までの整数にしてください"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Save failed"
+msgstr "保存に失敗しました"
+
+#: win_app/kvm_bridge_win.py
+msgid "Another BackOS copy controls input on this PC. Quit it to use input in this copy."
+msgstr "別の BackOS のコピーがこの PC の入力を制御しています。このコピーで入力を使うには、そちらを終了してください。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "<b>BackOS {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+msgstr "<b>BackOS {version}</b><br>すべての Mac と PC で、1つのキーボードとマウスを。<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "The official Beamer is open and competes for ports {tcp} and {udp}. Close it (its tray icon → Quit) so the connection works."
+msgstr "公式の Beamer が開いており、ポート {tcp} と {udp} を競合しています。接続を機能させるには、閉じてください（トレイアイコン → 終了）。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Use at least 12 characters for the passphrase."
+msgstr "パスフレーズは12文字以上にしてください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "The passphrases do not match. Try again."
+msgstr "パスフレーズが一致しません。もう一度お試しください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "The portable settings could not be unlocked or saved. Check the passphrase and that the folder is writable. Existing pairing keys have been kept."
+msgstr "ポータブル設定のロックを解除または保存できませんでした。パスフレーズと、フォルダが書き込み可能かを確認してください。既存のペアリングキーは保持されています。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Ready on TCP port {port}"
+msgstr "TCP ポート {port} で準備完了"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid ""
+"BackOS {version}\n"
+"{link}"
+msgstr ""
+"BackOS {version}\n"
+"{link}"
+
+#: win_app/kvm_bridge_win.py
+msgid "No portable download is available for this release. See What's new."
+msgstr "このリリースにはポータブル版のダウンロードがありません。「新機能」をご覧ください。"
+
+#: win_app/kvm_bridge_win.py
+msgid "With Windows"
+msgstr "Windows とともに"
+
+#: win_app/kvm_bridge_win.py
+msgid "Only when the Mac turns on"
+msgstr "Mac がオンになったときのみ"
+
+#: win_app/kvm_bridge_win.py
+msgid "Manual"
+msgstr "手動"
+
+#: win_app/kvm_bridge_win.py
+msgid "These ways could not be changed."
+msgstr "これらの経路を変更できませんでした。"
+
+#: win_app/kvm_bridge_win.py
+msgid "This desk is full. Remove an unused profile before adding more ways."
+msgstr "このデスクがいっぱいです。経路を追加する前に、未使用のプロファイルを削除してください。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{version} · only sees which side"
+msgstr "{version} · 側のみ認識"
+
+#. {side} is the direction of this screen's edge.
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Follows this PC's mouse or trackpad on every screen; each screen supplies its own zones. This screen's {side} edge lights to show the resistance."
+msgstr "すべての画面で、この PC のマウスまたはトラックパッドに従います。各画面が独自のゾーンを持ちます。この画面の{side}の端が点灯して抵抗を示します。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Remove {key}"
+msgstr "{key} を削除"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Pairing is not available: {error}"
+msgstr "ペアリングは利用できません: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "This PC's address: {address} · port {port}"
+msgstr "この PC のアドレス: {address} · ポート {port}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "BackOS — {status}: {detail}"
+msgstr "BackOS — {status}: {detail}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not save this PC's name: {error}"
+msgstr "この PC の名前を保存できませんでした: {error}"
+
+#: win_app/kvm_bridge_win.py
+msgid "Starts in the tray when you sign in, as administrator."
+msgstr "サインイン時に、管理者としてトレイ内で起動します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Starts in the tray when you sign in, without an administrator prompt."
+msgstr "サインイン時に、管理者のプロンプトなしでトレイ内で起動します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Only the installed app can start at sign-in."
+msgstr "サインイン時に起動できるのは、インストール済みのアプリのみです。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Windows refused: {error}"
+msgstr "Windows が拒否しました: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Nearby pairing could not continue: {error}"
+msgstr "近くでのペアリングを続行できませんでした: {error}"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "Could not reload the configuration: {error}"
+msgstr "設定を再読み込みできませんでした: {error}"
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray as administrator."
+msgstr "有効にすると、BackOS は管理者としてトレイ内で起動します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray with your normal permissions."
+msgstr "有効にすると、BackOS は通常の権限でトレイ内で起動します。"
+
+#: win_app/kvm_bridge_win.py
+msgid "Give the profile a name of 1 to 32 characters."
+msgstr "プロファイルに1〜32文字の名前を付けてください。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "{blurb} It plays around the pointer when the shortcut or a menu brings input to this PC."
+msgstr "{blurb} ショートカットまたはメニューで入力がこの PC に移るとき、ポインターの周りで再生されます。"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "the change failed: {error}"
+msgstr "変更に失敗しました: {error}"
+
+#: win_app/machines_win.py
+msgid "Pairing code"
+msgstr "ペアリングコード"
+
+#: win_app/machines_win.py
+msgid "Off on this PC: no input or settings link to this machine. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "この PC ではオフ: このマシンへの入力・設定のリンクはありません。ペアリング、方向、経路、ジャンプキーは保持されます。再接続するには、ここでオンに戻してください。"
+
+#: win_app/machines_win.py
+msgid "This PC drives it"
+msgstr "この PC が操作"
+
+#: win_app/machines_win.py
+msgid "Input moves only when this PC enables this switch and the other machine enables It drives this PC."
+msgstr "この PC がこのスイッチをオンにし、もう一方のマシンが「この PC を操作」をオンにしたときのみ、入力が移動します。"
+
+#: win_app/machines_win.py
+msgid "It drives this PC"
+msgstr "この PC を操作"
+
+#: win_app/machines_win.py
+msgid "Input moves only when the other machine enables This machine drives it and this PC enables this switch."
+msgstr "もう一方のマシンが「このマシンが操作」をオンにし、この PC がこのスイッチをオンにしたときのみ、入力が移動します。"
+
+#: win_app/machines_win.py
+msgid "QR code for the pairing code"
+msgstr "ペアリングコードの QR コード"
+
+#: win_app/machines_win.py
+msgid "Time left"
+msgstr "残り時間"
+
+#: win_app/machines_win.py
+msgid "Nearby pairing status"
+msgstr "近くのペアリングの状態"
+
+#: win_app/machines_win.py
+msgid "Nearby pairing time left"
+msgstr "近くのペアリングの残り時間"
+
+#: win_app/machines_win.py
+msgid "No other machine heard on this network yet."
+msgstr "このネットワークでは、ほかのマシンがまだ検出されていません。"
+
+#: win_app/machines_win.py
+msgid "Address of the other machine"
+msgstr "もう一方のマシンのアドレス"
+
+#: win_app/machines_win.py
+msgid "Code"
+msgstr "コード"
+
+#: win_app/machines_win.py
+msgid "Show a code on this PC"
+msgstr "この PC にコードを表示"
+
+#: win_app/machines_win.py
+msgid "Pairing digits"
+msgstr "ペアリングの数字"
+
+#: win_app/machines_win.py
+msgid "Pairing…"
+msgstr "ペアリング中…"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pin address for {name}"
+msgstr "{name} のアドレスを固定"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "{name}: {status}"
+msgstr "{name}: {status}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Off on this PC: no input or settings link to {name}. Pairing, directions, ways and jump key are kept. Turn it back on here to reconnect."
+msgstr "この PC ではオフ: {name} への入力・設定のリンクはありません。ペアリング、方向、経路、ジャンプキーは保持されます。再接続するには、ここでオンに戻してください。"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Input moves only when this PC enables this switch and {name} enables It drives this PC."
+msgstr "この PC がこのスイッチをオンにし、{name} が「この PC を操作」をオンにしたときのみ、入力が移動します。"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Input moves only when {name} enables This PC drives it and this PC enables this switch."
+msgstr "{name} が「この PC が操作」をオンにし、この PC がこのスイッチをオンにしたときのみ、入力が移動します。"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Selected: {name} · {platform}"
+msgstr "選択中: {name} · {platform}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Remove {name}? {note}"
+msgstr "{name} を削除しますか？ {note}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Off on this PC: {name} cannot connect or drive it. Turn it back on here to reconnect."
+msgstr "この PC ではオフ: {name} は接続も操作もできません。再接続するには、ここでオンに戻してください。"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pairing digits {digits}"
+msgstr "ペアリングの数字 {digits}"
+
+#: win_app/machines_win.py
+#, python-brace-format
+msgid "Pairing code {digits}"
+msgstr "ペアリングコード {digits}"
+
+#: win_app/pages_win.py
+msgid "This PC only."
+msgstr "この PC のみ。"
+
+#: win_app/pages_win.py
+msgid "Closing this window keeps BackOS running in the tray."
+msgstr "このウィンドウを閉じても、BackOS はトレイで動作し続けます。"
+
+#: win_app/pages_win.py
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the tray."
+msgstr "変更は操作と同時に反映されます。このウィンドウを閉じても、BackOS はトレイで動作し続けます。"
+
+#: win_app/pages_win.py
+msgid "The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "ショートカットは、ホームまたは最後に利用可能だったマシンに切り替えます。利用できない場合は、ほかの利用可能なマシンが入力を受け取れます。"
+
+#: win_app/pages_win.py
+msgid "Ways below lead to the selected machine. Its side is shared with that machine. Resistance, drag protection and Shortcut apply to this PC's input for every destination."
+msgstr "下の経路は選択したマシンへ向かいます。その側はそのマシンと共有されます。抵抗、ドラッグ保護、ショートカットは、すべての移動先でこの PC の入力に適用されます。"
+
+#: win_app/pages_win.py
+msgid "Used on this screen. Shared animation settings may follow another machine; Animate and window appearance stay on this PC."
+msgstr "この画面で使用されます。共有されたアニメーション設定はほかのマシンに従うことがあります。アニメーションとウィンドウの外観はこの PC に残ります。"
+
+#: win_app/pages_win.py
+msgid "Modifier keys and Stays here belong to this PC's input. Pointer speed and scrolling belong to this screen when another machine drives it. Every machine keeps its own."
+msgstr "修飾キーと「ここに残す」は、この PC の入力に属します。ポインター速度とスクロールは、ほかのマシンがこの画面を操作するときのこの画面の設定です。各マシンがそれぞれ保持します。"
+
+#: win_app/pages_win.py
+msgid "Ready"
+msgstr "準備完了"
+
+#: win_app/pages_win.py
+msgid "Unavailable"
+msgstr "利用不可"
+
+#: win_app/pages_win.py
+msgid "top-left"
+msgstr "左上"
+
+#: win_app/pages_win.py
+msgid "top-right"
+msgstr "右上"
+
+#: win_app/pages_win.py
+msgid "bottom-left"
+msgstr "左下"
+
+#: win_app/pages_win.py
+msgid "bottom-right"
+msgstr "右下"
+
+#: win_app/pages_win.py
+msgid "This PC is always in the shortcut's cycle."
+msgstr "この PC は常にショートカットの巡回に含まれます。"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "to the right of this PC"
+msgstr "この PC の右側"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "to the left of this PC"
+msgstr "この PC の左側"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "above this PC"
+msgstr "この PC の上"
+
+#: win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "below this PC"
+msgstr "この PC の下"
+
+#: win_app/pages_win.py
+msgid "The machines paired with this PC, where input is right now, and the controls you reach for every day. Pair a machine here first."
+msgstr "この PC とペアリングされたマシン、現在入力がある場所、毎日使う操作です。まずここでマシンをペアリングしてください。"
+
+#: win_app/pages_win.py
+msgid "Choose how the pointer or a key moves input to each machine, and how hard the edge pushes back first."
+msgstr "ポインターまたはキーで各マシンへ入力を移す方法と、先に端がどれだけ押し返すかを選びます。"
+
+#: win_app/pages_win.py
+msgid "How this PC's Ctrl and Windows keys arrive on another machine, the keys and buttons that stay here, and how fast another machine's pointer moves here."
+msgstr "この PC の Ctrl キーと Windows キーがほかのマシンにどう届くか、ここに残すキーとボタン、ほかのマシンのポインターがここでどれだけ速く動くか。"
+
+#: win_app/pages_win.py
+msgid "How crossing looks on this PC: the light as you push toward another machine, and where the pointer lands."
+msgstr "この PC での切り替えの見た目: ほかのマシンへ押し込むときの光と、ポインターの着地点。"
+
+#: win_app/pages_win.py
+msgid "This PC's network access, address and listening port; hide addresses in this window and tray."
+msgstr "この PC のネットワークアクセス、アドレス、待ち受けポート。このウィンドウとトレイ内のアドレスを隠します。"
+
+#: win_app/pages_win.py
+msgid "Not paired yet, so no edge or shortcut moves input until you pair a machine above."
+msgstr "まだペアリングされていないため、上でマシンをペアリングするまで、端やショートカットでは入力が移動しません。"
+
+#: win_app/pages_win.py
+msgid "Above"
+msgstr "上"
+
+#: win_app/pages_win.py
+msgid "Below"
+msgstr "下"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{place} is not one of this PC's ways in, so this only shows how it would look. Turn it on under Crossing."
+msgstr "{place} はこの PC の入る経路に含まれていないため、ここでは見た目の例のみが表示されます。「切り替え」でオンにしてください。"
+
+#. {side} is the direction of the screen edge.
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{names} already cross from the {side} edge of this PC. The thirds you pick go to {name}; the rest stay where they are."
+msgstr "{names} はすでにこの PC の{side}の端から切り替わります。選んだ3分割は {name} に割り当てられ、残りはそのままです。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not learned yet: choose a side here or on {name}."
+msgstr "まだ学習されていません: ここまたは {name} で側を選んでください。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{key}, twice"
+msgstr "{key}、2回"
+
+#. Several ways to move input, offered as alternatives.
+#: win_app/pages_win.py
+#, python-brace-format
+msgctxt "ways list"
+msgid "{head} or {last}"
+msgstr "{head} または {last}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you {ways}."
+msgstr "{ways} と、入力は {name} に移ります。"
+
+#: win_app/pages_win.py
+msgid "The order follows the tiles from top to bottom, then left to right. This PC is always in the cycle."
+msgstr "順序はタイルの上から下、次に左から右の順です。この PC は常に巡回に含まれます。"
+
+#: win_app/pages_win.py
+msgid "Choose which machines join the cycle with the tick boxes on their tiles."
+msgstr "巡回に含めるマシンは、タイルのチェックボックスで選びます。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{first} {second} {third}"
+msgstr "{first} {second} {third}"
+
+#. {side} is the direction of the screen edge.
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{names} already crosses from the {side} edge of this PC. The thirds you pick go to {name}; the rest stay with {holder}."
+msgstr "{names} はすでにこの PC の{side}の端から切り替わります。選んだ3分割は {name} に割り当てられ、残りは {holder} のままです。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Waiting to hear from {name}. This PC cannot push into it until it has connected once."
+msgstr "{name} からの応答を待っています。一度接続されるまで、この PC からは押し込めません。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "This PC does not drive {name}, so edges and the shortcut do nothing."
+msgstr "この PC は {name} を操作しないため、端とショートカットは何もしません。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not connected to {name}, so edges and the shortcut do nothing yet. Check that it is switched on and lets this PC drive it."
+msgstr "{name} に接続されていないため、端とショートカットはまだ何もしません。電源が入っていて、この PC による操作を許可しているか確認してください。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{key}, held"
+msgstr "{key}、長押し"
+
+#. Two ways to move input, offered as alternatives.
+#: win_app/pages_win.py
+#, python-brace-format
+msgctxt "ways list"
+msgid "{first} or {last}"
+msgstr "{first} または {last}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Nothing moves input to {name} until this PC knows which side it is on."
+msgstr "この PC が {name} のある側を把握するまで、{name} に入力を移すものはありません。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Nothing moves input to {name}: choose at least one way below."
+msgstr "{name} に入力を移すものがありません。下から経路を1つ以上選んでください。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you {ways}. The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "{ways} と、入力は {name} に移ります。ショートカットは、ホームまたは最後に利用可能だったマシンに切り替えます。利用できない場合は、ほかの利用可能なマシンが入力を受け取れます。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {ways}"
+msgstr "{ways} を押し抜ける"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{action}."
+msgstr "{action}。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{shortcut}."
+msgstr "{shortcut}。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Not placed yet: {machines}"
+msgstr "未配置: {machines}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{name} is {position}"
+msgstr "{name} は{position}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{first} {second}"
+msgstr "{first} {second}"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you press {key} twice. Its edges and corner wait until this PC knows which side {name} is on."
+msgstr "{key} を2回押すと、入力は {name} に移ります。端と角は、この PC が {name} のある側を把握するまで待機します。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through the whole {edge} edge"
+msgstr "{edge}の端全体を押し抜ける"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {parts}"
+msgstr "{parts} を押し抜ける"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push diagonally into the {corner} corner"
+msgstr "{corner}の角へ斜めに押し込む"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "No edge or corner leads to {name} yet: choose one below. The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
+msgstr "{name} へ向かう端や角はまだありません。下から選んでください。ショートカットは、ホームまたは最後に利用可能だったマシンに切り替えます。利用できない場合は、ほかの利用可能なマシンが入力を受け取れます。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "No edge or corner leads to {name} yet: choose one below."
+msgstr "{name} へ向かう端や角はまだありません。下から選んでください。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "push through {ways} to reach {name}"
+msgstr "{name} へ向かうには {ways} を押し抜ける"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{shortcut}, or {action}."
+msgstr "{shortcut}、または{action}。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{machines}."
+msgstr "{machines}。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "{line}."
+msgstr "{line}。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "Input moves to {name} when you hold {key}. Its edges and corner wait until this PC knows which side {name} is on."
+msgstr "{key} を長押しすると、入力は {name} に移ります。端と角は、この PC が {name} のある側を把握するまで待機します。"
+
+#: win_app/pages_win.py
+#, python-brace-format
+msgid "press {key} twice"
+msgstr "{key} を2回押す"
+
+#: win_app/peers_view.py
+msgid "Driving this PC"
+msgstr "この PC を操作中"
+
+#: win_app/peers_view.py
+msgid "Locked"
+msgstr "ロック中"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name} is not in use on this PC."
+msgstr "{name} はこの PC では使用されていません。"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name}'s keyboard and pointer are on this PC. Push the pointer back through the edge it arrived by to send them home."
+msgstr "{name} のキーボードとポインターがこの PC にあります。戻すには、ポインターが入ってきた端から押し戻してください。"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "{name} is locked — unlock it at the Mac"
+msgstr "{name} はロックされています — Mac で解除してください"
+
+#: win_app/peers_view.py
+#, python-brace-format
+msgid "This PC's keyboard and pointer are on {name}. Do the same again to bring them home."
+msgstr "この PC のキーボードとポインターは {name} にあります。戻すには、同じ操作をもう一度行ってください。"
+
+#: win_app/portable_entry.py
+msgid "BackOS Portable needs its Beamer.portable marker and a writable folder beside the app. Move the whole folder to writable storage and try again."
+msgstr "BackOS Portable には、Beamer.portable マーカーと、アプリの隣の書き込み可能なフォルダが必要です。フォルダ全体を書き込み可能なストレージに移動して、もう一度お試しください。"
+
+#: win_app/portable_entry.py
+msgid "BackOS Portable"
+msgstr "BackOS Portable"
+
+#: win_app/screenshot_win.py
+msgid "Entire screen"
+msgstr "画面全体"
+
+#: win_app/screenshot_win.py
+msgid "Selection"
+msgstr "選択範囲"
+
+#: win_app/screenshot_win.py
+msgid "Reading text…"
+msgstr "テキストを読み取り中…"
+
+#: win_app/screenshot_win.py
+msgid "Pinned capture"
+msgstr "固定したキャプチャ"
+
+#: win_app/screenshot_win.py
+msgid "No text found"
+msgstr "テキストが見つかりません"
+
+#: win_app/screenshot_win.py
+msgid "Text could not be read"
+msgstr "テキストを読み取れませんでした"
+
+#: win_app/screenshot_win.py
+msgid "Save as…"
+msgstr "名前を付けて保存…"
+
+#: win_app/screenshot_win.py
+msgid "Save capture as"
+msgstr "キャプチャを保存"
+
+#: win_app/screenshot_win.py
+msgid "PNG image (*.png)"
+msgstr "PNG 画像 (*.png)"
+
+#: win_app/screenshot_win.py
+#, python-brace-format
+msgid "{colour} copied"
+msgstr "{colour} をコピーしました"
+
+#: win_app/sender.py
+msgid "Not connected"
+msgstr "未接続"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} does not accept input from this one"
+msgstr "{name} はこのマシンからの入力を受け付けません"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} sent the input back"
+msgstr "{name} が入力を返しました"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} would not take the input"
+msgstr "{name} が入力を受け取りませんでした"
+
+#: win_app/sender.py
+msgid "Cannot switch — on this desktop input goes to another machine only by pushing the pointer through an edge"
+msgstr "切り替えできません — このデスクトップでは、ポインターを端から押し抜けることでのみ、ほかのマシンに入力が移ります"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {name} could not be reached"
+msgstr "切り替えできません — {name} に到達できませんでした"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {name} could not be reached while this PC is being driven"
+msgstr "切り替えできません — この PC が操作されている間、{name} に到達できませんでした"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — {reason}"
+msgstr "切り替えできません — {reason}"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{other} took over {name}"
+msgstr "{other} が {name} を引き継ぎました"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "{name} returned the input"
+msgstr "{name} が入力を返しました"
+
+#: win_app/sender.py
+#, python-brace-format
+msgid "Cannot switch — the desktop did not let BackOS send input to {name}"
+msgstr "切り替えできません — デスクトップが BackOS による {name} への入力送信を許可しませんでした"
+
+#: win_app/widgets.py
+msgid "Response time: no fresh measurement"
+msgstr "応答時間: 新しい測定なし"
+
+#: win_app/widgets.py
+msgid "Response time: disconnected"
+msgstr "応答時間: 切断"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, {key}"
+msgstr "{name}、{key}"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, {choice}"
+msgstr "{name}、{choice}"
+
+#: win_app/widgets.py
+#, python-brace-format
+msgid "{name}, selected"
+msgstr "{name}、選択中"
+
+#: win_app/window_thumbs_win.py
+msgid "Window protected by Windows. Its content cannot be captured."
+msgstr "Windows によって保護されたウィンドウです。内容はキャプチャできません。"
+
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "すべてのMacとPCで、ひとつのキーボードとマウスを。"
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "ネットワーク外"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "最小化"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "最大化"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "設定の検索"
+
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "このPCとMacの間で、ひとつのキーボード、マウス、クリップボードを使えます。ポインタを画面の端に動かすと、もう一方のコンピュータに移動します。"
+
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "WindowsOSは「システム」のWindowsのモードに従います。"
+
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "Appの言語"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "両方のコンピュータの開いているウィンドウと最近のキャプチャ"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "開いているウィンドウと最近のキャプチャをひとつのグリッドに表示"
+
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "今すぐ試す"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "選択範囲を移動"
+
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "次の項目"
+
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "ウィンドウを前面に表示、またはキャプチャを開く"
+
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "クイックルック"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "キャプチャをコピー"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "キャプチャを_desligadoに移動"
+
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "ソース"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "このPCのウィンドウ"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Macのウィンドウ"
+
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "Macがウィンドウのリストを共有しているときのみ表示されます。サムネールにはMacの許可が必要です。"
+
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "全画面、ウィンドウ、選択範囲、テキストをキャプチャして、マークアップ"
+
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "注釈の色"
+
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "キャプチャ後"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "クリップボードにコピー"
+
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "マークアップバーを表示"
+
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "画面の端で切り替え"
+
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "ポインタを端の先へ押し出すと、もう一方のコンピュータに移動します"
+
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "CtrlとCmd"
+
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "Macでは、このPCのCtrlがCommandとして動作します"
+
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "両方のコンピュータをロック"
+
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "クリップボードを共有"
+
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "ファイル"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "一方のコンピュータでファイルをコピーして、もう一方にペースト"
+
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "すぐに変更が反映されます。再起動は不要です。"
+
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "通知領域"
+
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "通知領域にアイコンを表示"
+
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "サインイン時に開く"
+
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "状態"
+
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "暗号化"
+
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "ペアリングしたコンピュータ間でエンドツーエンド"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "最終確認 {time}"
+
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "ペアリングされたコンピュータはまだありません"
+
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "利用できません"
+
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "Windowsから(個人用設定 > 色)"
+
+#. tray menu entry that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "ウィンドウ…"
+
+#. button that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "ウィンドウを表示"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "概要"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "キャプチャ"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "切り替え"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "外観と言語"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "接続"
+
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "コピー"
+
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "_desligadoに移動"
+
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "Windowsによって保護されています"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "このPCに{n}件"
+
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "キャプチャはまだありません"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "Macに{n}件"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "オン"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "オフ"

@@ -216,7 +216,7 @@ class ProfilesPageTests(unittest.TestCase):
             self.window._reflect_ways()
         self.window._reflect_ways()
         self.assertTrue(self.window.profile_load_note.isVisible())
-        self.assertIn("older Beamer", self.window.profile_load_note.text())
+        self.assertIn("older BackOS", self.window.profile_load_note.text())
 
     def test_unreadable_settings_leave_a_safe_profile_snapshot(self):
         with patch.object(self.window, "_config", None), \

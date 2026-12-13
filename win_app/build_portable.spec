@@ -34,7 +34,7 @@ executable = EXE(
     analysis.scripts,
     [],
     exclude_binaries=True,
-    name="Beamer",
+    name="WindowsOS",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -8,7 +8,91 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Beamer-Status: draft, awaiting check\n"
 
-#: core/effects.py mac_app/pages.py win_app/pages_win.py
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Rectangle"
+msgstr "Rettangolo"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Ellipse"
+msgstr "Ellisse"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Line"
+msgstr "Linea"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Arrow"
+msgstr "Freccia"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pen"
+msgstr "Penna"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Pixelate"
+msgstr "Pixelizza"
+
+#: core/annotation.py mac_app/capture_mac.py mac_app/timeline_mac.py win_app/screenshot_win.py
+msgid "Text"
+msgstr "Testo"
+
+#: core/annotation.py mac_app/capture_mac.py
+msgid "Eyedropper"
+msgstr "Contagocce"
+
+#: core/annotation.py mac_app/annotate_mac.py win_app/nativo/settings_window.py
+msgid "Red"
+msgstr "Rosso"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Orange"
+msgstr "Arancione"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Yellow"
+msgstr "Giallo"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Green"
+msgstr "Verde"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Cyan"
+msgstr "Ciano"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Blue"
+msgstr "Blu"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Purple"
+msgstr "Viola"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Pink"
+msgstr "Rosa"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Black"
+msgstr "Nero"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py
+msgid "White"
+msgstr "Bianco"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thin"
+msgstr "Sottile"
+
+#: core/annotation.py core/effects.py mac_app/annotate_mac.py mac_app/pages.py
+msgid "Medium"
+msgstr "Medio"
+
+#: core/annotation.py mac_app/annotate_mac.py
+msgid "Thick"
+msgstr "Spesso"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "Light"
 msgstr "Luce"
 
@@ -23,10 +107,6 @@ msgstr "Vivaci"
 #: core/effects.py mac_app/pages.py
 msgid "Quiet"
 msgstr "Discreto"
-
-#: core/effects.py mac_app/pages.py
-msgid "Medium"
-msgstr "Medio"
 
 #: core/effects.py mac_app/pages.py
 msgid "Showpiece"
@@ -67,10 +147,6 @@ msgstr "Inchiostro"
 #: core/effects.py
 msgid "Warp"
 msgstr "Curvatura"
-
-#: core/effects.py
-msgid "White"
-msgstr "Bianco"
 
 #: core/effects.py
 msgid "Silver"
@@ -163,6 +239,20 @@ msgstr "Un quarto"
 #: core/effects.py mac_app/pages.py
 msgid "Same as crossing"
 msgstr "Come il passaggio"
+
+#: core/file_bridge.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Cancel transfer"
+msgstr "Annulla trasferimento"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% — {name}"
+msgstr "File: {percent}% — {name}"
+
+#: core/file_bridge.py
+#, python-brace-format
+msgid "Files: {percent}% ({count} transfers)"
+msgstr "File: {percent}% ({count} trasferimenti)"
 
 #: core/fx_folio.py
 msgid "Crease"
@@ -494,8 +584,8 @@ msgstr "{name} non è raggiungibile da questo computer. Controlla che entrambi p
 
 #: core/link.py
 #, python-brace-format
-msgid "{name} is reachable, but Beamer is not listening on this port."
-msgstr "{name} è raggiungibile, ma Beamer non è in ascolto su questa porta."
+msgid "{name} is reachable, but BackOS is not listening on this port."
+msgstr "{name} è raggiungibile, ma BackOS non è in ascolto su questa porta."
 
 #: core/link.py
 #, python-brace-format
@@ -513,8 +603,8 @@ msgstr "Questo collegamento è stato interrotto"
 
 #: core/link.py
 #, python-brace-format
-msgid "Update Beamer on {name} to 1.5.0; if it is up to date, pair the two again"
-msgstr "Aggiorna Beamer su {name} alla 1.5.0; se è già aggiornato, abbina di nuovo i due computer"
+msgid "Update BackOS on {name} to 1.5.0; if it is up to date, pair the two again"
+msgstr "Aggiorna BackOS su {name} alla 1.5.0; se è già aggiornato, abbina di nuovo i due computer"
 
 #: core/link.py
 #, python-brace-format
@@ -537,8 +627,8 @@ msgstr "L'invio a questo computer è stato disattivato"
 
 #: core/link.py
 #, python-brace-format
-msgid "A different Beamer answered at {host}"
-msgstr "Un altro Beamer ha risposto a {host}"
+msgid "A different BackOS answered at {host}"
+msgstr "Un altro BackOS ha risposto a {host}"
 
 #: core/link.py
 #, python-brace-format
@@ -552,8 +642,8 @@ msgstr "{name} ha smesso di accettare dati"
 
 #: core/link.py
 #, python-brace-format
-msgid "{name} did not answer as a Beamer: it is probably running one from before version 4"
-msgstr "{name} non ha risposto come Beamer: probabilmente usa una versione precedente alla 4"
+msgid "{name} did not answer as a BackOS: it is probably running one from before version 4"
+msgstr "{name} non ha risposto come BackOS: probabilmente usa una versione precedente alla 4"
 
 #: core/link.py
 #, python-brace-format
@@ -562,18 +652,18 @@ msgstr "Impossibile autenticare {name}: qualcosa lungo il percorso ha alterato i
 
 #: core/link.py
 #, python-brace-format
-msgid "{name} did not answer like Beamer: {error}"
-msgstr "{name} non ha risposto come Beamer: {error}"
+msgid "{name} did not answer like BackOS: {error}"
+msgstr "{name} non ha risposto come BackOS: {error}"
 
 #: core/link.py core/receiver.py
 #, python-brace-format
-msgid "{name} runs a newer Beamer: update Beamer on this machine"
-msgstr "{name} usa un Beamer più recente: aggiorna Beamer su questo computer"
+msgid "{name} runs a newer BackOS: update BackOS on this machine"
+msgstr "{name} usa un BackOS più recente: aggiorna BackOS su questo computer"
 
 #: core/link.py
 #, python-brace-format
-msgid "{name} could not read what this machine sent first; Beamer on the two machines may differ"
-msgstr "{name} non è riuscito a leggere il primo messaggio di questo computer; le versioni di Beamer sui due computer potrebbero essere diverse"
+msgid "{name} could not read what this machine sent first; BackOS on the two machines may differ"
+msgstr "{name} non è riuscito a leggere il primo messaggio di questo computer; le versioni di BackOS sui due computer potrebbero essere diverse"
 
 #: core/link.py
 #, python-brace-format
@@ -605,13 +695,13 @@ msgstr "{name} ha smesso di rispondere"
 
 #: core/link.py
 #, python-brace-format
-msgid "{name} did not answer as a Beamer"
-msgstr "{name} non ha risposto come Beamer"
+msgid "{name} did not answer as a BackOS"
+msgstr "{name} non ha risposto come BackOS"
 
 #: core/link.py core/receiver.py
 #, python-brace-format
-msgid "Update Beamer on {name}: it is older than this one"
-msgstr "Aggiorna Beamer su {name}: è più vecchio di questo"
+msgid "Update BackOS on {name}: it is older than this one"
+msgstr "Aggiorna BackOS su {name}: è più vecchio di questo"
 
 #: core/link.py
 #, python-brace-format
@@ -623,13 +713,23 @@ msgstr "{name} ha questo abbinamento sotto un altro computer: usa Riabbina in Pa
 msgid "{name} no longer has this pairing: use Re-pair on Overview"
 msgstr "{name} non ha più questo abbinamento: usa Riabbina in Panoramica"
 
+#: core/pairing.py
+#, python-brace-format
+msgid "The official Beamer is already using port {port}; close it (its tray icon → Quit)"
+msgstr "Il Beamer ufficiale usa già la porta {port}: chiudilo (la sua icona nell'area di notifica → Esci)"
+
+#: core/pairing.py
+#, python-brace-format
+msgid "{program} is already using port {port}"
+msgstr "{program} usa già la porta {port}"
+
 #: core/peerlist.py
 msgid "This pairing needs to be set up again."
 msgstr "Questo abbinamento va configurato di nuovo."
 
 #: core/peerlist.py
-msgid "Pairing finished, but Beamer could not save it on this machine. Try again in a moment."
-msgstr "Abbinamento completato, ma Beamer non è riuscito a salvarlo su questo computer. Riprova tra un momento."
+msgid "Pairing finished, but BackOS could not save it on this machine. Try again in a moment."
+msgstr "Abbinamento completato, ma BackOS non è riuscito a salvarlo su questo computer. Riprova tra un momento."
 
 #: core/peerlist.py
 msgid "Another pairing is still finishing. Try again in a moment."
@@ -640,8 +740,8 @@ msgid "A wrong code was tried, so this code was cancelled. Show a new one to try
 msgstr "È stato provato un codice errato, quindi questo codice è stato annullato. Mostrane uno nuovo per riprovare."
 
 #: core/peerlist.py
-msgid "A machine on an older Beamer tried to pair. Update Beamer on it to 1.5.0, then show a new code."
-msgstr "Un computer con una versione precedente di Beamer ha provato ad abbinarsi. Aggiorna Beamer su quel computer alla 1.5.0, poi mostra un nuovo codice."
+msgid "A machine on an older BackOS tried to pair. Update BackOS on it to 1.5.0, then show a new code."
+msgstr "Un computer con una versione precedente di BackOS ha provato ad abbinarsi. Aggiorna BackOS su quel computer alla 1.5.0, poi mostra un nuovo codice."
 
 #: core/peerlist.py
 msgid "The code expired. Show a new one."
@@ -652,8 +752,8 @@ msgid "That machine may already be paired here, or the code was wrong. Show a ne
 msgstr "Quel computer potrebbe essere già abbinato qui, oppure il codice era errato. Mostra un nuovo codice per riprovare."
 
 #: core/peerlist.py
-msgid "Beamer could not save the pairing on this machine, so it did not complete. Show a new code to try again."
-msgstr "Beamer non è riuscito a salvare l'abbinamento su questo computer, quindi non è stato completato. Mostra un nuovo codice per riprovare."
+msgid "BackOS could not save the pairing on this machine, so it did not complete. Show a new code to try again."
+msgstr "BackOS non è riuscito a salvare l'abbinamento su questo computer, quindi non è stato completato. Mostra un nuovo codice per riprovare."
 
 #: core/peerlist.py
 msgid "That is this machine, not another one."
@@ -683,8 +783,8 @@ msgstr "{name} è già abbinato a questo computer. Rimuovilo prima dall'elenco p
 
 #: core/peerlist.py
 #, python-brace-format
-msgid "{name} is not showing a code. Show one in Beamer on it, then try again."
-msgstr "{name} non sta mostrando un codice. Mostrane uno in Beamer su quel computer, poi riprova."
+msgid "{name} is not showing a code. Show one in BackOS on it, then try again."
+msgstr "{name} non sta mostrando un codice. Mostrane uno in BackOS su quel computer, poi riprova."
 
 #: core/peerlist.py
 #, python-brace-format
@@ -693,8 +793,8 @@ msgstr "Quel codice non è stato accettato e {name} lo ha annullato. Mostrane un
 
 #: core/peerlist.py
 #, python-brace-format
-msgid "{name} runs an older Beamer. Update Beamer on it to 1.5.0, then pair again."
-msgstr "{name} usa una versione precedente di Beamer. Aggiornalo alla 1.5.0, poi abbinalo di nuovo."
+msgid "{name} runs an older BackOS. Update BackOS on it to 1.5.0, then pair again."
+msgstr "{name} usa una versione precedente di BackOS. Aggiornalo alla 1.5.0, poi abbinalo di nuovo."
 
 #: core/peerlist.py
 #, python-brace-format
@@ -703,8 +803,8 @@ msgstr "{name} non ha risposto. Controlla che i due computer siano sulla stessa 
 
 #: core/peerlist.py
 #, python-brace-format
-msgid "Either this machine or {name} already has {n} machines paired, the most Beamer keeps. Remove one, then try again."
-msgstr "Questo computer o {name} ha già {n} computer abbinati, il massimo che Beamer gestisce. Rimuovine uno, poi riprova."
+msgid "Either this machine or {name} already has {n} machines paired, the most BackOS keeps. Remove one, then try again."
+msgstr "Questo computer o {name} ha già {n} computer abbinati, il massimo che BackOS gestisce. Rimuovine uno, poi riprova."
 
 #: core/peerlist.py
 #, python-brace-format
@@ -723,8 +823,8 @@ msgstr "{name} è già abbinato qui. Rimuovilo prima dall'elenco per abbinarlo d
 
 #: core/peerlist.py
 #, python-brace-format
-msgid "This machine already has {n} machines paired, the most Beamer keeps. Remove one, then show a new code."
-msgstr "Questo computer ha già {n} computer abbinati, il massimo che Beamer gestisce. Rimuovine uno, poi mostra un nuovo codice."
+msgid "This machine already has {n} machines paired, the most BackOS keeps. Remove one, then show a new code."
+msgstr "Questo computer ha già {n} computer abbinati, il massimo che BackOS gestisce. Rimuovine uno, poi mostra un nuovo codice."
 
 #: core/peerlist.py
 #, python-brace-format
@@ -778,8 +878,8 @@ msgid "Desk"
 msgstr "Scrivania"
 
 #: core/profiles.py
-msgid "An older Beamer. Its ways are set on it; update it to set them here. Read only"
-msgstr "Una versione precedente di Beamer. Le sue vie si impostano lì; aggiornala per impostarle da qui. Sola lettura"
+msgid "An older BackOS. Its ways are set on it; update it to set them here. Read only"
+msgstr "Una versione precedente di BackOS. Le sue vie si impostano lì; aggiornala per impostarle da qui. Sola lettura"
 
 #: core/profiles.py
 msgid "Offline. It takes these when it next connects"
@@ -859,9 +959,19 @@ msgstr "Ascolto non riuscito: {error}"
 msgid "Another program is using port {port} — change the port on the Connection page"
 msgstr "Un altro programma usa la porta {port}: cambia la porta nella pagina Connessione"
 
+#: core/receiver.py
+#, python-brace-format
+msgid "The official Beamer is using port {port} — close it (its tray icon → Quit) or change the port on the Connection page"
+msgstr "Il Beamer ufficiale usa la porta {port}: chiudilo (la sua icona nell'area di notifica → Esci) o cambia la porta nella pagina Connessione"
+
+#: core/receiver.py
+#, python-brace-format
+msgid "{program} is using port {port} — change the port on the Connection page"
+msgstr "{program} usa la porta {port}: cambia la porta nella pagina Connessione"
+
 #: core/settings_sync.py
-msgid "Design not available yet: connect to this machine with Beamer 1.5.0 beta.6 or later."
-msgstr "Aspetto non ancora disponibile: collegati a questo computer con Beamer 1.5.0 beta.6 o successivo."
+msgid "Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later."
+msgstr "Aspetto non ancora disponibile: collegati a questo computer con BackOS 1.5.0 beta.6 o successivo."
 
 #: core/settings_sync.py
 msgid "Needs beta.6 or later"
@@ -883,7 +993,7 @@ msgstr "Passaggio"
 msgid "Design"
 msgstr "Aspetto"
 
-#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: core/settings_sync.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Shortcut"
 msgstr "Scorciatoia"
 
@@ -900,8 +1010,8 @@ msgid "drag protection"
 msgstr "protezione durante il trascinamento"
 
 #: core/settings_sync.py
-msgid "Connected machines with compatible Beamer versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine."
-msgstr "I computer connessi con versioni compatibili di Beamer si aggiornano subito; gli altri si allineano quando si riconnettono. Zone, lati, tasti di salto, blocco a schermo intero, attivazione dell'animazione e aspetto della finestra restano su ciascun computer."
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine."
+msgstr "I computer connessi con versioni compatibili di BackOS si aggiornano subito; gli altri si allineano quando si riconnettono. Zone, lati, tasti di salto, blocco a schermo intero, attivazione dell'animazione e aspetto della finestra restano su ciascun computer."
 
 #: core/settings_sync.py
 msgid "Off: each machine keeps its current values."
@@ -920,8 +1030,8 @@ msgid "compatible paired machines"
 msgstr "i computer abbinati compatibili"
 
 #: core/settings_sync.py
-msgid "Connected machines with compatible Beamer versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac."
-msgstr "I computer connessi con versioni compatibili di Beamer si aggiornano subito; gli altri si allineano quando si riconnettono. Zone, lati, tasti di salto, blocco a schermo intero, attivazione dell'animazione e aspetto della finestra restano su ciascun computer. I controlli del notch e del trackpad restano su questo Mac."
+msgid "Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac."
+msgstr "I computer connessi con versioni compatibili di BackOS si aggiornano subito; gli altri si allineano quando si riconnettono. Zone, lati, tasti di salto, blocco a schermo intero, attivazione dell'animazione e aspetto della finestra restano su ciascun computer. I controlli del notch e del trackpad restano su questo Mac."
 
 #: core/settings_sync.py
 #, python-brace-format
@@ -948,8 +1058,8 @@ msgstr "Condivide resistenza, protezione durante il trascinamento, Scorciatoia e
 
 #: core/settings_sync.py
 #, python-brace-format
-msgid "{name}'s Beamer is too old to keep settings in step. Update it to turn this on."
-msgstr "Il Beamer di {name} è troppo vecchio per tenere le impostazioni allineate. Aggiornalo per attivare questa opzione."
+msgid "{name}'s BackOS is too old to keep settings in step. Update it to turn this on."
+msgstr "Il BackOS di {name} è troppo vecchio per tenere le impostazioni allineate. Aggiornalo per attivare questa opzione."
 
 #: core/settings_sync.py
 #, python-brace-format
@@ -1253,6 +1363,10 @@ msgstr "l'angolo {corner}"
 msgid "the {edge} edge"
 msgstr "il bordo {edge}"
 
+#: mac_app/annotate_mac.py
+msgid "Pinned capture: drag to move, double-click or Esc to close"
+msgstr "Cattura fissata: trascina per spostarla; doppio clic o Esc per chiudere"
+
 #: mac_app/bridge.py
 #, python-brace-format
 msgid "{name} does not accept input from this Mac"
@@ -1291,8 +1405,8 @@ msgid "the other machine"
 msgstr "l'altro computer"
 
 #: mac_app/bridge.py win_app/kvm_bridge_win.py
-msgid "Beamer"
-msgstr "Beamer"
+msgid "BackOS"
+msgstr "BackOS"
 
 #: mac_app/bridge.py
 msgid "Input returned to this Mac"
@@ -1328,6 +1442,236 @@ msgstr "Un altro computer ha preso il controllo di {name}"
 #, python-brace-format
 msgid "{name} could not be reached"
 msgstr "Impossibile raggiungere {name}"
+
+#: mac_app/capture_mac.py
+msgid "Don't translate"
+msgstr "Non tradurre"
+
+#: mac_app/capture_mac.py
+msgid "Portuguese"
+msgstr "Portoghese"
+
+#: mac_app/capture_mac.py
+msgid "English"
+msgstr "Inglese"
+
+#: mac_app/capture_mac.py
+msgid "Spanish"
+msgstr "Spagnolo"
+
+#: mac_app/capture_mac.py
+msgid "Capture the screen"
+msgstr "Cattura lo schermo"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Close"
+msgstr "Chiudi"
+
+#: mac_app/capture_mac.py
+msgid "Close without capturing (Esc)"
+msgstr "Chiudi senza catturare (Esc)"
+
+#: mac_app/capture_mac.py
+msgid "Whole screen"
+msgstr "Schermo intero"
+
+#: mac_app/capture_mac.py
+msgid "Click to capture the whole screen"
+msgstr "Fai clic per catturare lo schermo intero"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Window"
+msgstr "Finestra"
+
+#: mac_app/capture_mac.py
+msgid "Click a window to capture it"
+msgstr "Fai clic su una finestra per catturarla"
+
+#: mac_app/capture_mac.py
+msgid "Area"
+msgstr "Area"
+
+#: mac_app/capture_mac.py
+msgid "Drag to select an area"
+msgstr "Trascina per selezionare un'area"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Read text"
+msgstr "Leggi testo"
+
+#: mac_app/capture_mac.py
+msgid "Select an area to copy its text"
+msgstr "Seleziona un'area per copiarne il testo"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Options"
+msgstr "Opzioni"
+
+#: mac_app/capture_mac.py
+msgid "Save, pin or read the selection"
+msgstr "Salva, fissa o leggi la selezione"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/settings_window.py
+msgid "Capture"
+msgstr "Cattura"
+
+#: mac_app/capture_mac.py
+msgid "Capture the selection, or the whole screen"
+msgstr "Cattura la selezione o lo schermo intero"
+
+#: mac_app/capture_mac.py
+msgid "Draw a rectangle (Shift: a square)"
+msgstr "Disegna un rettangolo (Maiusc: un quadrato)"
+
+#: mac_app/capture_mac.py
+msgid "Draw an ellipse (Shift: a circle)"
+msgstr "Disegna un'ellisse (Maiusc: un cerchio)"
+
+#: mac_app/capture_mac.py
+msgid "Draw a line (Shift: at 45°)"
+msgstr "Disegna una linea (Maiusc: a 45°)"
+
+#: mac_app/capture_mac.py
+msgid "Draw an arrow (Shift: at 45°)"
+msgstr "Disegna una freccia (Maiusc: a 45°)"
+
+#: mac_app/capture_mac.py
+msgid "Draw freehand"
+msgstr "Disegna a mano libera"
+
+#: mac_app/capture_mac.py
+msgid "Hide an area behind blocks"
+msgstr "Nascondi un'area sotto dei blocchi"
+
+#: mac_app/capture_mac.py
+msgid "Click where the text goes, type, then Enter"
+msgstr "Fai clic dove va il testo, scrivi e premi Invio"
+
+#: mac_app/capture_mac.py
+msgid "Click a pixel to copy its colour as #RRGGBB"
+msgstr "Fai clic su un pixel per copiarne il colore come #RRGGBB"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Undo"
+msgstr "Annulla"
+
+#: mac_app/capture_mac.py
+msgid "Undo the last drawing (Cmd+Z)"
+msgstr "Annulla l'ultimo disegno (Cmd+Z)"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text in the selection"
+msgstr "Copia il testo della selezione"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py
+msgid "Pin"
+msgstr "Fissa"
+
+#: mac_app/capture_mac.py
+msgid "Keep the capture floating on the screen"
+msgstr "Tieni la cattura sospesa sullo schermo"
+
+# New in 1.5.5: awaiting Lorenzo's check
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Save"
+msgstr "Salva"
+
+#: mac_app/capture_mac.py
+msgid "Save to the Desktop (Cmd+S)"
+msgstr "Salva sulla Scrivania (Cmd+S)"
+
+#: mac_app/capture_mac.py win_app/screenshot_win.py win_app/nativo/dialogs.py
+msgid "OK"
+msgstr "OK"
+
+#: mac_app/capture_mac.py
+msgid "Already on the clipboard: close (Enter)"
+msgstr "Già negli appunti: chiudi (Invio)"
+
+#: mac_app/capture_mac.py
+msgid "Text in the capture"
+msgstr "Testo della cattura"
+
+#: mac_app/capture_mac.py
+msgid "Translate to"
+msgstr "Traduci in"
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/screenshot_win.py
+msgid "Copy"
+msgstr "Copia"
+
+#: mac_app/capture_mac.py
+msgid "Copy the text and close (⌘↩)"
+msgstr "Copia il testo e chiudi (⌘↩)"
+
+#: mac_app/capture_mac.py
+msgid "Reading the text…"
+msgstr "Lettura del testo…"
+
+#: mac_app/capture_mac.py
+msgid "Screen capture"
+msgstr "Cattura schermo"
+
+#: mac_app/capture_mac.py
+msgid "Allow BackOS in Screen & System Audio Recording, then capture again."
+msgstr "Consenti BackOS in Registrazione schermo e audio di sistema, poi cattura di nuovo."
+
+#: mac_app/capture_mac.py
+msgid "Translating…"
+msgstr "Traduzione in corso…"
+
+#: mac_app/capture_mac.py
+msgid "Could not read text from the selection."
+msgstr "Impossibile leggere il testo della selezione."
+
+#: mac_app/capture_mac.py
+msgid "No text found in the selection."
+msgstr "Nessun testo trovato nella selezione."
+
+#: mac_app/capture_mac.py
+msgid "Colour copied"
+msgstr "Colore copiato"
+
+#: mac_app/capture_mac.py
+msgid "Saved to the Desktop."
+msgstr "Salvato sulla Scrivania."
+
+#: mac_app/capture_mac.py
+msgid "Translation needs macOS 26 or later."
+msgstr "La traduzione richiede macOS 26 o successivo."
+
+#: mac_app/capture_mac.py
+msgid "Could not translate the text."
+msgstr "Impossibile tradurre il testo."
+
+#: mac_app/capture_mac.py mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/screenshot_win.py
+msgid "Colour"
+msgstr "Colore"
+
+#: mac_app/capture_mac.py
+msgid "Copied to the clipboard."
+msgstr "Copiato negli appunti."
+
+#: mac_app/capture_mac.py
+msgid "The text is already in this language; copied."
+msgstr "Il testo è già in questa lingua; copiato."
+
+#: mac_app/capture_mac.py
+msgid "This pair is not downloaded: System Settings > General > Language & Region > Translation Languages."
+msgstr "Questa coppia non è scaricata: Impostazioni di Sistema > Generali > Lingua e regione > Lingue di traduzione."
+
+#: mac_app/capture_mac.py
+msgid "Apple does not translate between these languages."
+msgstr "Apple non traduce tra queste lingue."
+
+#: mac_app/capture_mac.py
+msgid "Could not tell which language the text is in."
+msgstr "Impossibile capire in che lingua è il testo."
+
+#: mac_app/capture_mac.py
+#, python-brace-format
+msgid "Translated from {language} and copied."
+msgstr "Tradotto da {language} e copiato."
 
 #: mac_app/diagram.py
 msgid "right of"
@@ -1377,7 +1721,7 @@ msgstr "Nel ciclo della scorciatoia"
 msgid "Other machine"
 msgstr "Altro computer"
 
-#: mac_app/diagram.py mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+#: mac_app/diagram.py mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py
 msgid "This Mac"
 msgstr "Questo Mac"
 
@@ -1504,8 +1848,8 @@ msgstr "{platform} · {status}"
 
 #: mac_app/diagram.py mac_app/ledger.py
 #, python-brace-format
-msgid "Beamer {version} · only sees which side"
-msgstr "Beamer {version} · vede solo il lato"
+msgid "BackOS {version} · only sees which side"
+msgstr "BackOS {version} · vede solo il lato"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/diagram.py
@@ -1548,41 +1892,33 @@ msgstr "Input bloccato su questo Mac; il passaggio è disattivato"
 msgid "Input on another machine"
 msgstr "Input su un altro computer"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "About Beamer"
-msgstr "Informazioni su Beamer"
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "Informazioni su BackOS"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Hide Beamer"
-msgstr "Nascondi Beamer"
+msgid "Hide BackOS"
+msgstr "Nascondi BackOS"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Hide Others"
 msgstr "Nascondi altre"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Quit Beamer"
-msgstr "Esci da Beamer"
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "Esci da BackOS"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Edit"
 msgstr "Modifica"
 
-#: mac_app/kvm_bridge_app.py
-msgid "Undo"
-msgstr "Annulla"
-
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py win_app/screenshot_win.py
 msgid "Redo"
 msgstr "Ripeti"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Cut"
 msgstr "Taglia"
-
-#: mac_app/kvm_bridge_app.py
-msgid "Copy"
-msgstr "Copia"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Paste"
@@ -1597,16 +1933,12 @@ msgid "View"
 msgstr "Vista"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Window"
-msgstr "Finestra"
-
-#: mac_app/kvm_bridge_app.py
-msgid "Close"
-msgstr "Chiudi"
-
-#: mac_app/kvm_bridge_app.py
 msgid "Minimise"
 msgstr "Contrai"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Open BackOS's website, kalkmancode.co.uk/beamer"
+msgstr "Apri il sito di BackOS, kalkmancode.co.uk/beamer"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py
@@ -1617,6 +1949,16 @@ msgstr "Scorciatoia: {style} {key} ·"
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Idle"
 msgstr "Inattivo"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Search"
+msgstr "Cerca"
+
+#. {name} is a settings page name.
+#: mac_app/kvm_bridge_app.py mac_app/widgets.py
+#, python-brace-format
+msgid "{name}, needs attention"
+msgstr "{name}, richiede attenzione"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Get update"
@@ -1630,9 +1972,29 @@ msgstr "Novità"
 msgid "Dismiss"
 msgstr "Ignora"
 
-#: mac_app/kvm_bridge_app.py mac_app/machines.py mac_app/machines_panel.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py
+#: mac_app/kvm_bridge_app.py mac_app/machines.py mac_app/machines_panel.py mac_app/nativo_mac.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py win_app/nativo/timeline_view.py
 msgid "Mac"
 msgstr "Mac"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Quit BackOS and start it again."
+msgstr "Esci da BackOS e aprilo di nuovo."
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Rename this Mac"
+msgstr "Rinomina questo Mac"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Rename"
+msgstr "Rinomina"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Cancel"
+msgstr "Annulla"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py
+msgid "Name for this Mac"
+msgstr "Nome di questo Mac"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Everything"
@@ -1643,16 +2005,16 @@ msgid "Shares every group and can replace local values on this machine."
 msgstr "Condivide ogni gruppo e può sostituire i valori locali su questo computer."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Older Beamer versions share known Crossing and Design settings without group choices."
-msgstr "Le versioni precedenti di Beamer condividono le impostazioni note di Passaggio e Aspetto senza scegliere i gruppi."
+msgid "Older BackOS versions share known Crossing and Design settings without group choices."
+msgstr "Le versioni precedenti di BackOS condividono le impostazioni note di Passaggio e Aspetto senza scegliere i gruppi."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Revert"
 msgstr "Ripristina"
 
-#: mac_app/kvm_bridge_app.py
-msgid "Start Beamer when you log in"
-msgstr "Apri Beamer al login"
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Start BackOS when you log in"
+msgstr "Apri BackOS al login"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Open Login Items settings"
@@ -1698,7 +2060,7 @@ msgstr "Computer"
 msgid "Send input"
 msgstr "Invia input"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
 msgid "Pause crossing"
 msgstr "Sospendi il passaggio"
 
@@ -1717,6 +2079,34 @@ msgstr "L'impostazione di questo schermo vale per ogni puntatore che vi si trova
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Hide the pointer on the machine not in use"
 msgstr "Nascondi il puntatore sul computer non in uso"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Screen capture shortcut (Cmd+Shift+2)"
+msgstr "Scorciatoia di cattura schermo (Cmd+Shift+2)"
+
+#: mac_app/kvm_bridge_app.py
+msgid "The PC's Alt+Tab opens this Mac's window switcher"
+msgstr "L'Alt+Tab del PC apre il selettore di finestre di questo Mac"
+
+#: mac_app/kvm_bridge_app.py
+msgid "This Mac's Option+Tab opens it too (needs the switch above)"
+msgstr "Lo apre anche l'Option+Tab di questo Mac (serve l'interruttore sopra)"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Copied files cross with the clipboard"
+msgstr "I file copiati passano con gli appunti"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Keep clipboard history"
+msgstr "Conserva la cronologia degli appunti"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Lock the other machines when this one locks"
+msgstr "Blocca le altre macchine quando questa si blocca"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Keep this Mac awake while another machine drives it"
+msgstr "Mantieni questo Mac attivo mentre un'altra macchina lo controlla"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
@@ -1746,7 +2136,7 @@ msgstr "Opzione-clic su uno schermo per dividerlo o raggrupparlo · trascina per
 msgid "Switching moves every machine to this profile's places and ways."
 msgstr "Passare a questo profilo applica a tutti i computer le sue posizioni e vie."
 
-#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/machines_win.py
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py mac_app/nativo_mac.py win_app/machines_win.py
 msgid "Machines"
 msgstr "Computer"
 
@@ -1788,10 +2178,6 @@ msgstr "Elimina…"
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Profile name"
 msgstr "Nome del profilo"
-
-#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py
-msgid "Cancel"
-msgstr "Annulla"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
@@ -1873,39 +2259,39 @@ msgstr "Tasti modificatori"
 msgid "Hide addresses"
 msgstr "Nascondi indirizzi"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Beamer changes language when it next opens."
-msgstr "Beamer cambierà lingua alla prossima apertura."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "BackOS changes language when it next opens."
+msgstr "BackOS cambierà lingua alla prossima apertura."
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Relaunch Beamer"
-msgstr "Riavvia Beamer"
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
+msgid "Relaunch BackOS"
+msgstr "Riavvia BackOS"
 
 #: mac_app/kvm_bridge_app.py
 msgid "First paired machine's port"
 msgstr "Porta del primo computer abbinato"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Accessibility"
 msgstr "Accessibilità"
 
-#: mac_app/kvm_bridge_app.py
-msgid "Lets Beamer move this Mac's pointer and type on it when another machine drives."
-msgstr "Consente a Beamer di muovere il puntatore di questo Mac e di scrivere quando lo controlla un altro computer."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS move this Mac's pointer and type on it when another machine drives."
+msgstr "Consente a BackOS di muovere il puntatore di questo Mac e di scrivere quando lo controlla un altro computer."
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Input Monitoring"
 msgstr "Monitoraggio input"
 
-#: mac_app/kvm_bridge_app.py
-msgid "Lets Beamer read this keyboard and trackpad, to send them to another machine."
-msgstr "Consente a Beamer di leggere questa tastiera e questo trackpad, per inviarli a un altro computer."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Lets BackOS read this keyboard and trackpad, to send them to another machine."
+msgstr "Consente a BackOS di leggere questa tastiera e questo trackpad, per inviarli a un altro computer."
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Required"
 msgstr "Obbligatorio"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Grant"
 msgstr "Concedi"
 
@@ -1925,6 +2311,10 @@ msgstr "Questo Mac controlla gli altri computer"
 msgid "Other machines drive this Mac"
 msgstr "Gli altri computer controllano questo Mac"
 
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clipboard history"
+msgstr "Cronologia degli appunti"
+
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Profile"
@@ -1935,17 +2325,30 @@ msgid "Configuration reloaded"
 msgstr "Configurazione ricaricata"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Beamer is using the config on disk."
-msgstr "Beamer usa la configurazione salvata sul disco."
+msgid "BackOS is using the config on disk."
+msgstr "BackOS usa la configurazione salvata sul disco."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Open Beamer's website, kalkmancode.co.uk/beamer"
-msgstr "Apri il sito di Beamer, kalkmancode.co.uk/beamer"
+#, python-brace-format
+msgid ""
+"BackOS {version}\n"
+"BackOS's website"
+msgstr ""
+"BackOS {version}\n"
+"Sito di BackOS"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Click a machine on the map to set its ways. The ledger says how it reaches each other machine."
 msgstr "Fai clic su un computer sulla mappa per impostarne le vie. L'elenco indica come raggiunge ogni altro computer."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Back"
+msgstr "Indietro"
+
+#: mac_app/kvm_bridge_app.py
+msgid "Forward"
+msgstr "Avanti"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Off: the trackpad stays still while you push."
@@ -1979,7 +2382,7 @@ msgstr "Impostazioni"
 msgid "Same on all machines"
 msgstr "Uguale su tutti i computer"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "At login"
 msgstr "Al login"
 
@@ -1996,8 +2399,8 @@ msgid "Checking for updates…"
 msgstr "Ricerca aggiornamenti…"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Beamer is up to date."
-msgstr "Beamer è aggiornato."
+msgid "BackOS is up to date."
+msgstr "BackOS è aggiornato."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Update available."
@@ -2015,7 +2418,7 @@ msgstr "Segui l'aspetto di"
 msgid "None"
 msgstr "Nessuno"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Appearance"
 msgstr "Aspetto della finestra"
 
@@ -2048,14 +2451,10 @@ msgstr "Tastiera e puntatore"
 msgid "New profile…"
 msgstr "Nuovo profilo…"
 
-#: mac_app/kvm_bridge_app.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py win_app/machines_win.py
-msgid "Rename"
-msgstr "Rinomina"
-
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "This machine kept the ways set while it ran an older Beamer."
-msgstr "Questo computer ha mantenuto le vie impostate quando usava una versione precedente di Beamer."
+msgid "This machine kept the ways set while it ran an older BackOS."
+msgstr "Questo computer ha mantenuto le vie impostate quando usava una versione precedente di BackOS."
 
 #: mac_app/kvm_bridge_app.py
 msgid "●  Crosses"
@@ -2095,11 +2494,6 @@ msgid "New profile"
 msgstr "Nuovo profilo"
 
 # New in 1.5.5: awaiting Lorenzo's check
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Save"
-msgstr "Salva"
-
-# New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py
 msgid "Add"
 msgstr "Aggiungi"
@@ -2115,13 +2509,13 @@ msgstr "Fai clic su un computer per impostarne le vie · Usa Tab e Invio per sce
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/pages_win.py
-msgid "Before Beamer 1.5.5"
-msgstr "Prima di Beamer 1.5.5"
+msgid "Before BackOS 1.5.5"
+msgstr "Prima di BackOS 1.5.5"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/pages_win.py
-msgid "From an older Beamer"
-msgstr "Da una versione precedente di Beamer"
+msgid "From an older BackOS"
+msgstr "Da una versione precedente di BackOS"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/pages_win.py
@@ -2156,8 +2550,8 @@ msgid "Remove"
 msgstr "Rimuovi"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "That key is the shortcut; it always stays with Beamer."
-msgstr "Quel tasto è la scorciatoia; resta sempre a Beamer."
+msgid "That key is the shortcut; it always stays with BackOS."
+msgstr "Quel tasto è la scorciatoia; resta sempre a BackOS."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "On screen"
@@ -2182,10 +2576,6 @@ msgstr "Mostra su"
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Frame rate"
 msgstr "Frequenza fotogrammi"
-
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
-msgid "Colour"
-msgstr "Colore"
 
 #: mac_app/kvm_bridge_app.py
 msgid "Trackpad"
@@ -2215,10 +2605,6 @@ msgid "Saved. Changes apply as you make them."
 msgstr "Salvato. Le modifiche si applicano subito."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Quit Beamer and start it again."
-msgstr "Esci da Beamer e aprilo di nuovo."
-
-#: mac_app/kvm_bridge_app.py
 msgid "Grant both Mac permissions first."
 msgstr "Concedi prima entrambi i permessi del Mac."
 
@@ -2227,13 +2613,13 @@ msgstr "Concedi prima entrambi i permessi del Mac."
 msgid "Current chain: {route}"
 msgstr "Catena attuale: {route}"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Granted"
 msgstr "Concesso"
 
-#: mac_app/kvm_bridge_app.py
-msgid "Both granted. Relaunch Beamer so macOS passes it the keyboard."
-msgstr "Entrambi concessi. Riavvia Beamer perché macOS gli passi la tastiera."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "Both granted. Relaunch BackOS so macOS passes it the keyboard."
+msgstr "Entrambi concessi. Riavvia BackOS perché macOS gli passi la tastiera."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Resume crossing"
@@ -2252,8 +2638,12 @@ msgid "Read from the network the first time this Mac connects; nothing to type."
 msgstr "Viene letto dalla rete la prima volta che questo Mac si connette; non c'è nulla da digitare."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Beamer • Local"
-msgstr "Beamer • Locale"
+msgid "BackOS • Local"
+msgstr "BackOS • Locale"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Clear history"
+msgstr "Cancella cronologia"
 
 #: mac_app/kvm_bridge_app.py
 msgid " macOS plays them only while a finger is on the trackpad, so press and hold Try it."
@@ -2287,23 +2677,23 @@ msgid "Ways: set on the Crossing page · {state}"
 msgstr "Vie: si impostano nella pagina Passaggio · {state}"
 
 #: mac_app/kvm_bridge_app.py
-msgid "For menu-bar-only use, turn off Show in Dock and close this window. Beamer stays in the menu bar. Its Dock icon appears while this window is open."
-msgstr "Per usare Beamer solo dalla barra dei menu, disattiva Mostra nel Dock e chiudi questa finestra. Beamer resta nella barra dei menu. L'icona nel Dock appare quando questa finestra è aperta."
+msgid "For menu-bar-only use, turn off Show in Dock and close this window. BackOS stays in the menu bar. Its Dock icon appears while this window is open."
+msgstr "Per usare BackOS solo dalla barra dei menu, disattiva Mostra nel Dock e chiudi questa finestra. BackOS resta nella barra dei menu. L'icona nel Dock appare quando questa finestra è aperta."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 msgid "Checks GitHub at startup and once a day. Updates are downloaded and installed by you."
 msgstr "Controlla GitHub all'avvio e una volta al giorno. Scarichi e installi tu gli aggiornamenti."
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "System"
 msgstr "Sistema"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py
 msgctxt "appearance"
 msgid "Light"
 msgstr "Chiaro"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Dark"
 msgstr "Scuro"
 
@@ -2311,7 +2701,7 @@ msgstr "Scuro"
 msgid "This window"
 msgstr "Questa finestra"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "System follows your Mac's light or dark setting."
 msgstr "Sistema segue l'impostazione chiara o scura del Mac."
 
@@ -2330,6 +2720,14 @@ msgstr "Collegamento"
 #: mac_app/kvm_bridge_app.py
 msgid "This Mac's pointer always hides while it drives another machine. On, it also hides after another machine stops driving it, until its own mouse or trackpad moves."
 msgstr "Il puntatore di questo Mac si nasconde sempre mentre controlla un altro computer. Se attivo, si nasconde anche dopo che un altro computer smette di controllarlo, finché il suo mouse o trackpad non si muove."
+
+#: mac_app/kvm_bridge_app.py
+msgid "Off, this Mac also ignores a lock from another machine. Esc three times always works."
+msgstr "Disattivato, questo Mac ignora anche il blocco da un'altra macchina. Esc tre volte funziona sempre."
+
+#: mac_app/kvm_bridge_app.py
+msgid "These are this Mac's own choice, never shared with other machines."
+msgstr "Scelta solo di questo Mac, mai condivisa con altri computer."
 
 #: mac_app/kvm_bridge_app.py
 msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map. The notch is this Mac only."
@@ -2436,8 +2834,8 @@ msgid "What plays around the pointer for shortcut, menu and jump arrivals. Same 
 msgstr "Cosa appare attorno al puntatore negli arrivi da scorciatoia, menu e salto. Come il passaggio usa lo stile di passaggio di questo schermo."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Any colour works with any style. The notch's Outline uses it too; Island keeps Beamer's own cyan."
-msgstr "Qualsiasi colore funziona con qualsiasi stile. Anche il Contorno del notch lo usa; Isola mantiene il ciano di Beamer."
+msgid "Any colour works with any style. The notch's Outline uses it too; Island keeps BackOS's own cyan."
+msgstr "Qualsiasi colore funziona con qualsiasi stile. Anche il Contorno del notch lo usa; Isola mantiene il ciano di BackOS."
 
 #: mac_app/kvm_bridge_app.py
 msgid "Every quarter"
@@ -2467,11 +2865,11 @@ msgstr "Stesse posizioni"
 msgid "Hides every IP and hardware address in this window and its menu."
 msgstr "Nasconde ogni indirizzo IP e hardware in questa finestra e nel suo menu."
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Automatic"
 msgstr "Automatica"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Language"
 msgstr "Lingua"
 
@@ -2487,22 +2885,26 @@ msgstr "Un nuovo indirizzo o una nuova porta hanno effetto quando ti connetti."
 msgid "Connect"
 msgstr "Connetti"
 
-#: mac_app/kvm_bridge_app.py
-msgid "On Overview, turn on Start Beamer when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
-msgstr "In Panoramica, attiva Apri Beamer al login. Se macOS richiede un'approvazione, quella pagina mostra lo stato e apre le impostazioni Elementi login."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "On Overview, turn on Start BackOS when you log in. If macOS needs approval, that page shows the status and opens Login Items settings."
+msgstr "In Panoramica, attiva Apri BackOS al login. Se macOS richiede un'approvazione, quella pagina mostra lo stato e apre le impostazioni Elementi login."
 
 #: mac_app/kvm_bridge_app.py
 #, python-brace-format
 msgid "Push through {ways}"
 msgstr "Spingi attraverso {ways}"
 
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Input capture ready."
 msgstr "Acquisizione dell'input pronta."
 
 #: mac_app/kvm_bridge_app.py
 msgid "Nothing is paired yet. Pairing fills the address and port in."
 msgstr "Ancora nulla di abbinato. L'abbinamento compila indirizzo e porta."
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+msgid "Nothing copied yet"
+msgstr "Ancora niente di copiato"
 
 #: mac_app/kvm_bridge_app.py
 msgid "This Mac drives every machine"
@@ -2526,15 +2928,6 @@ msgstr "Controlla {name}"
 msgid "Driven by {name}"
 msgstr "Controllato da {name}"
 
-#: mac_app/kvm_bridge_app.py
-#, python-brace-format
-msgid ""
-"Beamer {version}\n"
-"Beamer's website"
-msgstr ""
-"Beamer {version}\n"
-"Sito di Beamer"
-
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 #, python-brace-format
 msgid "Plays {name}"
@@ -2549,7 +2942,7 @@ msgid "On a PC, each key arrives as the key in its place, so Command arrives as 
 msgstr "Su un PC, ogni tasto arriva come il tasto nella stessa posizione, quindi Comando arriva come tasto Windows. Tra due Mac ogni tasto arriva com'è."
 
 # New in 1.5.5: awaiting Lorenzo's check
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "On"
 msgstr "Attivato"
 
@@ -2560,13 +2953,13 @@ msgstr "Disattivato"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 #, python-brace-format
-msgid "Beamer {version} is available."
-msgstr "Beamer {version} è disponibile."
+msgid "BackOS {version} is available."
+msgstr "BackOS {version} è disponibile."
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 #, python-brace-format
-msgid "Download Beamer {version}"
-msgstr "Scarica Beamer {version}"
+msgid "Download BackOS {version}"
+msgstr "Scarica BackOS {version}"
 
 #. {reason} is the system's reason for refusing the login item.
 #: mac_app/kvm_bridge_app.py
@@ -2575,12 +2968,12 @@ msgid "macOS refused: {reason}"
 msgstr "macOS ha rifiutato: {reason}"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Login item status: Requires approval. Allow Beamer in System Settings, General, Login Items."
-msgstr "Stato dell'elemento login: richiede approvazione. Consenti Beamer in Impostazioni di Sistema, Generali, Elementi login."
+msgid "Login item status: Requires approval. Allow BackOS in System Settings, General, Login Items."
+msgstr "Stato dell'elemento login: richiede approvazione. Consenti BackOS in Impostazioni di Sistema, Generali, Elementi login."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Login item status: Requires approval. Move Beamer to Applications and reopen it before allowing it in Login Items."
-msgstr "Stato dell'elemento login: richiede approvazione. Sposta Beamer in Applicazioni e riaprilo prima di consentirlo in Elementi login."
+msgid "Login item status: Requires approval. Move BackOS to Applications and reopen it before allowing it in Login Items."
+msgstr "Stato dell'elemento login: richiede approvazione. Sposta BackOS in Applicazioni e riaprilo prima di consentirlo in Elementi login."
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
@@ -2650,11 +3043,11 @@ msgstr "Tocca due volte {key}"
 msgid "Waking {name}. It connects on its own once it is up."
 msgstr "Risveglio di {name}. Si connette da solo appena è acceso."
 
-#: mac_app/kvm_bridge_app.py
-msgid "Beamer needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch Beamer once you have given them."
-msgstr "Beamer ha bisogno di entrambi, concessi separatamente. macOS invia gli eventi della tastiera solo a un processo avviato dopo la concessione, quindi riavvia Beamer dopo averli concessi."
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
+msgid "BackOS needs both, granted separately. macOS only delivers keyboard events to a process started after the grant, so relaunch BackOS once you have given them."
+msgstr "BackOS ha bisogno di entrambi, concessi separatamente. macOS invia gli eventi della tastiera solo a un processo avviato dopo la concessione, quindi riavvia BackOS dopo averli concessi."
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
 msgid "Settings…"
 msgstr "Impostazioni…"
 
@@ -2668,13 +3061,13 @@ msgstr "Apri la cartella dei registri"
 
 #: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
 #, python-brace-format
-msgid "Beamer {version} is available…"
-msgstr "Beamer {version} è disponibile…"
+msgid "BackOS {version} is available…"
+msgstr "BackOS {version} è disponibile…"
 
-#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
 #, python-brace-format
-msgid "Beamer {version}"
-msgstr "Beamer {version}"
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
 
 #: mac_app/kvm_bridge_app.py
 #, python-brace-format
@@ -2724,8 +3117,8 @@ msgid "Could not save the machine's name: {error}"
 msgstr "Impossibile salvare il nome del computer: {error}"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Login item status: Not found. Check Beamer is installed in Applications, then turn it on again."
-msgstr "Stato dell'elemento login: non trovato. Controlla che Beamer sia installato in Applicazioni, poi riattivalo."
+msgid "Login item status: Not found. Check BackOS is installed in Applications, then turn it on again."
+msgstr "Stato dell'elemento login: non trovato. Controlla che BackOS sia installato in Applicazioni, poi riattivalo."
 
 #: mac_app/kvm_bridge_app.py
 #, python-brace-format
@@ -2751,7 +3144,7 @@ msgid "{date} · {reason}"
 msgstr "{date} · {reason}"
 
 #. {detail} is a diagnostic reason supplied by macOS.
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 msgid "Retrying input capture…"
 msgstr "Nuovo tentativo di acquisizione dell'input…"
 
@@ -2778,12 +3171,12 @@ msgstr "{error}"
 
 #: mac_app/kvm_bridge_app.py
 #, python-brace-format
-msgid "Login item status: {status}. Move Beamer to Applications and open it there to start at login."
-msgstr "Stato dell'elemento login: {status}. Sposta Beamer in Applicazioni e aprilo da lì per avviarlo al login."
+msgid "Login item status: {status}. Move BackOS to Applications and open it there to start at login."
+msgstr "Stato dell'elemento login: {status}. Sposta BackOS in Applicazioni e aprilo da lì per avviarlo al login."
 
 #: mac_app/kvm_bridge_app.py
-msgid "Login item status: Enabled. Beamer will start when you log in."
-msgstr "Stato dell'elemento login: attivo. Beamer si aprirà al login."
+msgid "Login item status: Enabled. BackOS will start when you log in."
+msgstr "Stato dell'elemento login: attivo. BackOS si aprirà al login."
 
 #: mac_app/kvm_bridge_app.py mac_app/wake.py win_app/peers_view.py win_app/sender.py
 #, python-brace-format
@@ -2796,11 +3189,11 @@ msgid "Send input to {name}"
 msgstr "Invia input a {name}"
 
 #: mac_app/kvm_bridge_app.py
-msgid "Login item status: Not registered. Turn on Start Beamer when you log in."
-msgstr "Stato dell'elemento login: non registrato. Attiva Apri Beamer al login."
+msgid "Login item status: Not registered. Turn on Start BackOS when you log in."
+msgstr "Stato dell'elemento login: non registrato. Attiva Apri BackOS al login."
 
 #. {detail} is a diagnostic reason supplied by macOS.
-#: mac_app/kvm_bridge_app.py
+#: mac_app/kvm_bridge_app.py mac_app/nativo_mac.py
 #, python-brace-format
 msgid "Retrying input capture… {detail}"
 msgstr "Nuovo tentativo di acquisizione dell'input… {detail}"
@@ -3087,8 +3480,8 @@ msgid "{third} third: click to turn it on"
 msgstr "Terzo {third}: fai clic per attivarlo"
 
 #: mac_app/link_state.py
-msgid "Beamer keeps trying to reconnect."
-msgstr "Beamer continua a provare a riconnettersi."
+msgid "BackOS keeps trying to reconnect."
+msgstr "BackOS continua a provare a riconnettersi."
 
 #: mac_app/link_state.py
 msgid "Disconnected"
@@ -3119,8 +3512,8 @@ msgid "Setup"
 msgstr "Configurazione"
 
 #: mac_app/link_state.py
-msgid "Pair a machine on Overview and Beamer connects on its own."
-msgstr "Abbina un computer in Panoramica e Beamer si connette da solo."
+msgid "Pair a machine on Overview and BackOS connects on its own."
+msgstr "Abbina un computer in Panoramica e BackOS si connette da solo."
 
 #. a machine's address and port, as in "192.0.2.20 port 24820".
 #: mac_app/link_state.py
@@ -3157,8 +3550,8 @@ msgid "Blocked"
 msgstr "Bloccato"
 
 #: mac_app/link_state.py
-msgid "macOS 27 blocked direct LAN access. Open Beamer Tunnel from Applications."
-msgstr "macOS 27 ha bloccato l'accesso diretto alla rete locale. Apri Beamer Tunnel da Applicazioni."
+msgid "macOS 27 blocked direct LAN access. Open BackOS Tunnel from Applications."
+msgstr "macOS 27 ha bloccato l'accesso diretto alla rete locale. Apri BackOS Tunnel da Applicazioni."
 
 #: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
 msgid "Unreachable"
@@ -3198,8 +3591,8 @@ msgstr "Bloccato: un'app è a schermo intero."
 
 #: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
 #, python-brace-format
-msgid "{status}. Beamer keeps trying to reconnect."
-msgstr "{status}. Beamer continua a provare a riconnettersi."
+msgid "{status}. BackOS keeps trying to reconnect."
+msgstr "{status}. BackOS continua a provare a riconnettersi."
 
 #: mac_app/link_state.py
 #, python-brace-format
@@ -3233,8 +3626,8 @@ msgstr "{name} ha rifiutato il token di questo Mac. Rimuovilo, poi abbinalo di n
 
 #: mac_app/link_state.py
 #, python-brace-format
-msgid "{name} runs a different Beamer from this Mac. Update both to the same version."
-msgstr "{name} usa una versione di Beamer diversa da questo Mac. Aggiorna entrambi alla stessa versione."
+msgid "{name} runs a different BackOS from this Mac. Update both to the same version."
+msgstr "{name} usa una versione di BackOS diversa da questo Mac. Aggiorna entrambi alla stessa versione."
 
 #: mac_app/link_state.py
 #, python-brace-format
@@ -3248,25 +3641,25 @@ msgstr "{address} non risponde. {name} potrebbe essere in stop o fuori da questa
 
 #: mac_app/link_state.py
 #, python-brace-format
-msgid "{name} answers, but Beamer is not listening on port {port}. Open Beamer on {name}."
-msgstr "{name} risponde, ma Beamer non è in ascolto sulla porta {port}. Apri Beamer su {name}."
+msgid "{name} answers, but BackOS is not listening on port {port}. Open BackOS on {name}."
+msgstr "{name} risponde, ma BackOS non è in ascolto sulla porta {port}. Apri BackOS su {name}."
 
 #: mac_app/link_state.py
 #, python-brace-format
-msgid "{name} stopped responding. Beamer keeps trying to reconnect."
-msgstr "{name} ha smesso di rispondere. Beamer continua a provare a riconnettersi."
+msgid "{name} stopped responding. BackOS keeps trying to reconnect."
+msgstr "{name} ha smesso di rispondere. BackOS continua a provare a riconnettersi."
 
 #: mac_app/link_state.py mac_app/machines.py win_app/peers_view.py
 #, python-brace-format
-msgid "Looking for {name}. It connects on its own once Beamer is open there."
-msgstr "Ricerca di {name}. Si connette da solo appena Beamer è aperto lì."
+msgid "Looking for {name}. It connects on its own once BackOS is open there."
+msgstr "Ricerca di {name}. Si connette da solo appena BackOS è aperto lì."
 
 #: mac_app/link_state.py
 #, python-brace-format
 msgid "{name} is at its lock screen and is unlocking itself; input follows once the desktop is back."
 msgstr "{name} è alla schermata di blocco e si sta sbloccando; l'input segue appena torna la scrivania."
 
-#: mac_app/link_state.py win_app/kvm_bridge_win.py
+#: mac_app/link_state.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 #, python-brace-format
 msgid "On {name}"
 msgstr "Su {name}"
@@ -3349,8 +3742,8 @@ msgstr "{name} non è in uso su questo Mac."
 
 #: mac_app/machines.py win_app/peers_view.py
 #, python-brace-format
-msgid "{name} was paired on Beamer 1.4. Pair the two again to link them on 1.5.0."
-msgstr "{name} è stato abbinato con Beamer 1.4. Abbina di nuovo i due computer per collegarli con la 1.5.0."
+msgid "{name} was paired on BackOS 1.4. Pair the two again to link them on 1.5.0."
+msgstr "{name} è stato abbinato con BackOS 1.4. Abbina di nuovo i due computer per collegarli con la 1.5.0."
 
 #: mac_app/machines.py
 #, python-brace-format
@@ -3389,16 +3782,8 @@ msgid "No machines paired yet."
 msgstr "Ancora nessun computer abbinato."
 
 #: mac_app/machines_panel.py
-msgid "Beamer connects to each machine on its own whenever both are running."
-msgstr "Beamer si connette da solo a ogni computer quando entrambi sono in funzione."
-
-#: mac_app/machines_panel.py
-msgid "Rename this Mac"
-msgstr "Rinomina questo Mac"
-
-#: mac_app/machines_panel.py
-msgid "Name for this Mac"
-msgstr "Nome di questo Mac"
+msgid "BackOS connects to each machine on its own whenever both are running."
+msgstr "BackOS si connette da solo a ogni computer quando entrambi sono in funzione."
 
 #: mac_app/machines_panel.py win_app/machines_win.py
 msgid "Show a code"
@@ -3472,12 +3857,6 @@ msgstr "Abbinamento nelle vicinanze rifiutato. Usa una nuova finestra per riprov
 msgid "The new peer could not be saved."
 msgstr "Impossibile salvare il nuovo computer."
 
-#. {name} and {address} come from the other machine.
-#: mac_app/machines_panel.py
-#, python-brace-format
-msgid "{name}, {address}, older Beamer"
-msgstr "{name}, {address}, Beamer precedente"
-
 #: mac_app/machines_panel.py
 msgid "That machine"
 msgstr "Quel computer"
@@ -3543,8 +3922,14 @@ msgid "Another machine"
 msgstr "Un altro computer"
 
 #: mac_app/machines_panel.py
-msgid "Looking for machines running Beamer. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."
-msgstr "Ricerca dei computer con Beamer in funzione. Apri Beamer sull'altro computer e comparirà qui; attraverso una VPN o su una rete Wi-Fi ospite potrebbe non comparire, quindi digita il suo indirizzo qui sotto."
+msgid "Looking for machines running BackOS. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."
+msgstr "Ricerca dei computer con BackOS in funzione. Apri BackOS sull'altro computer e comparirà qui; attraverso una VPN o su una rete Wi-Fi ospite potrebbe non comparire, quindi digita il suo indirizzo qui sotto."
+
+#. {name} and {address} come from the other machine.
+#: mac_app/machines_panel.py
+#, python-brace-format
+msgid "{name}, {address}, older BackOS"
+msgstr "{name}, {address}, BackOS precedente"
 
 #: mac_app/machines_panel.py
 #, python-brace-format
@@ -3553,12 +3938,33 @@ msgstr "{name}, {address}, sta mostrando un codice"
 
 #: mac_app/machines_panel.py
 #, python-brace-format
-msgid "{name}, {address}"
-msgstr "{name}, {address}"
+msgid "{name}, {address}, already paired"
+msgstr "{name}, {address}, già associato"
 
 #: mac_app/machines_panel.py
-msgid "On the other machine, open Beamer, choose this Mac in its list and type the code."
-msgstr "Sull'altro computer, apri Beamer, scegli questo Mac nel suo elenco e digita il codice."
+#, python-brace-format
+msgid "{name}, {address}, open pairing on it"
+msgstr "{name}, {address}, apri l'associazione su di esso"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Older BackOS"
+msgstr "BackOS meno recente"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "showing a code"
+msgstr "mostra un codice"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Already paired"
+msgstr "Già associato"
+
+#: mac_app/machines_panel.py win_app/machines_win.py
+msgid "Open pairing on it"
+msgstr "Apri l'associazione su di esso"
+
+#: mac_app/machines_panel.py
+msgid "On the other machine, open BackOS, choose this Mac in its list and type the code."
+msgstr "Sull'altro computer, apri BackOS, scegli questo Mac nel suo elenco e digita il codice."
 
 #: mac_app/machines_panel.py
 #, python-brace-format
@@ -3659,8 +4065,8 @@ msgstr "Lo stesso codice come QR, da scansionare con un telefono."
 
 #: mac_app/machines_panel.py
 #, python-brace-format
-msgid "Beamer cannot look for machines: {reason}"
-msgstr "Beamer non può cercare computer: {reason}"
+msgid "BackOS cannot look for machines: {reason}"
+msgstr "BackOS non può cercare computer: {reason}"
 
 #: mac_app/machines_panel.py
 #, python-brace-format
@@ -3698,8 +4104,8 @@ msgstr "Nessun QR finché questo Mac non ha un indirizzo."
 
 #: mac_app/machines_panel.py
 #, python-brace-format
-msgid "{name} is not showing a code yet. Show one in Beamer on it first."
-msgstr "{name} non mostra ancora un codice. Mostrane prima uno in Beamer su quel computer."
+msgid "{name} is not showing a code yet. Show one in BackOS on it first."
+msgstr "{name} non mostra ancora un codice. Mostrane prima uno in BackOS su quel computer."
 
 #: mac_app/machines_panel.py
 #, python-brace-format
@@ -3710,6 +4116,114 @@ msgstr "Sei cifre, come mostrate su {name}."
 #, python-brace-format
 msgid "No QR: {reason}"
 msgstr "Nessun QR: {reason}"
+
+#: mac_app/nativo_mac.py
+msgid ""
+"No Screen Recording permission.\n"
+"Turn it on in System Settings › Privacy."
+msgstr ""
+"Nessun permesso di Registrazione schermo.\n"
+"Attivalo in Impostazioni di Sistema › Privacy."
+
+#: mac_app/nativo_mac.py
+msgid "Open Settings…"
+msgstr "Apri Impostazioni…"
+
+#: mac_app/nativo_mac.py
+msgid "Appearance and Language"
+msgstr "Aspetto e lingua"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pair Nearby…"
+msgstr "Abbina nelle vicinanze…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Enter Code…"
+msgstr "Inserisci codice…"
+
+#: mac_app/nativo_mac.py
+msgid "to the left of this Mac"
+msgstr "a sinistra di questo Mac"
+
+#: mac_app/nativo_mac.py
+msgid "to the right of this Mac"
+msgstr "a destra di questo Mac"
+
+#: mac_app/nativo_mac.py
+msgid "above this Mac"
+msgstr "sopra questo Mac"
+
+#: mac_app/nativo_mac.py
+msgid "below this Mac"
+msgstr "sotto questo Mac"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Not linked"
+msgstr "Non collegato"
+
+#: mac_app/nativo_mac.py
+msgid "Menu bar"
+msgstr "Barra dei menu"
+
+#: mac_app/nativo_mac.py
+msgid "Use one keyboard, mouse and clipboard across this Mac and your other computers. Move the pointer to the edge of the screen to cross."
+msgstr "Usa una tastiera, un mouse e gli appunti tra questo Mac e gli altri computer. Porta il puntatore sul bordo dello schermo per passare."
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Name"
+msgstr "Nome"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Rename…"
+msgstr "Rinomina…"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Pointer now"
+msgstr "Puntatore ora"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Computers"
+msgstr "Computer"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Share keyboard and mouse"
+msgstr "Condividi tastiera e mouse"
+
+#. the name of Beamer's window switcher section (Option-Tab), not the operating system.
+#. name of the section with the open windows and the captures (Alt+Tab), not the OS.
+#: mac_app/nativo_mac.py mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows"
+msgstr "Finestre"
+
+#: mac_app/nativo_mac.py
+msgid "Open windows and recent captures from both computers"
+msgstr "Finestre aperte e catture recenti, da entrambi i computer"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "Linked to {name}"
+msgstr "Collegato a {name}"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Accent color"
+msgstr "Colore di accento"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Date and time format"
+msgstr "Formato di data e ora"
+
+#: mac_app/nativo_mac.py
+msgid "No machines paired yet"
+msgstr "Nessuna macchina abbinata"
+
+#: mac_app/nativo_mac.py
+msgid "From System Settings"
+msgstr "Da Impostazioni di Sistema"
+
+#: mac_app/nativo_mac.py win_app/nativo/settings_window.py
+msgid "Same as the system"
+msgstr "Come il sistema"
 
 #: mac_app/pages.py
 msgid "This Mac only."
@@ -3724,8 +4238,8 @@ msgid "Changes apply as you make them."
 msgstr "Le modifiche si applicano subito."
 
 #: mac_app/pages.py
-msgid "Closing this window keeps Beamer running in the menu bar."
-msgstr "Chiudendo questa finestra Beamer resta attivo nella barra dei menu."
+msgid "Closing this window keeps BackOS running in the menu bar."
+msgstr "Chiudendo questa finestra BackOS resta attivo nella barra dei menu."
 
 #: mac_app/pages.py
 msgid "Simple"
@@ -3808,10 +4322,10 @@ msgid "Permissions"
 msgstr "Permessi"
 
 #: mac_app/pages.py
-msgid "macOS must allow Beamer to read this Mac's input and to move its pointer and type when another machine drives it."
-msgstr "macOS deve consentire a Beamer di leggere l'input di questo Mac e di muoverne il puntatore e scrivere quando lo controlla un altro computer."
+msgid "macOS must allow BackOS to read this Mac's input and to move its pointer and type when another machine drives it."
+msgstr "macOS deve consentire a BackOS di leggere l'input di questo Mac e di muoverne il puntatore e scrivere quando lo controlla un altro computer."
 
-#: mac_app/pages.py win_app/pages_win.py
+#: mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "Keyboard"
 msgstr "Tastiera"
 
@@ -3832,8 +4346,8 @@ msgid "Local connection details for the first machine you paired. Pair again to 
 msgstr "Dettagli della connessione locale per il primo computer abbinato. Abbina di nuovo per cambiare la voce di un altro computer."
 
 #: mac_app/pages.py
-msgid "Changes apply as you make them. Closing this window keeps Beamer running in the menu bar."
-msgstr "Le modifiche si applicano subito. Chiudendo questa finestra Beamer resta attivo nella barra dei menu."
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the menu bar."
+msgstr "Le modifiche si applicano subito. Chiudendo questa finestra BackOS resta attivo nella barra dei menu."
 
 #: mac_app/pages.py
 msgid "Where the other machine is"
@@ -3856,8 +4370,8 @@ msgid "Only the shortcut is switched on; there is nothing to pause."
 msgstr "È attiva solo la scorciatoia; non c'è nulla da sospendere."
 
 #: mac_app/pages.py win_app/pages_win.py
-msgid "Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when Beamer restarts."
-msgstr "Sospende il passaggio del puntatore attraverso questo schermo, compreso il puntatore di un altro computer. Scorciatoie e tasti di salto funzionano comunque. Si azzera al riavvio di Beamer."
+msgid "Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when BackOS restarts."
+msgstr "Sospende il passaggio del puntatore attraverso questo schermo, compreso il puntatore di un altro computer. Scorciatoie e tasti di salto funzionano comunque. Si azzera al riavvio di BackOS."
 
 #: mac_app/pages.py
 msgid "This Mac has no notch, so this only shows how it would look."
@@ -3951,6 +4465,66 @@ msgstr "Bordo"
 msgid "Corner"
 msgstr "Angolo"
 
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "Oggi"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "Ieri"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "navigate"
+msgstr "naviga"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "open"
+msgstr "apri"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "Space"
+msgstr "Spazio"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "preview"
+msgstr "anteprima"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "close"
+msgstr "chiudi"
+
+#: mac_app/timeline_mac.py win_app/crossing_ledger.py
+msgid "PC"
+msgstr "PC"
+
+#: mac_app/timeline_mac.py
+#, python-brace-format
+msgid "{n} on this Mac"
+msgstr "{n} su questo Mac"
+
+#: mac_app/timeline_mac.py
+msgid "Open windows"
+msgstr "Finestre aperte"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+msgid "All"
+msgstr "Tutto"
+
+#. filter chip in the Windows section: only the open windows ("All · Open · Captures").
+#: mac_app/timeline_mac.py win_app/nativo/texts.py
+msgctxt "filter"
+msgid "Open"
+msgstr "Aperte"
+
+#: mac_app/timeline_mac.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "Captures"
+msgstr "Catture"
+
+#: mac_app/timeline_mac.py win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{n} su {name}"
+
 #: mac_app/wake.py win_app/sender.py
 #, python-brace-format
 msgid "{name} did not wake"
@@ -4024,23 +4598,17 @@ msgstr "Cifra {n}"
 msgid "{name}  ⌘{key}"
 msgstr "{name}  ⌘{key}"
 
-#. {name} is a settings page name.
-#: mac_app/widgets.py
-#, python-brace-format
-msgid "{name}, needs attention"
-msgstr "{name}, richiede attenzione"
-
 #: win_app/admin_mode.py
 msgid "This setting is only available on Windows."
 msgstr "Questa impostazione è disponibile solo su Windows."
 
 #: win_app/admin_mode.py
-msgid "Install Beamer to control administrator windows. This setting is unavailable in portable mode."
-msgstr "Installa Beamer per controllare le finestre con privilegi di amministratore. Questa impostazione non è disponibile in modalità portatile."
+msgid "Install BackOS to control administrator windows. This setting is unavailable in portable mode."
+msgstr "Installa BackOS per controllare le finestre con privilegi di amministratore. Questa impostazione non è disponibile in modalità portatile."
 
 #: win_app/admin_mode.py
-msgid "This setting needs Beamer to run as the signed-in account."
-msgstr "Questa impostazione richiede che Beamer venga eseguito con l'account attualmente connesso."
+msgid "This setting needs BackOS to run as the signed-in account."
+msgstr "Questa impostazione richiede che BackOS venga eseguito con l'account attualmente connesso."
 
 #: win_app/admin_mode.py
 msgid "This setting needs a Windows administrator account."
@@ -4102,10 +4670,6 @@ msgstr "disattivarlo"
 #: win_app/crossing_ledger.py
 msgid "turn it on"
 msgstr "attivarlo"
-
-#: win_app/crossing_ledger.py
-msgid "PC"
-msgstr "PC"
 
 #: win_app/crossing_ledger.py
 #, python-brace-format
@@ -4209,7 +4773,7 @@ msgstr "Bordo {side}, rimanda, disattivo"
 msgid "{side} edge: click to wrap round to {name}"
 msgstr "Bordo {side}: fai clic per rimandare a {name}"
 
-#: win_app/diagram.py win_app/kvm_bridge_win.py
+#: win_app/diagram.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
 msgid "This PC"
 msgstr "Questo PC"
 
@@ -4278,8 +4842,8 @@ msgid "Windows treats this network as public; if you trust it, change its networ
 msgstr "Windows considera pubblica questa rete; se ti fidi, cambia il profilo di rete in Privato nelle Impostazioni di Windows."
 
 #: win_app/firewall_win.py
-msgid "Beamer's firewall rules need attention; run the Beamer installer again to repair them for private networks."
-msgstr "Le regole del firewall di Beamer vanno corrette; esegui di nuovo il programma di installazione di Beamer per ripararle sulle reti private."
+msgid "BackOS's firewall rules need attention; run the BackOS installer again to repair them for private networks."
+msgstr "Le regole del firewall di BackOS vanno corrette; esegui di nuovo il programma di installazione di BackOS per ripararle sulle reti private."
 
 #: win_app/firewall_win.py win_app/linux_stand_ins.py
 msgid "Check again"
@@ -4287,17 +4851,17 @@ msgstr "Controlla di nuovo"
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/firewall_win.py
-msgid "Beamer cannot check Windows Firewall without administrator permission; run the Beamer installer again to repair its rules."
-msgstr "Beamer cannot check Windows Firewall without administrator permission; run the Beamer installer again to repair its rules."
+msgid "BackOS cannot check Windows Firewall without administrator permission; run the BackOS installer again to repair its rules."
+msgstr "BackOS cannot check Windows Firewall without administrator permission; run the BackOS installer again to repair its rules."
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/firewall_win.py
-msgid "Beamer could not check Windows Firewall. Check again; if the problem continues, run the Beamer installer again to repair its rules."
-msgstr "Beamer could not check Windows Firewall. Check again; if the problem continues, run the Beamer installer again to repair its rules."
+msgid "BackOS could not check Windows Firewall. Check again; if the problem continues, run the BackOS installer again to repair its rules."
+msgstr "BackOS could not check Windows Firewall. Check again; if the problem continues, run the BackOS installer again to repair its rules."
 
 #: win_app/firewall_win.py
-msgid "Windows Firewall has a block rule affecting Beamer's input or pairing traffic; ask your administrator to review Beamer's inbound block rules in Windows Firewall."
-msgstr "Una regola di blocco del Firewall di Windows riguarda il traffico di input o di abbinamento di Beamer; chiedi all'amministratore di controllare le regole di blocco in entrata di Beamer nel Firewall di Windows."
+msgid "Windows Firewall has a block rule affecting BackOS's input or pairing traffic; ask your administrator to review BackOS's inbound block rules in Windows Firewall."
+msgstr "Una regola di blocco del Firewall di Windows riguarda il traffico di input o di abbinamento di BackOS; chiedi all'amministratore di controllare le regole di blocco in entrata di BackOS nel Firewall di Windows."
 
 #: win_app/firewall_win.py
 msgid "this private network"
@@ -4309,26 +4873,26 @@ msgstr "questa rete"
 
 #: win_app/firewall_win.py
 #, python-brace-format
-msgid "Windows Firewall lets your other machines reach Beamer on port {port} on {where}, and lets a new machine discover this PC."
-msgstr "Windows Firewall consente agli altri tuoi computer di raggiungere Beamer sulla porta {port} su {where}, e consente a un nuovo computer di trovare questo PC."
+msgid "Windows Firewall lets your other machines reach BackOS on port {port} on {where}, and lets a new machine discover this PC."
+msgstr "Windows Firewall consente agli altri tuoi computer di raggiungere BackOS sulla porta {port} su {where}, e consente a un nuovo computer di trovare questo PC."
 
 #: win_app/firewall_win.py
 #, python-brace-format
-msgid "This managed network needs Windows Firewall rules for Beamer; ask your administrator to allow its receiver on TCP {port} and pairing on UDP and TCP {pairing_port} for the Domain profile."
-msgstr "Questa rete gestita richiede regole del Firewall di Windows per Beamer; chiedi all'amministratore di consentire il ricevitore sulla porta TCP {port} e l'abbinamento su UDP e TCP {pairing_port} per il profilo Dominio."
+msgid "This managed network needs Windows Firewall rules for BackOS; ask your administrator to allow its receiver on TCP {port} and pairing on UDP and TCP {pairing_port} for the Domain profile."
+msgstr "Questa rete gestita richiede regole del Firewall di Windows per BackOS; chiedi all'amministratore di consentire il ricevitore sulla porta TCP {port} e l'abbinamento su UDP e TCP {pairing_port} per il profilo Dominio."
 
 #: win_app/firewall_win.py
 #, python-brace-format
-msgid "Beamer uses custom port {port}; ask your administrator to allow that port for Beamer on trusted networks."
-msgstr "Beamer usa la porta personalizzata {port}; chiedi all'amministratore di consentirla per Beamer sulle reti attendibili."
+msgid "BackOS uses custom port {port}; ask your administrator to allow that port for BackOS on trusted networks."
+msgstr "BackOS usa la porta personalizzata {port}; chiedi all'amministratore di consentirla per BackOS sulle reti attendibili."
 
 #: win_app/global_shortcut_portal.py
 msgid "Send input to another machine"
 msgstr "Invia input a un altro computer"
 
 #: win_app/identify_overlay.py
-msgid "Beamer — Identify screens"
-msgstr "Beamer — Identifica gli schermi"
+msgid "BackOS — Identify screens"
+msgstr "BackOS — Identifica gli schermi"
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
@@ -4338,36 +4902,36 @@ msgstr "the foreground window"
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
 #, python-brace-format
-msgid "Windows blocked Beamer's input while {app} was in front. Click a normal window on this PC to continue."
-msgstr "Windows blocked Beamer's input while {app} was in front. Click a normal window on this PC to continue."
+msgid "Windows blocked BackOS's input while {app} was in front. Click a normal window on this PC to continue."
+msgstr "Windows blocked BackOS's input while {app} was in front. Click a normal window on this PC to continue."
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
 #, python-brace-format
-msgid "Windows blocked Beamer's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
-msgstr "Windows blocked Beamer's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
+msgid "Windows blocked BackOS's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
+msgstr "Windows blocked BackOS's input because {app} is GameInput's system window. Click a normal window on this PC to continue."
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
 #, python-brace-format
-msgid "Windows blocked Beamer's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
-msgstr "Windows blocked Beamer's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
+msgid "Windows blocked BackOS's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
+msgstr "Windows blocked BackOS's input because {app} is a system-level window. Use it locally and click a normal window on this PC to continue."
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
 #, python-brace-format
-msgid "Windows blocked Beamer's input because {app} is running as administrator. Click a normal window on this PC to continue."
-msgstr "Windows blocked Beamer's input because {app} is running as administrator. Click a normal window on this PC to continue."
+msgid "Windows blocked BackOS's input because {app} is running as administrator. Click a normal window on this PC to continue."
+msgstr "Windows blocked BackOS's input because {app} is running as administrator. Click a normal window on this PC to continue."
 
 # New in 1.5.15: English fallback awaiting Lorenzo's check
 #: win_app/input_blocker.py
 #, python-brace-format
-msgid "Windows blocked Beamer's input while {app} was in front. Windows did not allow Beamer to inspect this window's process. Click a normal window on this PC to continue."
-msgstr "Windows blocked Beamer's input while {app} was in front. Windows did not allow Beamer to inspect this window's process. Click a normal window on this PC to continue."
+msgid "Windows blocked BackOS's input while {app} was in front. Windows did not allow BackOS to inspect this window's process. Click a normal window on this PC to continue."
+msgstr "Windows blocked BackOS's input while {app} was in front. Windows did not allow BackOS to inspect this window's process. Click a normal window on this PC to continue."
 
 #: win_app/kvm_bridge_win.py
-msgid "Beamer's website"
-msgstr "Sito di Beamer"
+msgid "BackOS's website"
+msgstr "Sito di BackOS"
 
 #: win_app/kvm_bridge_win.py
 msgid "Receiver stopped"
@@ -4389,7 +4953,7 @@ msgstr "Il ricevitore richiede attenzione"
 msgid "Stopped"
 msgstr "Fermo"
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
 msgid "Connected"
 msgstr "Connesso"
 
@@ -4479,7 +5043,7 @@ msgstr "Mostra nell'area di notifica"
 msgid "Keyboard and mouse"
 msgstr "Tastiera e mouse"
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
 msgid "Send input across"
 msgstr "Invia input"
 
@@ -4500,12 +5064,16 @@ msgid "This PC's pointer hides while it drives another machine, and after anothe
 msgstr "Il puntatore di questo PC si nasconde mentre controlla un altro computer, e dopo che un altro computer smette di controllarlo, finché il suo mouse non si muove."
 
 #: win_app/kvm_bridge_win.py
-msgid "On Wayland your desktop controls pointer hiding while this PC drives another machine. Beamer cannot hide the pointer after another machine stops driving this PC."
-msgstr "Su Wayland è l'ambiente desktop a gestire la visibilità del puntatore mentre questo PC controlla un altro computer. Beamer non può nascondere il puntatore quando un altro computer smette di controllare questo PC."
+msgid "On Wayland your desktop controls pointer hiding while this PC drives another machine. BackOS cannot hide the pointer after another machine stops driving this PC."
+msgstr "Su Wayland è l'ambiente desktop a gestire la visibilità del puntatore mentre questo PC controlla un altro computer. BackOS non può nascondere il puntatore quando un altro computer smette di controllare questo PC."
 
 #: win_app/kvm_bridge_win.py
-msgid "On Wayland Beamer cannot see a full-screen app, or a mouse button held before the pointer reaches an edge, so the edges are never held for one and a drag can cross."
-msgstr "Su Wayland Beamer non vede un'app a schermo intero, né un pulsante del mouse tenuto premuto prima che il puntatore raggiunga un bordo, quindi i bordi non vengono mai bloccati per un'app e un trascinamento può passare."
+msgid "On Wayland BackOS cannot see a full-screen app, or a mouse button held before the pointer reaches an edge, so the edges are never held for one and a drag can cross."
+msgstr "Su Wayland BackOS non vede un'app a schermo intero, né un pulsante del mouse tenuto premuto prima che il puntatore raggiunga un bordo, quindi i bordi non vengono mai bloccati per un'app e un trascinamento può passare."
+
+#: win_app/kvm_bridge_win.py
+msgid "Keep this PC awake while another machine drives it"
+msgstr "Mantieni questo PC attivo mentre un'altra macchina lo controlla"
 
 #: win_app/kvm_bridge_win.py
 msgid "Control administrator windows"
@@ -4518,10 +5086,6 @@ msgstr "In attesa dell'autorizzazione di Windows…"
 #: win_app/kvm_bridge_win.py
 msgid "At sign-in"
 msgstr "All'accesso"
-
-#: win_app/kvm_bridge_win.py
-msgid "Start Beamer when you sign in"
-msgstr "Apri Beamer all'accesso"
 
 #: win_app/kvm_bridge_win.py
 msgid "Windows could not identify the signed-in account, so start at sign-in is unavailable."
@@ -4638,8 +5202,8 @@ msgid "Linux firewall"
 msgstr "Firewall Linux"
 
 #: win_app/kvm_bridge_win.py win_app/linux_stand_ins.py
-msgid "Beamer's firewall check is not yet on Linux."
-msgstr "Il controllo del firewall di Beamer non è ancora disponibile su Linux."
+msgid "BackOS's firewall check is not yet on Linux."
+msgstr "Il controllo del firewall di BackOS non è ancora disponibile su Linux."
 
 #: win_app/kvm_bridge_win.py
 msgid "Windows Firewall"
@@ -4653,11 +5217,11 @@ msgstr "Verifica di Windows Firewall…"
 msgid "Checking…"
 msgstr "Verifica…"
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
 msgid "This PC drives machines"
 msgstr "Questo PC controlla gli altri computer"
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
 msgid "Machines drive this PC"
 msgstr "Gli altri computer controllano questo PC"
 
@@ -4666,24 +5230,24 @@ msgid "On this PC"
 msgstr "Su questo PC"
 
 #: win_app/kvm_bridge_win.py
-msgid "Protect Beamer Portable"
-msgstr "Proteggi Beamer Portable"
+msgid "Protect BackOS Portable"
+msgstr "Proteggi BackOS Portable"
 
 #: win_app/kvm_bridge_win.py
-msgid "Unlock Beamer Portable"
-msgstr "Sblocca Beamer Portable"
+msgid "Unlock BackOS Portable"
+msgstr "Sblocca BackOS Portable"
 
 #: win_app/kvm_bridge_win.py
-msgid "Choose a passphrase of at least 12 characters. You need it each time Beamer starts. It protects pairing keys if this folder is lost. A forgotten passphrase cannot be recovered."
-msgstr "Scegli una frase segreta di almeno 12 caratteri. Ti servirà a ogni avvio di Beamer. Protegge le chiavi di abbinamento se perdi questa cartella. Una frase segreta dimenticata non può essere recuperata."
+msgid "Choose a passphrase of at least 12 characters. You need it each time BackOS starts. It protects pairing keys if this folder is lost. A forgotten passphrase cannot be recovered."
+msgstr "Scegli una frase segreta di almeno 12 caratteri. Ti servirà a ogni avvio di BackOS. Protegge le chiavi di abbinamento se perdi questa cartella. Una frase segreta dimenticata non può essere recuperata."
 
 #: win_app/kvm_bridge_win.py
 msgid "Enter the passphrase for this portable folder."
 msgstr "Inserisci la frase segreta di questa cartella portatile."
 
 #: win_app/kvm_bridge_win.py
-msgid "Beamer requests keyboard and pointer access when each Wayland session starts."
-msgstr "Beamer chiede l'accesso a tastiera e puntatore all'inizio di ogni sessione Wayland."
+msgid "BackOS requests keyboard and pointer access when each Wayland session starts."
+msgstr "BackOS chiede l'accesso a tastiera e puntatore all'inizio di ogni sessione Wayland."
 
 #: win_app/kvm_bridge_win.py win_app/pages_win.py
 msgid "Not requested"
@@ -4706,20 +5270,40 @@ msgid "Delay:"
 msgstr "Ritardo:"
 
 #: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Off until you turn it on."
+msgstr "Scelta solo di questo PC, mai condivisa con altri computer. Disattivato finché non lo attivi."
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines. Turning it off forgets what was kept."
+msgstr "Scelta solo di questo PC, mai condivisa con altri computer. Disattivandolo si cancella quanto conservato."
+
+#: win_app/kvm_bridge_win.py
+msgid "Off, this PC also ignores a lock from another machine. Esc three times always works."
+msgstr "Disattivato, questo PC ignora anche il blocco da un'altra macchina. Esc tre volte funziona sempre."
+
+#: win_app/kvm_bridge_win.py
+msgid "This PC's own choice, never shared with other machines."
+msgstr "Scelta solo di questo PC, mai condivisa con altri computer."
+
+#: win_app/kvm_bridge_win.py
 msgid "Use Windows permission prompts locally."
 msgstr "Gestisci localmente le richieste di autorizzazione di Windows."
 
 #: win_app/kvm_bridge_win.py
-msgid "Beamer could not read this PC's administrator setting. Restart Beamer to try again."
-msgstr "Beamer non ha potuto leggere l'impostazione dei privilegi di amministratore di questo PC. Riavvia Beamer per riprovare."
+msgid "BackOS could not read this PC's administrator setting. Restart BackOS to try again."
+msgstr "BackOS non ha potuto leggere l'impostazione dei privilegi di amministratore di questo PC. Riavvia BackOS per riprovare."
 
 #: win_app/kvm_bridge_win.py
-msgid "Beamer will run as administrator on this PC. Changing this restarts Beamer; Windows may ask for permission."
-msgstr "Beamer verrà eseguito come amministratore su questo PC. La modifica riavvia Beamer; Windows potrebbe chiedere l'autorizzazione."
+msgid "BackOS will run as administrator on this PC. Changing this restarts BackOS; Windows may ask for permission."
+msgstr "BackOS verrà eseguito come amministratore su questo PC. La modifica riavvia BackOS; Windows potrebbe chiedere l'autorizzazione."
 
 #: win_app/kvm_bridge_win.py
-msgid "Start at sign-in needs Beamer to run as the signed-in account."
-msgstr "Per avviarsi all'accesso, Beamer deve essere eseguito con l'account attualmente connesso."
+msgid "Start BackOS when you sign in"
+msgstr "Apri BackOS all'accesso"
+
+#: win_app/kvm_bridge_win.py
+msgid "Start at sign-in needs BackOS to run as the signed-in account."
+msgstr "Per avviarsi all'accesso, BackOS deve essere eseguito con l'account attualmente connesso."
 
 #: win_app/kvm_bridge_win.py
 msgid "Each chip is a side of this screen; click one to add or remove it. The side a machine touches crosses on its lit thirds; any other free side wraps round to it, arriving on its far side. A corner is a diagonal push, shown as a square on the map."
@@ -4760,8 +5344,8 @@ msgid "Sets depth relative to the shorter screen edge."
 msgstr "Imposta la profondità rispetto al lato più corto dello schermo."
 
 #: win_app/kvm_bridge_win.py
-msgid "On Wayland the desktop does not let Beamer draw at the edges of the screen, so crossings show no effect on this machine. The other machines still show theirs."
-msgstr "Su Wayland il desktop non consente a Beamer di disegnare ai bordi dello schermo, quindi i passaggi non mostrano effetti su questo computer. Gli altri computer mostrano comunque i loro."
+msgid "On Wayland the desktop does not let BackOS draw at the edges of the screen, so crossings show no effect on this machine. The other machines still show theirs."
+msgstr "Su Wayland il desktop non consente a BackOS di disegnare ai bordi dello schermo, quindi i passaggi non mostrano effetti su questo computer. Gli altri computer mostrano comunque i loro."
 
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
@@ -4785,10 +5369,10 @@ msgid "Not known yet"
 msgstr "Non ancora noto"
 
 #: win_app/kvm_bridge_win.py
-msgid "Portable mode leaves Windows Firewall unchanged. Your network must already allow Beamer."
-msgstr "La modalità portatile non modifica Windows Firewall. La rete deve già consentire Beamer."
+msgid "Portable mode leaves Windows Firewall unchanged. Your network must already allow BackOS."
+msgstr "La modalità portatile non modifica Windows Firewall. La rete deve già consentire BackOS."
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
 msgid "Portable — settings and pairing keys stay in this folder, protected by your passphrase. Administrator apps cannot be controlled."
 msgstr "Portatile: impostazioni e chiavi di abbinamento restano in questa cartella, protette dalla frase segreta. Non è possibile controllare le app eseguite come amministratore."
 
@@ -4797,16 +5381,24 @@ msgid "Enter the passphrase again."
 msgstr "Inserisci di nuovo la frase segreta."
 
 #: win_app/kvm_bridge_win.py
-msgid "With it off, closing the window quits Beamer. Open Beamer again to bring the window back."
-msgstr "Se disattivato, chiudere la finestra chiude Beamer. Apri di nuovo Beamer per riavere la finestra."
+msgid "With it off, closing the window quits BackOS. Open BackOS again to bring the window back."
+msgstr "Se disattivato, chiudere la finestra chiude BackOS. Apri di nuovo BackOS per riavere la finestra."
 
 #: win_app/kvm_bridge_win.py
-msgid "This desktop has no system tray, so Beamer's window is all there is: closing it quits Beamer."
-msgstr "Questo desktop non ha un'area di notifica, quindi la finestra di Beamer è tutto ciò che c'è: chiuderla chiude Beamer."
+msgid "This desktop has no system tray, so BackOS's window is all there is: closing it quits BackOS."
+msgstr "Questo desktop non ha un'area di notifica, quindi la finestra di BackOS è tutto ciò che c'è: chiuderla chiude BackOS."
 
 #: win_app/kvm_bridge_win.py
 msgid "Update through your software store, or download the Flatpak from the release page and open it."
 msgstr "Aggiorna tramite il tuo negozio di software oppure scarica il file Flatpak dalla pagina della versione e aprilo."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS waits for your Mac and opens in the tray when it turns on."
+msgstr "BackOS attende il tuo Mac e si apre nell'area di notifica quando si accende."
+
+#: win_app/kvm_bridge_win.py
+msgid "BackOS will not start by itself."
+msgstr "BackOS non si avvia da solo."
 
 #: win_app/kvm_bridge_win.py
 msgid "Seam crossings need X11 on Linux."
@@ -4838,29 +5430,34 @@ msgid "{value} ms"
 msgstr "{value} ms"
 
 #: win_app/kvm_bridge_win.py
-msgid "The effects stopped working and are off until Beamer restarts, so crossings show Glow in the same colours. The log says why."
-msgstr "Gli effetti hanno smesso di funzionare e restano disattivati fino al riavvio di Beamer, quindi i passaggi mostrano Bagliore con gli stessi colori. Il registro spiega perché."
+msgid "The effects stopped working and are off until BackOS restarts, so crossings show Glow in the same colours. The log says why."
+msgstr "Gli effetti hanno smesso di funzionare e restano disattivati fino al riavvio di BackOS, quindi i passaggi mostrano Bagliore con gli stessi colori. Il registro spiega perché."
 
 #: win_app/kvm_bridge_win.py
-msgid "Beamer could not save the removal. Try again in a moment."
-msgstr "Beamer non è riuscito a salvare la rimozione. Riprova tra un momento."
+msgid "BackOS could not save the removal. Try again in a moment."
+msgstr "BackOS non è riuscito a salvare la rimozione. Riprova tra un momento."
 
 #: win_app/kvm_bridge_win.py
 msgid "port must be an integer from 1 to 65535"
 msgstr "la porta deve essere un numero intero da 1 a 65535"
 
-#: win_app/kvm_bridge_win.py
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
 msgid "Save failed"
 msgstr "Salvataggio non riuscito"
 
 #: win_app/kvm_bridge_win.py
-msgid "Another Beamer copy controls input on this PC. Quit it to use input in this copy."
-msgstr "Un'altra copia di Beamer controlla l'input su questo PC. Chiudila per usare l'input in questa copia."
+msgid "Another BackOS copy controls input on this PC. Quit it to use input in this copy."
+msgstr "Un'altra copia di BackOS controlla l'input su questo PC. Chiudila per usare l'input in questa copia."
 
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
-msgid "<b>Beamer {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
-msgstr "<b>Beamer {version}</b><br>Una sola tastiera e un solo mouse per tutti i tuoi Mac e PC.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+msgid "<b>BackOS {version}</b><br>One keyboard and mouse for all your Macs and PCs.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+msgstr "<b>BackOS {version}</b><br>Una sola tastiera e un solo mouse per tutti i tuoi Mac e PC.<br><br><a href=\"{url}\" style=\"color: {colour};\">{link}</a>"
+
+#: win_app/kvm_bridge_win.py
+#, python-brace-format
+msgid "The official Beamer is open and competes for ports {tcp} and {udp}. Close it (its tray icon → Quit) so the connection works."
+msgstr "Il Beamer ufficiale è aperto e si contende le porte {tcp} e {udp}. Chiudilo (la sua icona nell'area di notifica → Esci) perché la connessione funzioni."
 
 #: win_app/kvm_bridge_win.py
 msgid "Use at least 12 characters for the passphrase."
@@ -4882,10 +5479,10 @@ msgstr "Pronto sulla porta TCP {port}"
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
 msgid ""
-"Beamer {version}\n"
+"BackOS {version}\n"
 "{link}"
 msgstr ""
-"Beamer {version}\n"
+"BackOS {version}\n"
 "{link}"
 
 #: win_app/kvm_bridge_win.py
@@ -4893,16 +5490,16 @@ msgid "No portable download is available for this release. See What's new."
 msgstr "Per questa versione non è disponibile un download portatile. Consulta Novità."
 
 #: win_app/kvm_bridge_win.py
-msgid "Starts in the tray when you sign in, as administrator."
-msgstr "All'accesso si avvia nell'area di notifica, come amministratore."
+msgid "With Windows"
+msgstr "Con Windows"
 
 #: win_app/kvm_bridge_win.py
-msgid "Starts in the tray when you sign in, without an administrator prompt."
-msgstr "All'accesso si avvia nell'area di notifica, senza richiesta di privilegi di amministratore."
+msgid "Only when the Mac turns on"
+msgstr "Solo quando il Mac si accende"
 
 #: win_app/kvm_bridge_win.py
-msgid "Only the installed app can start at sign-in."
-msgstr "Solo l'app installata può avviarsi all'accesso."
+msgid "Manual"
+msgstr "Manuale"
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: win_app/kvm_bridge_win.py
@@ -4942,8 +5539,8 @@ msgstr "Indirizzo di questo PC: {address} · porta {port}"
 
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
-msgid "Beamer — {status}: {detail}"
-msgstr "Beamer — {status}: {detail}"
+msgid "BackOS — {status}: {detail}"
+msgstr "BackOS — {status}: {detail}"
 
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
@@ -4951,12 +5548,16 @@ msgid "Could not save this PC's name: {error}"
 msgstr "Impossibile salvare il nome di questo PC: {error}"
 
 #: win_app/kvm_bridge_win.py
-msgid "When enabled, Beamer starts in the tray as administrator."
-msgstr "Se attivato, Beamer si avvia nell'area di notifica come amministratore."
+msgid "Starts in the tray when you sign in, as administrator."
+msgstr "All'accesso si avvia nell'area di notifica, come amministratore."
 
 #: win_app/kvm_bridge_win.py
-msgid "When enabled, Beamer starts in the tray with your normal permissions."
-msgstr "Se attivo, Beamer si avvia nell'area di notifica con i tuoi normali privilegi."
+msgid "Starts in the tray when you sign in, without an administrator prompt."
+msgstr "All'accesso si avvia nell'area di notifica, senza richiesta di privilegi di amministratore."
+
+#: win_app/kvm_bridge_win.py
+msgid "Only the installed app can start at sign-in."
+msgstr "Solo l'app installata può avviarsi all'accesso."
 
 #: win_app/kvm_bridge_win.py
 #, python-brace-format
@@ -4972,6 +5573,14 @@ msgstr "L'abbinamento nelle vicinanze non è potuto proseguire: {error}"
 #, python-brace-format
 msgid "Could not reload the configuration: {error}"
 msgstr "Impossibile ricaricare la configurazione: {error}"
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray as administrator."
+msgstr "Se attivato, BackOS si avvia nell'area di notifica come amministratore."
+
+#: win_app/kvm_bridge_win.py
+msgid "When enabled, BackOS starts in the tray with your normal permissions."
+msgstr "Se attivo, BackOS si avvia nell'area di notifica con i tuoi normali privilegi."
 
 # New in 1.5.5: awaiting Lorenzo's check
 #: win_app/kvm_bridge_win.py
@@ -5029,8 +5638,8 @@ msgid "Nearby pairing time left"
 msgstr "Tempo rimanente per l'abbinamento nelle vicinanze"
 
 #: win_app/machines_win.py
-msgid "No other machine is showing a code yet."
-msgstr "Nessun altro computer sta ancora mostrando un codice."
+msgid "No other machine heard on this network yet."
+msgstr "Nessun altro dispositivo rilevato su questa rete."
 
 #: win_app/machines_win.py
 msgid "Address of the other machine"
@@ -5107,12 +5716,12 @@ msgid "This PC only."
 msgstr "Solo questo PC."
 
 #: win_app/pages_win.py
-msgid "Closing this window keeps Beamer running in the tray."
-msgstr "Chiudendo questa finestra Beamer resta attivo nell'area di notifica."
+msgid "Closing this window keeps BackOS running in the tray."
+msgstr "Chiudendo questa finestra BackOS resta attivo nell'area di notifica."
 
 #: win_app/pages_win.py
-msgid "Changes apply as you make them. Closing this window keeps Beamer running in the tray."
-msgstr "Le modifiche si applicano subito. Chiudendo questa finestra Beamer resta attivo nell'area di notifica."
+msgid "Changes apply as you make them. Closing this window keeps BackOS running in the tray."
+msgstr "Le modifiche si applicano subito. Chiudendo questa finestra BackOS resta attivo nell'area di notifica."
 
 #: win_app/pages_win.py
 msgid "The shortcut switches home or to the last available machine; if it is unavailable, another available machine can take input."
@@ -5158,19 +5767,19 @@ msgstr "in basso a destra"
 msgid "This PC is always in the shortcut's cycle."
 msgstr "Questo PC è sempre nel ciclo della scorciatoia."
 
-#: win_app/pages_win.py
+#: win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "to the right of this PC"
 msgstr "a destra di questo PC"
 
-#: win_app/pages_win.py
+#: win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "to the left of this PC"
 msgstr "a sinistra di questo PC"
 
-#: win_app/pages_win.py
+#: win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "above this PC"
 msgstr "sopra questo PC"
 
-#: win_app/pages_win.py
+#: win_app/pages_win.py win_app/nativo/settings_window.py
 msgid "below this PC"
 msgstr "sotto questo PC"
 
@@ -5395,6 +6004,10 @@ msgid "Driving this PC"
 msgstr "Controlla questo PC"
 
 #: win_app/peers_view.py
+msgid "Locked"
+msgstr "Bloccato"
+
+#: win_app/peers_view.py
 #, python-brace-format
 msgid "{name} is not in use on this PC."
 msgstr "{name} non è in uso su questo PC."
@@ -5406,16 +6019,62 @@ msgstr "La tastiera e il puntatore di {name} sono su questo PC. Riporta il punta
 
 #: win_app/peers_view.py
 #, python-brace-format
+msgid "{name} is locked — unlock it at the Mac"
+msgstr "{name} è bloccato — sbloccalo sul Mac"
+
+#: win_app/peers_view.py
+#, python-brace-format
 msgid "This PC's keyboard and pointer are on {name}. Do the same again to bring them home."
 msgstr "La tastiera e il puntatore di questo PC sono su {name}. Ripeti la stessa azione per riportarli a casa."
 
 #: win_app/portable_entry.py
-msgid "Beamer Portable needs its Beamer.portable marker and a writable folder beside the app. Move the whole folder to writable storage and try again."
-msgstr "Beamer Portable richiede il marcatore Beamer.portable e una cartella scrivibile accanto all'app. Sposta l'intera cartella in un percorso scrivibile e riprova."
+msgid "BackOS Portable needs its Beamer.portable marker and a writable folder beside the app. Move the whole folder to writable storage and try again."
+msgstr "BackOS Portable richiede il marcatore Beamer.portable e una cartella scrivibile accanto all'app. Sposta l'intera cartella in un percorso scrivibile e riprova."
 
 #: win_app/portable_entry.py
-msgid "Beamer Portable"
-msgstr "Beamer Portable"
+msgid "BackOS Portable"
+msgstr "BackOS Portable"
+
+#: win_app/screenshot_win.py
+msgid "Entire screen"
+msgstr "Schermo intero"
+
+#: win_app/screenshot_win.py
+msgid "Selection"
+msgstr "Selezione"
+
+#: win_app/screenshot_win.py
+msgid "Reading text…"
+msgstr "Lettura del testo…"
+
+#: win_app/screenshot_win.py
+msgid "Pinned capture"
+msgstr "Cattura fissata"
+
+#: win_app/screenshot_win.py
+msgid "No text found"
+msgstr "Nessun testo trovato"
+
+#: win_app/screenshot_win.py
+msgid "Text could not be read"
+msgstr "Impossibile leggere il testo"
+
+#: win_app/screenshot_win.py
+msgid "Save as…"
+msgstr "Salva con nome…"
+
+#: win_app/screenshot_win.py
+msgid "Save capture as"
+msgstr "Salva cattura con nome"
+
+#: win_app/screenshot_win.py
+msgid "PNG image (*.png)"
+msgstr "Immagine PNG (*.png)"
+
+#: win_app/screenshot_win.py
+#, python-brace-format
+msgid "{colour} copied"
+msgstr "{colour} copiato"
 
 #: win_app/sender.py
 msgid "Not connected"
@@ -5467,8 +6126,8 @@ msgstr "{name} ha restituito l'input"
 
 #: win_app/sender.py
 #, python-brace-format
-msgid "Cannot switch — the desktop did not let Beamer send input to {name}"
-msgstr "Impossibile passare: il desktop non ha consentito a Beamer di inviare input a {name}"
+msgid "Cannot switch — the desktop did not let BackOS send input to {name}"
+msgstr "Impossibile passare: il desktop non ha consentito a BackOS di inviare input a {name}"
 
 #: win_app/widgets.py
 msgid "Response time: no fresh measurement"
@@ -5492,3 +6151,273 @@ msgstr "{name}, {choice}"
 #, python-brace-format
 msgid "{name}, selected"
 msgstr "{name}, selezionato"
+
+#: win_app/window_thumbs_win.py
+msgid "Window protected by Windows. Its content cannot be captured."
+msgstr "Finestra protetta da Windows. Il contenuto non può essere catturato."
+
+#: win_app/nativo/dialogs.py
+msgid "One keyboard and mouse for all your Macs and PCs."
+msgstr "Una tastiera e un mouse per tutti i tuoi Mac e PC."
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "Fuori dalla rete"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "Riduci a icona"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "Ingrandisci"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "Trova un'impostazione"
+
+#: win_app/nativo/settings_window.py
+msgid "Use one keyboard, mouse and clipboard between this PC and your Macs. Move the pointer to the edge of the screen to go to the other computer."
+msgstr "Usa una tastiera, un mouse e gli appunti tra questo PC e i tuoi Mac. Porta il puntatore al bordo dello schermo per passare all'altro computer."
+
+#: win_app/nativo/settings_window.py
+msgid "BackOS follows the Windows mode in “System”."
+msgstr "BackOS segue la modalità di Windows in “Sistema”."
+
+#: win_app/nativo/settings_window.py
+msgid "App language"
+msgstr "Lingua dell'app"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures, from both computers"
+msgstr "Finestre aperte e catture recenti, da entrambi i computer"
+
+#: win_app/nativo/settings_window.py
+msgid "Open windows and recent captures in one grid"
+msgstr "Finestre aperte e catture recenti in un'unica griglia"
+
+#: win_app/nativo/settings_window.py
+msgid "Try it now"
+msgstr "Provalo ora"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the selection"
+msgstr "Sposta la selezione"
+
+#: win_app/nativo/settings_window.py
+msgid "Next item"
+msgstr "Elemento successivo"
+
+#: win_app/nativo/settings_window.py
+msgid "Focus the window or open the capture"
+msgstr "Porta in primo piano la finestra o apri la cattura"
+
+#: win_app/nativo/settings_window.py
+msgid "Quick Look"
+msgstr "Anteprima rapida"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy the capture"
+msgstr "Copia la cattura"
+
+#: win_app/nativo/settings_window.py
+msgid "Move the capture to _desligado"
+msgstr "Sposta la cattura in _desligado"
+
+#: win_app/nativo/settings_window.py
+msgid "Sources"
+msgstr "Origini"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on this PC"
+msgstr "Finestre su questo PC"
+
+#: win_app/nativo/settings_window.py
+msgid "Windows on the Mac"
+msgstr "Finestre sul Mac"
+
+#: win_app/nativo/settings_window.py
+msgid "Shown only when the Mac shares its window list. Thumbnails need its permission."
+msgstr "Compare solo quando il Mac condivide l'elenco delle finestre. Le miniature richiedono il suo permesso."
+
+#: win_app/nativo/settings_window.py
+msgid "Full screen, window, selection or text, then mark up"
+msgstr "Schermo intero, finestra, selezione o testo, poi annota"
+
+#: win_app/nativo/settings_window.py
+msgid "Annotation color"
+msgstr "Colore delle annotazioni"
+
+#: win_app/nativo/settings_window.py
+msgid "After capturing"
+msgstr "Dopo la cattura"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy to the clipboard"
+msgstr "Copia negli appunti"
+
+#: win_app/nativo/settings_window.py
+msgid "Show the markup bar"
+msgstr "Mostra la barra di annotazione"
+
+#: win_app/nativo/settings_window.py
+msgid "Cross at the screen edge"
+msgstr "Attraversa dal bordo dello schermo"
+
+#: win_app/nativo/settings_window.py
+msgid "Push the pointer past the edge to go to the other computer"
+msgstr "Spingi il puntatore oltre il bordo per passare all'altro computer"
+
+#: win_app/nativo/settings_window.py
+msgid "Ctrl and Cmd"
+msgstr "Ctrl e Cmd"
+
+#: win_app/nativo/settings_window.py
+msgid "On the Mac, Ctrl from this PC works as Command"
+msgstr "Sul Mac, il Ctrl di questo PC funziona come Command"
+
+#: win_app/nativo/settings_window.py
+msgid "Lock both computers"
+msgstr "Blocca entrambi i computer"
+
+#: win_app/nativo/settings_window.py
+msgid "Share the clipboard"
+msgstr "Condividi gli appunti"
+
+#: win_app/nativo/settings_window.py
+msgid "Files"
+msgstr "File"
+
+#: win_app/nativo/settings_window.py
+msgid "Copy files on one computer and paste on the other"
+msgstr "Copia i file su un computer e incollali sull'altro"
+
+#: win_app/nativo/settings_window.py
+msgid "Changes right away, without restarting."
+msgstr "Cambia subito, senza riavviare."
+
+#: win_app/nativo/settings_window.py
+msgid "Notification area"
+msgstr "Area di notifica"
+
+#: win_app/nativo/settings_window.py
+msgid "Show icon in the notification area"
+msgstr "Mostra l'icona nell'area di notifica"
+
+#: win_app/nativo/settings_window.py
+msgid "Open at sign-in"
+msgstr "Apri all'accesso"
+
+#: win_app/nativo/settings_window.py
+msgid "Status"
+msgstr "Stato"
+
+#: win_app/nativo/settings_window.py
+msgid "Encryption"
+msgstr "Crittografia"
+
+#: win_app/nativo/settings_window.py
+msgid "End to end between the paired computers"
+msgstr "End-to-end tra i computer abbinati"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "visto l'ultima volta alle {time}"
+
+#: win_app/nativo/settings_window.py
+msgid "No computer paired yet"
+msgstr "Ancora nessun computer abbinato"
+
+#: win_app/nativo/settings_window.py
+msgid "Not available"
+msgstr "Non disponibile"
+
+#: win_app/nativo/settings_window.py
+msgid "From Windows (Personalization > Colors)"
+msgstr "Da Windows (Personalizzazione > Colori)"
+
+#. tray menu entry that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Windows…"
+msgstr "Finestre…"
+
+#. button that opens the Windows section (Alt+Tab), not the OS.
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Show Windows"
+msgstr "Mostra Finestre"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Overview"
+msgstr "Panoramica"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Capture"
+msgstr "Cattura"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Crossing"
+msgstr "Attraversamento"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Keyboard"
+msgstr "Tastiera"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Clipboard"
+msgstr "Appunti"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Appearance and Language"
+msgstr "Aspetto e lingua"
+
+#: win_app/nativo/texts.py
+msgctxt "section"
+msgid "Connection"
+msgstr "Connessione"
+
+#: win_app/nativo/timeline_view.py
+msgid "copy"
+msgstr "copia"
+
+#: win_app/nativo/timeline_view.py
+msgid "move to _desligado"
+msgstr "sposta in _desligado"
+
+#: win_app/nativo/timeline_view.py
+msgid "Protected by Windows"
+msgstr "Protetta da Windows"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on this PC"
+msgstr "{n} su questo PC"
+
+#: win_app/nativo/timeline_view.py
+msgid "No captures yet"
+msgstr "Ancora nessuna cattura"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on the Mac"
+msgstr "{n} sul Mac"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "Attivato"
+
+#. state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "Disattivato"

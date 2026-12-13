@@ -33,7 +33,19 @@ class StorePermissionTests(unittest.TestCase):
             "O:BAG:BAD:P" + permissions, 1, c.byref(descriptor), None))
         try:
             if not acl.a32.SetFileSecurityW(str(self.path), 0x80000005, descriptor):
-                raise c.WinError(c.get_last_error())
+                # 0x80000005 sets owner + protected DACL. O:BA (Administrators)
+                # needs an elevated token; unelevated Admin gets WinError 1307
+                # (ERROR_INVALID_OWNER). require_protected_acl correctly demands
+                # a SYSTEM/Administrators owner, so this file cannot be fully
+                # exercised without elevation. The missing-path test still runs.
+                error = c.get_last_error()
+                if error == 1307:
+                    self.skipTest(
+                        "WinError 1307: this process cannot assign Administrators "
+                        "as the file owner. require_protected_acl requires the owner "
+                        "to be SYSTEM or Administrators. Re-run this file elevated "
+                        "to exercise the real ACL inspection.")
+                raise c.WinError(error)
         finally:
             acl.k32.LocalFree(descriptor)
 

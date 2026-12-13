@@ -84,10 +84,10 @@ class I18nTests(unittest.TestCase):
     def test_automatic_takes_the_first_preferred_language_beamer_has(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("BEAMER_LANGUAGE", None)
-            self.assertEqual(i18n.resolve("auto", ["fr-FR", "it-IT", "en-GB"]), "it")
+            self.assertEqual(i18n.resolve("auto", ["nl-NL", "it-IT", "en-GB"]), "it")
             self.assertEqual(i18n.resolve("auto", ["en-US", "it"]), "en")
             self.assertEqual(i18n.resolve("auto", ["it_IT.UTF-8"]), "it")
-            self.assertEqual(i18n.resolve("auto", ["de"]), "en")
+            self.assertEqual(i18n.resolve("auto", ["nl"]), "en")
             self.assertEqual(i18n.resolve("en", ["it"]), "en")
             self.assertEqual(i18n.resolve("it", ["en"]), "it")
             self.assertEqual(i18n.resolve("xx", ["it"]), "it")

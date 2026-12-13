@@ -43,8 +43,8 @@ SCOPE = {
 OWN_ROW = N_("This PC only.")
 # The window's footer; the first sentence goes on Connection, whose changes wait for its button.
 FOOTER_APPLY = N_("Changes apply as you make them.")
-FOOTER_TRAY = N_("Closing this window keeps Beamer running in the tray.")
-FOOTER_BOTH = N_("Changes apply as you make them. Closing this window keeps Beamer running in the tray.")
+FOOTER_TRAY = N_("Closing this window keeps BackOS running in the tray.")
+FOOTER_BOTH = N_("Changes apply as you make them. Closing this window keeps BackOS running in the tray.")
 
 
 PERMISSION_STATUS_LABELS = {
@@ -55,7 +55,7 @@ PERMISSION_STATUS_LABELS = {
 
 def saved_ways_label(item, settings):
     reasons = {
-        "upgrade": N_("Before Beamer 1.5.5"), "older_version": N_("From an older Beamer"),
+        "upgrade": N_("Before BackOS 1.5.5"), "older_version": N_("From an older BackOS"),
         "sync_off": N_("When Same ways went off"), "seeded": N_("When Same ways went on"),
         "edited": N_("Before you changed it"), "restored": N_("Before a restore"),
     }
@@ -268,7 +268,7 @@ def crossing_state_sentence(paired, heard, sending, connected, armed, paused, fu
     if not armed:
         return tr("Only the shortcut is switched on; there is nothing to pause.")
     if paused:
-        return tr("Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when Beamer restarts.")
+        return tr("Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when BackOS restarts.")
     if full_screen_app is not None:
         return tr("Held: an app is full screen.")
     return tr("On. Pause it to lean on an edge without switching.")

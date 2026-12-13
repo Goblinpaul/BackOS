@@ -23,7 +23,7 @@ import motion
 import qr
 import theme
 import widgets
-from core import feature_flags, pairing, peerlist, ways as core_ways
+from core import feature_flags, pairing, peerlist, protocol, ways as core_ways
 from core.i18n import tr
 
 QR_SIDE = 176
@@ -100,7 +100,7 @@ class MachinesPanel:
         self.empty = widgets.note(tr("No machines paired yet."))
         module.add(self.empty.view)
         line = widgets.stack(vertical=False, spacing=10)
-        self.list_note = widgets.note(tr("Beamer connects to each machine on its own whenever both are running."), reading=False)
+        self.list_note = widgets.note(tr("BackOS connects to each machine on its own whenever both are running."), reading=False)
         line.addArrangedSubview_(self.list_note.view)
         module.add(line)
         return module
@@ -110,7 +110,7 @@ class MachinesPanel:
         module.add(widgets.eyebrow(tr("This Mac")))
         line = widgets.stack(vertical=False, spacing=9)
         own_name = self.settings_store.current().get("name", "")
-        name = widgets.Label(own_name or socket.gethostname().split(".")[0] or tr("Mac"),
+        name = widgets.Label(own_name or pairing.machine_name(fallback="") or tr("Mac"),
                              theme.TYPE["body"], 600)
         widgets.squeeze(name.view)
         line.addArrangedSubview_(name.view)
@@ -150,7 +150,7 @@ class MachinesPanel:
         half = widgets.stack(spacing=8)
         widgets.add(half, widgets.label(tr("Show a code on this Mac"), theme.TYPE["body"], 600))
         widgets.add(half, widgets.note(
-            tr("On the other machine, open Beamer, choose this Mac in its list and type the code.")
+            tr("On the other machine, open BackOS, choose this Mac in its list and type the code.")
         ).view)
         self.show_button = widgets.action_button(tr("Show a code"), self._show_code, style="primary")
         half.addArrangedSubview_(self.show_button.view)
@@ -870,9 +870,16 @@ class MachinesPanel:
     def _refresh_heard(self):
         service = self.service
         heard = service.machines() if service is not None else []
+        own = getattr(service, "identity", None)
+        if own is not None:
+            # This machine's own beacon is not another machine.
+            heard = [item for item in heard if protocol.read_id(item.get("id")) != bytes(own)]
+        # A dormant pairing needs setting up again, so it is listed as choosable, not paired.
+        self._saved_ids = {protocol.read_id(entry.get("id")) for entry in self.controller.book.peers()
+                           if isinstance(entry, dict) and peerlist.dormant_reason(entry) is None} - {None}
         chosen = pairing.discovery_endpoint(self.chosen) if self.chosen is not None else None
         hide = self.controller.cfg.hide_addresses
-        key = (chosen, hide, tuple(tuple(sorted((k, str(v)) for k, v in item.items())) for item in heard))
+        key = (chosen, hide, frozenset(self._saved_ids), tuple(tuple(sorted((k, str(v)) for k, v in item.items())) for item in heard))
         if key == self._heard_key:
             return
         self._heard_key = key
@@ -891,26 +898,39 @@ class MachinesPanel:
         for index, (item, shared) in enumerate(zip(heard, peerlist.sharing_a_name(heard))):
             self._heard_row(index, item, pairing.discovery_endpoint(item) == chosen, shared)
         if service is not None and service.error:
-            self.heard_empty.set(tr("Beamer cannot look for machines: {reason}").format(reason=service.error), ink="fault")
+            self.heard_empty.set(tr("BackOS cannot look for machines: {reason}").format(reason=service.error), ink="fault")
         else:
             self.heard_empty.set(
-                tr("Looking for machines running Beamer. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."), ink="ink_2")
+                tr("Looking for machines running BackOS. Open it on the other machine and it appears here; across a VPN or on guest Wi-Fi it may not, so type its address below."), ink="ink_2")
         self.heard_frame.setHidden_(not heard)
         self.heard_empty.view.setHidden_(bool(heard))
         if chosen is not None and chosen not in {pairing.discovery_endpoint(item) for item in heard}:
             self.chosen = None
             self._heard_key = None
 
+    def _heard_state(self, item):
+        """code (choosable), older (choosable, as before), paired or closed (listed, not choosable)."""
+        ident = protocol.read_id(item.get("id"))
+        if ident is not None and ident in self._saved_ids:
+            return "paired"
+        if item.get("pairing") != pairing.PAIRING_V3:
+            return "older"
+        return "code" if item.get("pair_id") is not None else "closed"
+
     def _heard_row(self, index, item, picked, shared_name):
-        older = item.get("pairing") != pairing.PAIRING_V3
-        showing = item["pair_id"] is not None and not older
+        state = self._heard_state(item)
+        older = state == "older"
+        showing = state == "code"
         row = widgets.pressable(lambda index=index: self._choose(index), "well" if picked else "ground",
                                 role=AppKit.NSAccessibilityRadioButtonRole)
+        row.enabled = state in ("code", "older")
         row.ring_inset = 1.0
         platform = machines.platform_name(item.get("platform") or "")
         # Translators: {name} and {address} come from the other machine.
-        sentence = (tr("{name}, {address}, older Beamer") if older else
-                    tr("{name}, {address}, showing a code") if showing else tr("{name}, {address}"))
+        sentence = {"older": tr("{name}, {address}, older BackOS"),
+                    "code": tr("{name}, {address}, showing a code"),
+                    "paired": tr("{name}, {address}, already paired"),
+                    "closed": tr("{name}, {address}, open pairing on it")}[state]
         row.setAccessibilityLabel_(self._shown(sentence.format(name=item["name"], address=item["address"])))
         line = widgets.stack(vertical=False, spacing=9)
         led = widgets.LED()
@@ -924,7 +944,9 @@ class MachinesPanel:
         name.view.widthAnchor().constraintGreaterThanOrEqualToConstant_(100).setActive_(True)
         # A current machine's row always says where it is; an older one's only where its name is shared.
         where = self._shown(item["address"]) if shared_name or not older else ""
-        detail = " · ".join(part for part in ("Older Beamer" if older else platform, where) if part)
+        label = {"older": tr("Older BackOS"), "code": tr("showing a code"), "paired": tr("Already paired"),
+                 "closed": tr("Open pairing on it")}[state]
+        detail = " · ".join(part for part in ((platform if not older else ""), where, label) if part)
         detail_label = widgets.Label(detail, theme.TYPE["small"], ink="amber" if older else "ink_3")
         detail_label.view.setToolTip_(detail)
         detail_label.view.setAccessibilityLabel_(detail)
@@ -951,7 +973,7 @@ class MachinesPanel:
         if chosen.get("pairing") != pairing.PAIRING_V3:
             self._say(peerlist.pairing_error_text(pairing.PairingError(pairing.ERROR_VERSION), chosen["name"]), "fault")
         elif chosen["pair_id"] is None:
-            self._say(tr("{name} is not showing a code yet. Show one in Beamer on it first.").format(name=chosen["name"]))
+            self._say(tr("{name} is not showing a code yet. Show one in BackOS on it first.").format(name=chosen["name"]))
         else:
             self._say(tr("Six digits, as shown on {name}.").format(name=chosen["name"]))
 

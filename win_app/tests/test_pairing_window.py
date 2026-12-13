@@ -623,7 +623,7 @@ class PairingSheetWindowTest(unittest.TestCase):
                "pairing": 2, "platform": None}
         self.window.sheet.set_machines([old])
         button = self.window.sheet.group.buttons()[0]
-        self.assertIn("Older Beamer", button.text())
+        self.assertIn("Older BackOS", button.text())
         button.click()
         self.assertEqual(self.window.sheet.pair_note.text(),
                          peerlist.pairing_error_text(pairing.PairingError(pairing.ERROR_VERSION), "Old Mac"))
@@ -652,12 +652,65 @@ class PairingSheetWindowTest(unittest.TestCase):
         self.assertEqual(len(texts), 2)
         self.assertFalse([text for text in texts if "192.168.50.22" in text or "169.254.3.7" in text], texts)
 
-    def test_only_a_machine_showing_a_code_is_listed(self):
+    def test_a_machine_not_showing_a_code_is_listed_but_cannot_be_chosen(self):
         quiet = {"name": "Quiet", "address": "192.0.2.61", "port": 24820, "reply_port": 24821, "pair_id": None,
                  "pairing": 3, "platform": "macos"}
         self.window.sheet.set_machines([quiet])
-        self.assertEqual(self.window.sheet.group.buttons(), [])
+        buttons = self.window.sheet.group.buttons()
+        self.assertEqual([b.text() for b in buttons], ["Quiet  ·  Mac  ·  Open pairing on it"])
+        self.assertFalse(buttons[0].isEnabled())
+        self.assertTrue(self.window.sheet.none_heard.isHidden())
+
+    def test_nothing_heard_says_so(self):
+        self.window.sheet.set_machines([])
         self.assertFalse(self.window.sheet.none_heard.isHidden())
+
+    def test_the_four_states_and_who_can_be_chosen(self):
+        from core import protocol
+        ident = bytes(range(1, 17))
+        base = {"port": 24820, "reply_port": 24821, "pairing": 3, "platform": "windows"}
+        machines = [
+            dict(base, name="A-Code", address="192.0.2.11", pair_id="p1"),
+            dict(base, name="B-Old", address="192.0.2.12", pair_id=None, pairing=2),
+            dict(base, name="C-Paired", address="192.0.2.13", pair_id="p3", id=protocol.id_text(ident)),
+            dict(base, name="D-Closed", address="192.0.2.14", pair_id=None),
+        ]
+        sheet = self.window.sheet
+        sheet.set_machines(machines, self.window._shown, frozenset({ident}))
+        buttons = sheet.group.buttons()
+        self.assertEqual([b.text().rsplit("  ·  ", 1)[1] for b in buttons],
+                         ["showing a code", "Older BackOS", "Already paired", "Open pairing on it"])
+        self.assertEqual([b.isEnabled() for b in buttons], [True, True, False, False])
+        sheet.code.setText("482913")
+        sheet._typed_code("482913")
+        for index, expected in enumerate([True, False, False, False]):
+            if buttons[index].isEnabled():
+                buttons[index].click()
+            self.assertEqual(sheet.pair_button.isEnabled(), expected, index)
+
+    def test_a_dormant_pairing_showing_a_code_can_be_chosen_again(self):
+        from unittest import mock
+        from core import protocol
+        ident = bytes(range(1, 17))
+        heard = dict(self.STUDIO, name="C-Paired", id=protocol.id_text(ident), pair_id="p3")
+        live = {"id": protocol.id_text(ident), "name": "C-Paired", "platform": "windows"}
+        stale = dict(live, dormant=True, dormant_reason="forgotten")
+        self.window._pairing_open = True
+        with mock.patch.object(self.service, "machines", return_value=[heard], create=True):
+            for saved, text, enabled in ((live, "Already paired", False), (stale, "showing a code", True)):
+                with mock.patch.object(self.window.book, "peers", return_value=[saved]):
+                    self.window._refresh_pairing()
+                button = self.window.sheet.group.buttons()[0]
+                self.assertEqual(button.text().rsplit("  ·  ", 1)[1], text)
+                self.assertEqual(button.isEnabled(), enabled)
+
+    def test_this_machine_is_not_listed(self):
+        from core import protocol
+        own = bytes(range(21, 37))
+        mine = dict(self.STUDIO, name="Me", id=protocol.id_text(own))
+        self.window.sheet.set_machines([mine, self.STUDIO], self.window._shown, frozenset(), own)
+        self.assertEqual([b.text() for b in self.window.sheet.group.buttons()],
+                         ["Studio  ·  Windows  ·  showing a code"])
 
     def test_pair_waits_for_a_chosen_machine_or_an_address_and_six_digits(self):
         sheet = self.window.sheet
@@ -734,6 +787,17 @@ class PairingSheetWindowTest(unittest.TestCase):
         self.assertTrue(self.window.sheet.qr.isHidden())
         self.assertNotIn("192.0.2.5", self.window.sheet.address_note.text())
         self.assertIn("Hide addresses", self.window.sheet.qr_caption.text())
+
+
+def setUpModule():
+    # The PC's real monitors stay out of the crossing math (display_map_fixture.pin_one_display).
+    import display_map_fixture
+    global _unpin_display
+    _unpin_display = display_map_fixture.pin_one_display()
+
+
+def tearDownModule():
+    _unpin_display()
 
 
 if __name__ == "__main__":

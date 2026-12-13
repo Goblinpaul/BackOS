@@ -146,6 +146,17 @@ class LinkSetTest(unittest.TestCase):
         links.sync([{"token": TOKEN, "host": "192.0.2.10"}])
         self.assertNotIn("hardware", made[0].callbacks)
 
+    def test_locked_follows_the_links_peer_locked_and_is_false_without_a_link(self):
+        class Locking(FakeLink):
+            peer_locked = True
+
+        links = sender.LinkSet(SimpleNamespace(_book=None, _identity=None, _hardware=None, _peers={}), is_local=lambda host: False, link_class=Locking)
+        self.assertFalse(links.locked(TOKEN))
+        links.sync([{"token": TOKEN, "host": "192.0.2.10"}])
+        self.assertTrue(links.locked(TOKEN))
+        links._links[TOKEN].peer_locked = False
+        self.assertFalse(links.locked(TOKEN))
+
 
 if __name__ == "__main__":
     unittest.main()

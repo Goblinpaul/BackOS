@@ -109,8 +109,13 @@ def exercise(window, app, output=None, snapshot=None):
         window._select_page("overview")
         for name, field in (("updates_switch", "check_updates"),
                             ("hold_switch", "hold_full_screen"),
-                            ("same_switch", "same_on_both"), ("logon_switch", None)):
+                            ("same_switch", "same_on_both")):
             toggle(name, getattr(window, name), field)
+        # WindowsOS: Windows has three start modes (a Choice); Linux keeps the switch.
+        if getattr(window, "logon_choice", None) is not None:
+            choice("logon-mode", window.logon_choice)
+        else:
+            toggle("logon_switch", window.logon_switch)
         click("redirect", window.redirect_button)
         click("redirect-return", window.redirect_button)
         click("pause", window.pause_button)

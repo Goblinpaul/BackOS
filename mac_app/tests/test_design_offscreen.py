@@ -1,5 +1,6 @@
 """Real AppKit regressions without ever ordering or activating a window."""
 
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import unittest
 import time
 from unittest import mock

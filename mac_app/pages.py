@@ -20,7 +20,7 @@ PAGES = (
      N_("Where input is, whether each link is up, and the controls you reach for every day. Pair your "
      "machines here first.")),
     ("permissions", N_("Permissions"), "lock.shield",
-     N_("macOS must allow Beamer to read this Mac's input and to move its pointer and type when another machine drives it.")),
+     N_("macOS must allow BackOS to read this Mac's input and to move its pointer and type when another machine drives it.")),
     ("crossing", N_("Crossing"), "cursorarrow.motionlines",
      N_("Drag a machine on the map to where it sits. The ledger says how each one is reached; click a row to pick it on the map.")),
     ("keyboard", N_("Keyboard"), "keyboard",
@@ -44,12 +44,12 @@ OWN_ROW = N_("This Mac only.")
 OWN_NOTCH = N_("The notch is this Mac only.")
 # The window's footer, and the pages where its first sentence would be untrue.
 FOOTER_APPLIES = N_("Changes apply as you make them.")
-FOOTER_RUNNING = N_("Closing this window keeps Beamer running in the menu bar.")
+FOOTER_RUNNING = N_("Closing this window keeps BackOS running in the menu bar.")
 EXPLICIT_PAGES = ("connection",)
 
 
 def footer(page):
-    return tr(FOOTER_RUNNING) if page in EXPLICIT_PAGES else tr("Changes apply as you make them. Closing this window keeps Beamer running in the menu bar.")
+    return tr(FOOTER_RUNNING) if page in EXPLICIT_PAGES else tr("Changes apply as you make them. Closing this window keeps BackOS running in the menu bar.")
 
 
 def opening_page(last, accessibility, input_monitoring):
@@ -330,7 +330,7 @@ def crossing_state_sentence(paired, sending, connected, armed, paused, full_scre
     if not armed:
         return tr("Only the shortcut is switched on; there is nothing to pause.")
     if paused:
-        return tr("Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when Beamer restarts.")
+        return tr("Pauses pointer crossing through this screen, including another machine's pointer. Shortcuts and jump keys still work. Resets when BackOS restarts.")
     if full_screen_app is not None:
         return tr("Held: an app is full screen.")
     return tr("On. Pause it to lean on an edge without switching.")

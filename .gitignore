@@ -27,3 +27,6 @@ docs/pdf/
 
 # Offscreen audit fixtures, measurements and renders.
 /renders/
+
+# Valores locais do usuario (alias/IP do Mac); veja tools/local.env.example
+tools/local.env

@@ -68,6 +68,9 @@ CLIPBOARD_MAX_BYTES = 256 * 1024
 # 0.1s on wired gigabit and half a second on decent Wi-Fi. Beyond it the text still goes.
 CLIPBOARD_IMAGE_MAX_BYTES = 8 * 1024 * 1024
 CLIPBOARD_IMAGE_PNG = "png"
+# Optional cap + field: a do-not-keep copy (password-manager mark, etc.).
+# Older peers ignore an unknown cap and an unknown key in data (WIRE.md Encodings).
+CLIPBOARD_SENSITIVE_CAP = "clipboard_sensitive"
 # What a PNG may decode to, checked from its bytes first (png_fits): 2^25 pixels holds an 8K screen
 # (7680x4320 is 33,177,600) and is 128 MiB as 8-bit RGBA, 256 MiB at 16 bits a channel, where a
 # few compressed megabytes could otherwise claim gigabytes. Metadata a decoder inflates (colour profiles, compressed text) is held
@@ -110,6 +113,8 @@ MSG_SWITCH = "switch"
 MSG_ARRANGEMENT = "arrangement"
 MSG_SETTINGS = "settings"
 MSG_IDENTIFY_SCREENS = "identify_screens"
+# WindowsOS: the sender locked; the recipient locks too (core/lock_all.py). Optional, "lock" cap.
+MSG_LOCK = "lock"
 
 # System trackpad gestures. The Mac classifies one at the end of the movement and sends a
 # single message; the name is the finger motion, not its meaning, so the receiver decides
@@ -271,15 +276,17 @@ def scroll_msg(dy, dx=0.0, mode: str = "line") -> dict:
     return {"type": MSG_SCROLL, "data": {"dy": dy, "dx": dx, "mode": mode}}
 
 
-def clipboard_msg(text: str = None, image: bytes = None) -> dict:
+def clipboard_msg(text: str = None, image: bytes = None, sensivel: bool = False) -> dict:
     """Whatever was on the clipboard at the switch: `text`, and an optional PNG under `image`
-    (base64) with `image_format` naming it. Each key is omitted when absent (WIRE.md section 3)."""
+    (base64) with `image_format` naming it. `sensivel` is included only when True, so a peer that does not know the key is unchanged (WIRE.md section 3)."""
     data = {}
     if text is not None:
         data["text"] = text
     if image is not None:
         data["image"] = base64.b64encode(image).decode("ascii")
         data["image_format"] = CLIPBOARD_IMAGE_PNG
+    if sensivel is True:
+        data["sensivel"] = True
     return {"type": MSG_CLIPBOARD, "data": data}
 
 
@@ -300,6 +307,16 @@ def clipboard_image(data) -> bytes:
     except (binascii.Error, ValueError):
         return None
     return image if png_fits(image) else None
+
+
+def clipboard_summary(text=None, image=None) -> str:
+    """What a clipboard holds, for the log: sizes only, never the content."""
+    parts = []
+    if text:
+        parts.append("text, %d characters" % len(text))
+    if image is not None:
+        parts.append("image, %d bytes" % len(image))
+    return " + ".join(parts) or "nothing"
 
 
 def png_fits(image) -> bool:
@@ -396,6 +413,178 @@ def read_identify_screens(message):
             or len(set(displays.values())) != len(displays)):
         return None
     return dict(displays)
+
+
+def lock_msg() -> dict:
+    """WindowsOS: this machine locked; lock yours. Sent only to peers with the "lock" capability."""
+    return {"type": MSG_LOCK, "data": {}}
+
+
+def read_lock(message) -> bool:
+    parsed = read_message(message)
+    return parsed is not None and parsed[0] == MSG_LOCK
+
+
+# Janelas (WIRE.md section 10, `windows`): the PC asks a Mac for its open windows and the Mac
+# answers on the same sealed link. There is no capability for it: hello and welcome hold at most
+# MAX_CAPS (16) caps and both apps already send 16 with `wos_files` on, so a 17th would make an
+# older peer refuse the hello. An older peer drops the unknown `windows_ask` without a word
+# (receiver._dispatch, the Mac bridge logs it at debug), never answers, and the PC keeps showing
+# its own windows only: the Mac lane appears once a valid answer has arrived, nothing waits.
+MSG_WINDOWS_ASK = "windows_ask"
+MSG_WINDOWS = "windows"
+# Limits of one answer. The whole message stays under SMALL_MESSAGE_BYTES (64 KiB), so it never
+# takes the large-frame path a clipboard takes (no ack pause, never dropped as "not due").
+WINDOWS_MAX = 64                     # windows in one answer; the rest are left out
+WINDOWS_TITLE_CHARS = 256            # a longer title is cut
+WINDOWS_APP_CHARS = 64               # a longer app name is cut
+WINDOWS_THUMB_BYTES = 12 * 1024      # one thumbnail, PNG or JPEG, before base64
+WINDOWS_THUMB_SIDE = 480             # each side of a thumbnail, in pixels
+WINDOWS_MESSAGE_BYTES = 60 * 1024    # the whole answer as sent; thumbnails go in order until it is full
+WINDOWS_ID_MAX = 0xFFFFFFFF          # kCGWindowNumber is a 32-bit id
+# Why an answer carries no thumbnails: "ok" (some may still be missing), "denied" (Screen Recording
+# is not granted on the Mac; it is never asked for from here) or "off" (not asked, or unavailable).
+WINDOWS_THUMBS = ("ok", "denied", "off")
+_JPEG_SOF = frozenset({0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF})
+
+
+def windows_ask_msg(thumbs: bool = True) -> dict:
+    """The PC's question: the open windows, with thumbnails when `thumbs`."""
+    return {"type": MSG_WINDOWS_ASK, "data": {"thumbs": thumbs is True}}
+
+
+def read_windows_ask(message):
+    """{"thumbs": bool} for a valid `windows_ask`, else None."""
+    parsed = read_message(message)
+    if parsed is None or parsed[0] != MSG_WINDOWS_ASK:
+        return None
+    thumbs = parsed[1].get("thumbs", False)
+    if not isinstance(thumbs, bool):
+        return None
+    return {"thumbs": thumbs}
+
+
+def _jpeg_size(data: bytes):
+    """(width, height) from a JPEG's first frame header, or None. Reads markers only."""
+    if not data.startswith(b"\xff\xd8"):
+        return None
+    at = 2
+    while at + 4 <= len(data):
+        if data[at] != 0xFF:
+            return None
+        marker = data[at + 1]
+        if marker == 0xFF:
+            at += 1
+            continue
+        if marker in (0x01, 0xD8) or 0xD0 <= marker <= 0xD7:
+            at += 2
+            continue
+        if marker in (0xD9, 0xDA):
+            return None
+        length = int.from_bytes(data[at + 2:at + 4], "big")
+        if length < 2:
+            return None
+        if marker in _JPEG_SOF:
+            if at + 9 > len(data) or length < 7:
+                return None
+            height = int.from_bytes(data[at + 5:at + 7], "big")
+            width = int.from_bytes(data[at + 7:at + 9], "big")
+            return width, height
+        at += 2 + length
+    return None
+
+
+def thumb_fits(image) -> bool:
+    """Whether `image` may be decoded as a Janelas thumbnail: PNG (png_fits) or JPEG, at most
+    WINDOWS_THUMB_BYTES, each side 1 to WINDOWS_THUMB_SIDE pixels, judged from its bytes alone."""
+    if not isinstance(image, (bytes, bytearray)) or not 0 < len(image) <= WINDOWS_THUMB_BYTES:
+        return False
+    image = bytes(image)
+    if image.startswith(PNG_SIGNATURE):
+        if not png_fits(image) or len(image) < 24:
+            return False
+        width, height = struct.unpack(">II", image[16:24])
+    else:
+        size = _jpeg_size(image)
+        if size is None:
+            return False
+        width, height = size
+    return 1 <= width <= WINDOWS_THUMB_SIDE and 1 <= height <= WINDOWS_THUMB_SIDE
+
+
+def _printable(text: str, limit: int) -> str:
+    """`text` without control characters, each run of them one space, cut to `limit` characters."""
+    cleaned = "".join(ch if ch.isprintable() else " " for ch in text)
+    return " ".join(cleaned.split())[:limit]
+
+
+def windows_msg(windows, thumbs: str = "off") -> dict:
+    """The Mac's answer. `windows`: in order, dicts with `id` (int), `title`, `app` and optionally
+    `thumb` (PNG or JPEG bytes). Titles and app names are cleaned and cut, at most WINDOWS_MAX
+    windows go, and the whole message stays within WINDOWS_MESSAGE_BYTES: windows are added while
+    they fit, then thumbnails, in order, while they fit. A thumbnail thumb_fits refuses is left out."""
+    state = thumbs if thumbs in WINDOWS_THUMBS else "off"
+    entries, pictures, seen = [], [], set()
+    budget = WINDOWS_MESSAGE_BYTES - len(dumps_message({"type": MSG_WINDOWS, "data": {"windows": [], "thumbs": state}}))
+    for window in windows:
+        if len(entries) >= WINDOWS_MAX:
+            break
+        wid = window.get("id")
+        if type(wid) is not int or not 0 <= wid <= WINDOWS_ID_MAX or wid in seen:
+            continue
+        entry = {"id": wid, "title": _printable(str(window.get("title") or ""), WINDOWS_TITLE_CHARS),
+                 "app": _printable(str(window.get("app") or ""), WINDOWS_APP_CHARS)}
+        cost = len(dumps_message(entry)) + (1 if entries else 0)
+        if cost > budget:
+            break
+        budget -= cost
+        seen.add(wid)
+        entries.append(entry)
+        pictures.append(window.get("thumb"))
+    for entry, picture in zip(entries, pictures):
+        if state != "ok" or not thumb_fits(picture):
+            continue
+        encoded = base64.b64encode(bytes(picture)).decode("ascii")
+        cost = len(',"thumb":""') + len(encoded)
+        if cost <= budget:
+            budget -= cost
+            entry["thumb"] = encoded
+    return {"type": MSG_WINDOWS, "data": {"windows": entries, "thumbs": state}}
+
+
+def read_windows(message):
+    """{"windows": [{"id", "title", "app", "thumb" (bytes or None)}], "thumbs": state} for a valid
+    answer, else None. A window that breaks the shape refuses the whole answer; a thumbnail that is
+    not usable only drops that thumbnail (the tile shows the glyph)."""
+    parsed = read_message(message)
+    if parsed is None or parsed[0] != MSG_WINDOWS:
+        return None
+    data = parsed[1]
+    items, state = data.get("windows"), data.get("thumbs", "off")
+    if not isinstance(items, list) or len(items) > WINDOWS_MAX or state not in WINDOWS_THUMBS:
+        return None
+    out, seen = [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return None
+        wid, title, app = item.get("id"), item.get("title"), item.get("app")
+        if (type(wid) is not int or not 0 <= wid <= WINDOWS_ID_MAX or wid in seen
+                or not isinstance(title, str) or len(title) > WINDOWS_TITLE_CHARS
+                or not isinstance(app, str) or len(app) > WINDOWS_APP_CHARS):
+            return None
+        seen.add(wid)
+        picture = None
+        encoded = item.get("thumb")
+        if isinstance(encoded, str) and len(encoded) <= WINDOWS_THUMB_BYTES * 4 // 3 + 4:
+            try:
+                picture = base64.b64decode(encoded, validate=True)
+            except (binascii.Error, ValueError):
+                picture = None
+            if not thumb_fits(picture):
+                picture = None
+        out.append({"id": wid, "title": _printable(title, WINDOWS_TITLE_CHARS),
+                    "app": _printable(app, WINDOWS_APP_CHARS), "thumb": picture})
+    return {"windows": out, "thumbs": state}
 
 
 def gesture_msg(name: str) -> dict:
@@ -1278,7 +1467,12 @@ def read_clipboard(message):
         return None
     if text is not None and _utf8_size(text) > CLIPBOARD_MAX_BYTES:
         text = None
-    return {"text": text, "image": clipboard_image(data)}
+    read = {"text": text, "image": clipboard_image(data)}
+    # Only a literal true counts; a missing or unknown value is ignored, so an older
+    # message and a typo on this key still deliver the text and image.
+    if data.get("sensivel") is True:
+        read["sensivel"] = True
+    return read
 
 
 def arrangement_v6(edge: str, set_at: int, by: bytes, way_back=None, way_back_by=None) -> dict:

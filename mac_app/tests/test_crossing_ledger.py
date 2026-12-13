@@ -1,5 +1,6 @@
 """Direction A section 9: native ledger controls, round trips and accessibility."""
 
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import copy
 import itertools
 from unittest import mock

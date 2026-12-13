@@ -11,6 +11,7 @@ import socket
 import unittest
 
 from core.i18n import install
+from core.i18n import LANGUAGES  # WindowsOS: every self-named language, "Português (Brasil)" included
 
 
 def walk(AppKit, view):
@@ -46,12 +47,13 @@ class PseudoLanguageTests(_Localised):
     def test_settings_pages_and_pairing_window_translate_visible_text(self):
         from mac_app.tests.design_offscreen import settle
         from mac_app.key_codes import KEY_SYMBOLS, KEY_TITLES
+        from core import pairing
 
         control = self.control
         # The synthetic config supplies the peer, its address and port; the machine running the test
         # shows its own name; recorded keys show their names and glyphs.
         supplied = {"Windows PC", "192.0.2.20", "24820", "synthetic-render-only",
-                    socket.gethostname(), socket.gethostname().split(".", 1)[0]}
+                    socket.gethostname(), socket.gethostname().split(".", 1)[0], pairing.machine_name()}
         supplied.update(KEY_TITLES.values())
         supplied.update(KEY_SYMBOLS.values())
         supplied.update(f"{symbol} {KEY_TITLES[key]}" for key, symbol in KEY_SYMBOLS.items())
@@ -91,7 +93,7 @@ class PseudoLanguageTests(_Localised):
         if re.fullmatch(r"— (?:ms|px|pt|s)", text):
             return
         # Language names stay in their own language; key symbols and the product name are not prose.
-        if text in {"Beamer", "English", "Italiano", "⌃", "⌥", "⇧", "⌘"}:
+        if text in {"Beamer", "BackOS", "English", "Italiano", "⌃", "⌥", "⇧", "⌘", *LANGUAGES.values()}:
             return
         self.assertTrue(text.startswith("⟦") and text.endswith("⟧"), repr(text))
 

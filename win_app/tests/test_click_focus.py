@@ -95,7 +95,8 @@ class ClickFocusTests(unittest.TestCase):
     def controls(self):
         found = {}
         kinds = {
-            "choice": (QPushButton, lambda w: w.property("vernier") == "choice"),
+            # Enabled only: the start-mode choice is disabled when running from source (no exe).
+            "choice": (QPushButton, lambda w: w.property("vernier") == "choice" and w.isEnabled()),
             "tile": (widgets._Tile, lambda _w: True),
             "swatch": (widgets._Swatch, lambda _w: True),
             "switch": (widgets.Switch, lambda _w: True),

@@ -360,7 +360,7 @@ class SettingsBehaviourTests(TestCase):
         self.assertEqual(state["path"], [IDS[0], IDS[1]])
 
     def test_compatible_design_not_yet_received_is_not_labelled_old(self):
-        waiting = "Design not available yet: connect to this machine with Beamer 1.5.0 beta.6 or later."
+        waiting = "Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later."
         app = status_fixture(self.platform, {IDS[0]: {"settings", "design_sync"}})
         self.assertNotIn("Needs beta.6 or later", app.status_titles[1])
         self.assertEqual(app.status_titles[1], "Leader")

@@ -36,6 +36,7 @@ from core import portable_runtime
 from core.portable_store import PortableStoreError
 from core.pairing import local_address_towards
 import tokens
+import app_dir
 
 LOGGER = logging.getLogger(__name__)
 _PROFILE_LOAD_NOTES = {}
@@ -171,6 +172,14 @@ class Config:
     # Only the machine in use shows a pointer: this PC's while it drives another, and after a driver
     # lets go of it until it moves (core/idle_pointer). This machine's own choice, never shared.
     hide_idle_pointer: bool = True
+    # This PC's own choice, never shared: keep the in-memory history of what was copied.
+    clipboard_history: bool = True
+    # This PC's own choice, never shared: send and receive copied files (cap `wos_files`). Off until chosen.
+    files: bool = False
+    # This PC's own choice, never shared: lock the other machines when this one locks, and obey their lock.
+    lock_all: bool = True
+    # This PC's own choice, never shared: hold the PC awake while another machine drives it.
+    keep_awake: bool = True
     # Linux on Wayland: a key combination bound through the desktop's GlobalShortcuts portal sends
     # input out while it is at home, where the double-tap cannot be seen. Off until chosen, since
     # turning it on asks the desktop's permission. This machine's own choice, never shared.
@@ -193,6 +202,8 @@ class Config:
     # The window's own palette: follow Windows, or keep one. tokens.APPEARANCES is the home of
     # these three values.
     appearance: str = "system"
+    # Normal frame of the nativo settings window, "x,y,w,h,dpr" (empty = first open, centered).
+    settings_window_geometry: str = ""
     # This machine's identity from settings.json (WIRE.md section 1), for the links and Same on all
     # machines; empty until a settings file has given it one. The id never changes once made.
     machine_id: str = ""
@@ -227,10 +238,7 @@ def default_config() -> Config:
 def default_config_path() -> Path:
     if portable_runtime.enabled():
         return portable_runtime.settings_path()
-    base = os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_CONFIG_HOME")
-    if base:
-        return Path(base) / "Beamer" / "settings.json"
-    return Path.home() / ".config" / "Beamer" / "settings.json"
+    return app_dir.app_dir() / app_dir.SETTINGS_NAME
 
 
 def legacy_config_path(path: Path) -> Path:
@@ -278,6 +286,14 @@ def validate_config(config: Config) -> None:
         raise ConfigError("show_in_tray must be true or false")
     if not isinstance(config.hide_idle_pointer, bool):
         raise ConfigError("hide_idle_pointer must be true or false")
+    if not isinstance(config.clipboard_history, bool):
+        raise ConfigError("clipboard_history must be true or false")
+    if not isinstance(config.files, bool):
+        raise ConfigError("files must be true or false")
+    if not isinstance(config.lock_all, bool):
+        raise ConfigError("lock_all must be true or false")
+    if not isinstance(config.keep_awake, bool):
+        raise ConfigError("keep_awake must be true or false")
     if not isinstance(config.home_shortcut, bool):
         raise ConfigError("home_shortcut must be true or false")
     if not isinstance(config.mac_hardware_address, str):
@@ -430,6 +446,10 @@ def config_from_dict(raw: dict) -> Config:
             hold_full_screen=raw.get("hold_full_screen", False),
             show_in_tray=raw.get("show_in_tray", True),
             hide_idle_pointer=raw.get("hide_idle_pointer", True),
+            clipboard_history=raw.get("clipboard_history", True),
+            files=raw.get("files", False),
+            lock_all=raw.get("lock_all", True),
+            keep_awake=raw.get("keep_awake", True),
             home_shortcut=raw.get("home_shortcut", False),
             mac_hardware_address=raw.get("mac_hardware_address", "") or "",
             mac_host=raw.get("mac_host", "") or "",
@@ -439,6 +459,7 @@ def config_from_dict(raw: dict) -> Config:
             ignored_inputs=raw.get("ignored_inputs", []),
             mouse_only=raw.get("mouse_only", False),
             appearance=raw.get("appearance") if raw.get("appearance") in tokens.APPEARANCES else "system",
+            settings_window_geometry=str(raw.get("settings_window_geometry", "") or ""),
             machine_id=raw.get("machine_id", "") or "",
             name=raw.get("name", "") or "",
             layout=raw.get("layout", {}) or {},
@@ -516,6 +537,10 @@ def config_to_dict(config: Config) -> dict:
         "hold_full_screen": config.hold_full_screen,
         "show_in_tray": config.show_in_tray,
         "hide_idle_pointer": config.hide_idle_pointer,
+        "clipboard_history": config.clipboard_history,
+        "files": config.files,
+        "lock_all": config.lock_all,
+        "keep_awake": config.keep_awake,
         "home_shortcut": config.home_shortcut,
         "mac_hardware_address": config.mac_hardware_address,
         "mac_host": config.mac_host,
@@ -525,6 +550,7 @@ def config_to_dict(config: Config) -> dict:
         "ignored_inputs": list(config.ignored_inputs),
         "mouse_only": config.mouse_only,
         "appearance": config.appearance,
+        "settings_window_geometry": config.settings_window_geometry,
         "machine_id": config.machine_id,
         "name": config.name,
         "layout": config.layout,
@@ -754,11 +780,32 @@ def _write_json(path: Path, payload: dict) -> None:
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary_path, path)
+        _replace_retrying(temporary_path, path)
         temporary_path = None
     finally:
         if temporary_path is not None:
             temporary_path.unlink(missing_ok=True)
+
+
+# WindowsOS: on Windows a scanner, the indexer or a sync tool can hold the new or the old file open
+# for an instant, and the rename then fails with WinError 5 (MEDIDO: test_crossing_ledger in the
+# battery, volta 9). A few short retries ride it out; anything else, or a lock that stays, still raises.
+_REPLACE_DELAYS = (0.02, 0.04, 0.08, 0.16, 0.32)
+
+
+def _replace_retrying(source: Path, target: Path, *, sleep=None) -> None:
+    if os.name != "nt":
+        os.replace(source, target)
+        return
+    import time
+    pause = sleep or time.sleep
+    for delay in _REPLACE_DELAYS:
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            pause(delay)
+    os.replace(source, target)
 
 
 def _read_object(path: Path):

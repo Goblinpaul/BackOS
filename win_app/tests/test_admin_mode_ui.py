@@ -128,11 +128,11 @@ class SignInHintTests(unittest.TestCase):
     def hint(self, *, admin_on, enabled):
         import admin_mode
         import autostart_win
-        page = SimpleNamespace(_set_start_at_logon=Mock())
+        page = SimpleNamespace(_set_start_at_logon=Mock(), _set_start_mode=Mock())
         with patch.object(admin_mode, "enabled", return_value=admin_on), \
                 patch.object(autostart_win, "installed_exe", return_value=r"C:\Synthetic\Beamer.exe"), \
                 patch.object(autostart_win, "can_run_for_current_user", return_value=True), \
-                patch.object(autostart_win, "is_enabled", return_value=enabled):
+                patch.object(autostart_win, "start_mode", return_value="windows" if enabled else "manual"):
             module = kvm.WindowsApplication._sign_in_module(page)
         return page.logon_hint.text()
 

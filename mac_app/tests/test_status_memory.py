@@ -1,4 +1,5 @@
 """Status refreshes retain current controls, not every control they replace."""
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import gc
 import unittest
 import weakref

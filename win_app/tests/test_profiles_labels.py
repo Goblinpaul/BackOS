@@ -12,8 +12,8 @@ import pages_win
 class SavedWaysLabelsTests(unittest.TestCase):
     def test_archive_reasons_and_day_first_date(self):
         stamp = time.mktime((2026, 10, 14, 12, 0, 0, 0, 0, -1))
-        for reason, words in (("upgrade", "Before Beamer 1.5.5"),
-                              ("older_version", "From an older Beamer"),
+        for reason, words in (("upgrade", "Before BackOS 1.5.5"),
+                              ("older_version", "From an older BackOS"),
                               ("sync_off", "When Same ways went off"),
                               ("seeded", "When Same ways went on"),
                               ("edited", "Before you changed it"),

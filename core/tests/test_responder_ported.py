@@ -122,24 +122,24 @@ class StatusText(Case):
     def test_a_version_5_preamble_names_the_peer_as_older(self):
         self.machine.settings.peer(TOKENS[B])["host"] = "127.0.0.1"
         self.raw().sendall(b"BEAMY\x05" + os.urandom(8))
-        expected = (ServerState.ERROR, "Update Beamer on Bee: it is older than this one")
+        expected = (ServerState.ERROR, "Update BackOS on Bee: it is older than this one")
         self.assertTrue(wait_for(lambda: expected in self.machine.statuses), self.machine.statuses)
 
     def test_a_version_7_preamble_names_the_peer_as_newer(self):
         self.machine.settings.peer(TOKENS[B])["host"] = "127.0.0.1"
         self.raw().sendall(b"BEAMY\x07" + os.urandom(8))
-        expected = (ServerState.ERROR, "Bee runs a newer Beamer: update Beamer on this machine")
+        expected = (ServerState.ERROR, "Bee runs a newer BackOS: update BackOS on this machine")
         self.assertTrue(wait_for(lambda: expected in self.machine.statuses), self.machine.statuses)
 
     def test_a_cleartext_frame_from_before_version_4_names_the_peer(self):
         self.machine.settings.peer(TOKENS[B])["host"] = "127.0.0.1"
         self.raw().sendall(protocol.legacy_frame({"type": "hello", "data": {"token": "x", "version": 3}}))
-        expected = (ServerState.ERROR, "Update Beamer on Bee: it is older than this one")
+        expected = (ServerState.ERROR, "Update BackOS on Bee: it is older than this one")
         self.assertTrue(wait_for(lambda: expected in self.machine.statuses), self.machine.statuses)
 
     def test_an_address_no_peer_has_is_named_as_it_is(self):
         self.raw().sendall(b"BEAMY\x05" + os.urandom(8))
-        expected = (ServerState.ERROR, "Update Beamer on 127.0.0.1: it is older than this one")
+        expected = (ServerState.ERROR, "Update BackOS on 127.0.0.1: it is older than this one")
         self.assertTrue(wait_for(lambda: expected in self.machine.statuses), self.machine.statuses)
 
 

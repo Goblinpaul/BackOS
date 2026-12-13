@@ -1,6 +1,7 @@
 """The Overview's machines list and pairing sheet in the real settings window: built as
 the README's screenshots build it, never put on screen, starting no network."""
 
+from mac_app.tests.old_window import pin as setUpModule, unpin as tearDownModule  # noqa: F401  (old window; native is the default)
 import base64
 import json
 import logging
@@ -22,7 +23,7 @@ import kvm_bridge_app  # noqa: E402
 import settings_store  # noqa: E402
 import widgets  # noqa: E402
 from bridge_fakes import PAIRED_TOKEN  # noqa: E402
-from core import feature_flags, pairing, ways  # noqa: E402
+from core import feature_flags, pairing, protocol, ways  # noqa: E402
 from fake_link import FakeLink  # noqa: E402
 from wake import WakingController  # noqa: E402
 
@@ -683,8 +684,8 @@ class EnteringACodeTests(Base):
         self.assertLess(detail.frame().size.width, detail.attributedStringValue().size().width)
         self.assertEqual(name.toolTip(), full_name)
         self.assertEqual(name.accessibilityLabel(), full_name)
-        self.assertEqual(detail.toolTip(), "Linux · " + full_name)
-        self.assertEqual(detail.accessibilityLabel(), "Linux · " + full_name)
+        self.assertEqual(detail.toolTip(), "Linux · " + full_name + " · showing a code")
+        self.assertEqual(detail.accessibilityLabel(), "Linux · " + full_name + " · showing a code")
         paragraph = name.attributedStringValue().attribute_atIndex_effectiveRange_(
             AppKit.NSParagraphStyleAttributeName, 0, None)[0]
         self.assertEqual(paragraph.lineBreakMode(), AppKit.NSLineBreakByTruncatingTail)
@@ -701,10 +702,57 @@ class EnteringACodeTests(Base):
         self.panel._heard_key = None
         self.panel.refresh()
         self.panel._choose(0)
-        self.assertEqual(self.panel.pair_status.text, "Old runs an older Beamer. Update Beamer on it to 1.5.0, then pair again.")
+        self.assertEqual(self.panel.pair_status.text, "Old runs an older BackOS. Update BackOS on it to 1.5.0, then pair again.")
         self.type_code()
         self.run_pair()
         self.assertEqual(self.service.paired, [])
+
+    def row_details(self):
+        return [" ".join(self.texts(row)) for row in self.panel.heard_list.arrangedSubviews()]
+
+    def test_every_machine_heard_is_listed_with_its_state_and_only_a_code_is_choosable(self):
+        ident = bytes(range(1, 17))
+        saved = mock.patch.object(self.controller.book, "peers",
+                                  return_value=[entry(protocol.id_text(ident), SECOND_TOKEN, "Paired PC")])
+        saved.start()
+        self.addCleanup(saved.stop)
+        self.service.heard = [
+            heard("A-Code", address="192.0.2.11", pair_id="p1"),
+            heard("B-Old", address="192.0.2.12", pair_id=None, pairing=2),
+            heard("C-Paired", address="192.0.2.13", pair_id="p3", id=protocol.id_text(ident)),
+            heard("D-Closed", address="192.0.2.14", pair_id=None),
+        ]
+        self.panel._heard_key = None
+        self.panel.refresh()
+        rows = self.panel.heard_list.arrangedSubviews()
+        details = self.row_details()
+        self.assertEqual(len(rows), 4)
+        for text, state in zip(details, ("showing a code", "Older BackOS", "Already paired", "Open pairing on it")):
+            self.assertIn(state, text)
+        self.assertEqual([row.enabled for row in rows], [True, True, False, False])
+
+    def test_a_dormant_pairing_showing_a_code_can_be_chosen_again(self):
+        ident = bytes(range(1, 17))
+        stale = dict(entry(protocol.id_text(ident), SECOND_TOKEN, "Paired PC"), dormant=True, dormant_reason="forgotten")
+        saved = mock.patch.object(self.controller.book, "peers", return_value=[stale])
+        saved.start()
+        self.addCleanup(saved.stop)
+        self.service.heard = [heard("C-Paired", address="192.0.2.13", pair_id="p3", id=protocol.id_text(ident))]
+        self.panel._heard_key = None
+        self.panel.refresh()
+        rows = self.panel.heard_list.arrangedSubviews()
+        self.assertIn("showing a code", self.row_details()[0])
+        self.assertEqual([row.enabled for row in rows], [True])
+
+    def test_this_machine_is_not_listed(self):
+        own = bytes(range(21, 37))
+        self.service.identity = own
+        self.service.heard = [heard("Me", id=protocol.id_text(own)), heard("Other", address="192.0.2.15")]
+        self.panel._heard_key = None
+        self.panel.refresh()
+        details = self.row_details()
+        self.assertEqual(len(details), 1)
+        self.assertIn("Other", details[0])
 
     def test_same_named_older_machines_show_their_addresses(self):
         first = heard(name="Studio", address="192.168.50.22", pairing=2)

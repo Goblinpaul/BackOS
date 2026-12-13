@@ -46,7 +46,7 @@ DESIGN_KEYS = ("glow_style", "glow_colour", "effect_length", "effect_size", "eff
                "effect_size_fraction", "frame_rate", "shortcut_arrival", "shortcut_arrival_style")
 GROUP_KEYS = {"crossing": CROSSING_GROUP_KEYS, "design": DESIGN_KEYS, "shortcut": SHORTCUT_KEYS, "names": ()}
 ALL_GROUPS = tuple(GROUP_KEYS)
-DESIGN_UNAVAILABLE = N_("Design not available yet: connect to this machine with Beamer 1.5.0 beta.6 or later.")
+DESIGN_UNAVAILABLE = N_("Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later.")
 NEEDS_DESIGN_SYNC = N_("Needs beta.6 or later")
 OLD_PEER_NOTE = N_("A connected machine is unavailable until it has beta.6 or later.")
 NO_MACHINE_CONNECTED = N_("No paired machine is connected.")
@@ -903,7 +903,7 @@ def scope(page, who, on, own, platform="", groups=None):
 def switch_note(who, on, peer_too_old):
     """The note under Overview's Same on all machines switch; `who` names the machines it keeps in step with."""
     if peer_too_old:
-        return tr("{name}'s Beamer is too old to keep settings in step. Update it to turn this on.").format(name=who)
+        return tr("{name}'s BackOS is too old to keep settings in step. Update it to turn this on.").format(name=who)
     if not on:
         return tr("Off: each machine keeps its current values; previous separate values are not restored.")
     with_machines = tr("compatible paired machines") if who == "every paired machine" else tr("compatible versions of {name}").format(name=who)
@@ -912,5 +912,5 @@ def switch_note(who, on, peer_too_old):
 
 def switch_detail(platform=""):
     if platform == "mac":
-        return tr("Connected machines with compatible Beamer versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac.")
-    return tr("Connected machines with compatible Beamer versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine.")
+        return tr("Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine. Notch and trackpad controls stay on this Mac.")
+    return tr("Connected machines with compatible BackOS versions update now; others catch up when they reconnect. Zones, sides, jump keys, full-screen hold, animation enable and appearance stay on each machine.")

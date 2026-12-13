@@ -35,8 +35,8 @@ def parse_mac(text: str):
 def mac_from_arp_output(output: str, ip: str):
     """The hardware address `arp` printed for `ip`, from either platform's layout:
 
-        Windows   192.168.1.3           02-1a-2b-3c-0d-4e     dynamic
-        macOS     ? (192.168.1.3) at 2:1a:2b:3c:d:4e on en0 ifscope [ethernet]
+        Windows   192.0.2.3           02-1a-2b-3c-0d-4e     dynamic
+        macOS     ? (192.0.2.3) at 2:1a:2b:3c:d:4e on en0 ifscope [ethernet]
     """
     ip_pattern = re.compile(r"(?<![\d.])" + re.escape(ip) + r"(?![\d.])")
     for line in output.splitlines():

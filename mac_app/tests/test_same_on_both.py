@@ -394,7 +394,7 @@ class SameOnBothTests(unittest.TestCase):
         cell = next(cell for value, cell in self.window.follow_select.items if value == PEER)
         self.assertFalse(cell.isEnabled())
         self.assertEqual(next(title for value, title in self.window.follow_select.choices if value == PEER), "Old PC")
-        self.assertEqual(cell.toolTip(), "Design not available yet: connect to this machine with Beamer 1.5.0 beta.6 or later.")
+        self.assertEqual(cell.toolTip(), "Design not available yet: connect to this machine with BackOS 1.5.0 beta.6 or later.")
         self.assertEqual(self.window.follow_note.text, cell.toolTip())
 
     def test_the_pcs_settings_arrive_and_this_macs_own_stay(self):

@@ -36,7 +36,9 @@ class WindowsLaunchManifestTests(unittest.TestCase):
         self.assertFalse(options.get("uac_admin", False))
         self.assertFalse(options.get("uac_uiaccess", False))
         # A sign-in cleanup of %TEMP% must not delete the one-file DLLs before Qt loads.
-        self.assertEqual(options.get("runtime_tmpdir"), r"%LOCALAPPDATA%\Beamer\Runtime")
+        # WindowsOS (rename): the fork's DLLs never land in the official Beamer's folder.
+        self.assertEqual(options.get("runtime_tmpdir"), r"%LOCALAPPDATA%\WindowsOS\Runtime")
+        self.assertNotIn("Beamer", options.get("runtime_tmpdir"))
         self.assertIs(options["version"], versioninfo.VSVersionInfo.return_value)
         version = (source.parent / "VERSION").read_text(encoding="utf-8").strip()
         versioninfo.StringStruct.assert_has_calls([

@@ -77,7 +77,7 @@ def describe(controller) -> LinkState:
         detail = tr("Connected to {name} through the macOS 27 tunnel.").format(name=peer) if tunnel else tr("Connected to {name}.").format(name=peer)
         return LinkState("mac", INK, tr("On Mac"), linked, detail, SIGNAL)
     if not (cfg.host and cfg.auth_token):
-        return LinkState("unpaired", AMBER, tr("Not paired"), tr("Setup"), tr("Pair a machine on Overview and Beamer connects on its own."), AMBER)
+        return LinkState("unpaired", AMBER, tr("Not paired"), tr("Setup"), tr("Pair a machine on Overview and BackOS connects on its own."), AMBER)
     # Translators: a machine's address and port, as in "192.0.2.20 port 24820".
     address = tr("{host} port {port}").format(host=cfg.host, port=cfg.port)
     if kind == "forgotten":
@@ -85,18 +85,18 @@ def describe(controller) -> LinkState:
     if kind in ("unauthenticated", "wrong_id", "different", "unreadable"):
         return LinkState("token", FAULT, tr("Token mismatch"), tr("Refused"), tr("{name} refused this Mac's token. Remove it, then pair again to write a fresh one.").format(name=peer), FAULT)
     if kind in ("older", "newer", "not_beamer"):
-        return LinkState("version", FAULT, tr("Version mismatch"), tr("Refused"), tr("{name} runs a different Beamer from this Mac. Update both to the same version." ).format(name=peer), FAULT)
+        return LinkState("version", FAULT, tr("Version mismatch"), tr("Refused"), tr("{name} runs a different BackOS from this Mac. Update both to the same version." ).format(name=peer), FAULT)
     if matches_translation(status, "{name} did not wake"):
         return LinkState("not_woken", FAULT, tr("Did not wake"), tr("No reply"), tr("{name} did not answer within a minute of the wake-up packet.").format(name=peer), FAULT)
     if kind == "blocked":
-        return LinkState("blocked", FAULT, tr("Blocked"), tr("Tunnel"), tr("macOS 27 blocked direct LAN access. Open Beamer Tunnel from Applications."), FAULT)
+        return LinkState("blocked", FAULT, tr("Blocked"), tr("Tunnel"), tr("macOS 27 blocked direct LAN access. Open BackOS Tunnel from Applications."), FAULT)
     if kind in ("unreachable", "timeout"):
         return LinkState("unreachable", FAULT, tr("Unreachable"), tr("No reply"), tr("{address} is not answering. {name} may be asleep or off this network.").format(address=address, name=peer), FAULT)
     if kind == "refused":
-        return LinkState("not_listening", FAULT, tr("Not listening"), tr("No receiver"), tr("{name} answers, but Beamer is not listening on port {port}. Open Beamer on {name}.").format(name=peer, port=cfg.port), FAULT)
+        return LinkState("not_listening", FAULT, tr("Not listening"), tr("No receiver"), tr("{name} answers, but BackOS is not listening on port {port}. Open BackOS on {name}.").format(name=peer, port=cfg.port), FAULT)
     if kind in ("stopped", "closed"):
-        return LinkState("stopped", FAULT, tr("No reply"), tr("Dropped"), tr("{name} stopped responding. Beamer keeps trying to reconnect.").format(name=peer), FAULT)
+        return LinkState("stopped", FAULT, tr("No reply"), tr("Dropped"), tr("{name} stopped responding. BackOS keeps trying to reconnect.").format(name=peer), FAULT)
     if matches_translation(status, "Connecting to {host}:{port}", "Waiting to connect", "Settings saved; reconnecting"):
-        return LinkState("waiting", AMBER, tr("Waiting"), tr("Looking"), tr("Looking for {name}. It connects on its own once Beamer is open there.").format(name=peer), AMBER, True)
-    detail = tr("{status}. Beamer keeps trying to reconnect.").format(status=status.rstrip(".")) if status else tr("Beamer keeps trying to reconnect.")
+        return LinkState("waiting", AMBER, tr("Waiting"), tr("Looking"), tr("Looking for {name}. It connects on its own once BackOS is open there.").format(name=peer), AMBER, True)
+    detail = tr("{status}. BackOS keeps trying to reconnect.").format(status=status.rstrip(".")) if status else tr("BackOS keeps trying to reconnect.")
     return LinkState("dropped", FAULT, tr("Disconnected"), tr("Dropped"), detail, FAULT)

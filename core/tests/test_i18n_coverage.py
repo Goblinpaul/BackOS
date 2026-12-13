@@ -33,6 +33,8 @@ EXCEPTION = re.compile(r"(Error|Exception|Refused|Abandoned|Warning)$")
 # Text that stays English in every language, wherever it appears.
 ALLOWED = {
     "Beamer",  # the product's name
+    "WindowsOS",  # the product's name after the rename
+    "BackOS",  # the product's name since 23/11 (docs/backos/RENOMEACAO.md)
 }
 # Calls whose string arguments are never shown: system and library names, paths, registry keys,
 # HTTP/WMI selectors, log diagnostics, style values and in-memory list/struct-building operations.
@@ -58,6 +60,8 @@ NOT_SHOWN = {
     # XML paths and scheduled-task run levels are Windows data, not translated prose.
     "find", "findall", "findtext", "SubElement", "task_xml",
     "_FlagAsMethod",  # COM method identifiers must retain their registered spelling.
+    # COM interface IDs and WinRT runtime class names (win_app/wgc_win.py) are system identifiers.
+    "_GUID", "_factory",
     # The headless secure-desktop service: Win32 export names, a security descriptor and its worker
     # command line, and status text only its own log reads.
     "signature", "_signature", "ConvertStringSecurityDescriptorToSecurityDescriptorW",
@@ -207,6 +211,17 @@ class I18nCoverageTests(unittest.TestCase):
             "win_app/portable_entry.py:2: MessageBoxW('Visible body')",
             "win_app/portable_entry.py:2: MessageBoxW('Visible title')",
         ])
+
+    def test_com_iid_and_winrt_class_are_identifiers_but_a_dialog_is_visible(self):
+        path = ROOT / "win_app/wgc_win.py"
+        source = (
+            'IID = _GUID("F2CDD966-22AE-5EA1-9596-3A289344C3BE")\n'
+            'f = _factory("Windows.Graphics.Capture.GraphicsCaptureItem", IID)\n'
+            'ctypes.windll.user32.MessageBoxW(None, "Visible body", "Beamer", 0)'
+        )
+        with mock.patch.object(Path, "read_text", return_value=source):
+            found = hard_coded(path)
+        self.assertEqual(found, ["win_app/wgc_win.py:3: MessageBoxW('Visible body')"])
 
     def test_no_hard_coded_user_visible_strings(self):
         found = [line for path in source_files() for line in hard_coded(path)]

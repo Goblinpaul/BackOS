@@ -29,9 +29,13 @@ function Get-BeamerAdministratorPreference([string]$UserSid) {
 
 function Update-BeamerAutostart([string]$ExePath, [string]$UserSid, [switch]$Remove) {
     $expectedPath = [IO.Path]::GetFullPath($ExePath)
+    # BackOS: the exe was WindowsOS.exe in the same folder. A task of this user that still starts that
+    # sibling is pointed at the new exe (name, trigger, arguments and enabled state kept), so the
+    # sign-in starter and the Vigia (--vigia) run BackOS.exe after an update. Removal leaves it alone.
+    $legacyPath = Join-Path ([IO.Path]::GetDirectoryName($expectedPath)) 'WindowsOS.exe'
     $runLevel = if (-not $Remove -and (Get-BeamerAdministratorPreference -UserSid $UserSid)) { 'HighestAvailable' } else { 'LeastPrivilege' }
     foreach ($task in @(Get-ScheduledTask -TaskPath '\' -ErrorAction Stop)) {
-        if ($task.TaskName -ne 'Beamer' -and $task.TaskName -notlike 'Beamer-*') { continue }
+        if ($task.TaskName -ne 'WindowsOS' -and $task.TaskName -notlike 'WindowsOS-*') { continue }
         [xml]$xml = Export-ScheduledTask -TaskName $task.TaskName -TaskPath '\' -ErrorAction Stop
         $ns = New-Object Xml.XmlNamespaceManager($xml.NameTable)
         $ns.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
@@ -44,15 +48,21 @@ function Update-BeamerAutostart([string]$ExePath, [string]$UserSid, [switch]$Rem
             if ((Resolve-BeamerUserSid $principal.UserId) -ne $UserSid) { continue }
             $command = [string]$actions[0].Command
             if (-not [IO.Path]::IsPathRooted($command)) { continue }
-            if (-not [string]::Equals([IO.Path]::GetFullPath($command), $expectedPath, [StringComparison]::OrdinalIgnoreCase)) { continue }
+            $fullCommand = [IO.Path]::GetFullPath($command)
+            $retarget = (-not $Remove) -and (-not [string]::Equals($expectedPath, $legacyPath, [StringComparison]::OrdinalIgnoreCase)) -and
+                [string]::Equals($fullCommand, $legacyPath, [StringComparison]::OrdinalIgnoreCase)
+            if ((-not $retarget) -and (-not [string]::Equals($fullCommand, $expectedPath, [StringComparison]::OrdinalIgnoreCase))) { continue }
         } catch { continue }
         if ($Remove) {
             Unregister-ScheduledTask -TaskName $task.TaskName -TaskPath '\' -Confirm:$false -ErrorAction Stop
             continue
         }
+        if ($retarget) {
+            $actions[0].SelectSingleNode('t:Command', $ns).InnerText = $expectedPath
+        }
         $runLevelNode = $principal.SelectSingleNode('t:RunLevel', $ns)
         $currentRunLevel = if ($null -eq $runLevelNode) { 'LeastPrivilege' } else { $runLevelNode.InnerText }
-        if ($currentRunLevel -eq $runLevel) { continue }
+        if (($currentRunLevel -eq $runLevel) -and (-not $retarget)) { continue }
         # Keep the existing task definition: disabled startup, arguments and logon triggers are user choices.
         if ($null -eq $runLevelNode) {
             $runLevelNode = $xml.CreateElement('RunLevel', $principal.NamespaceURI)
@@ -64,7 +74,7 @@ function Update-BeamerAutostart([string]$ExePath, [string]$UserSid, [switch]$Rem
 }
 
 function Remove-BeamerFirewall([string]$ExePath) {
-    foreach ($name in @('Beamer Receiver (TCP-In)', 'Beamer Pairing (UDP-In)', 'Beamer Pairing (TCP-In)')) {
+    foreach ($name in @('WindowsOS Receiver (TCP-In)', 'WindowsOS Pairing (UDP-In)', 'WindowsOS Pairing (TCP-In)')) {
         foreach ($rule in @(Get-NetFirewallRule -DisplayName $name -ErrorAction SilentlyContinue)) {
             $filter = $rule | Get-NetFirewallApplicationFilter -ErrorAction Stop
             if ([string]::Equals($filter.Program, $ExePath, [StringComparison]::OrdinalIgnoreCase)) {
@@ -77,9 +87,9 @@ function Remove-BeamerFirewall([string]$ExePath) {
 function Repair-BeamerFirewall([string]$ExePath) {
     Remove-BeamerFirewall -ExePath $ExePath
     $rules = @(
-        @{ Name = 'Beamer Receiver (TCP-In)'; Protocol = 'TCP'; Port = 24820 },
-        @{ Name = 'Beamer Pairing (UDP-In)'; Protocol = 'UDP'; Port = 24821 },
-        @{ Name = 'Beamer Pairing (TCP-In)'; Protocol = 'TCP'; Port = 24821 }
+        @{ Name = 'WindowsOS Receiver (TCP-In)'; Protocol = 'TCP'; Port = 24820 },
+        @{ Name = 'WindowsOS Pairing (UDP-In)'; Protocol = 'UDP'; Port = 24821 },
+        @{ Name = 'WindowsOS Pairing (TCP-In)'; Protocol = 'TCP'; Port = 24821 }
     )
     foreach ($rule in $rules) {
         New-NetFirewallRule -DisplayName $rule.Name -Direction Inbound -Protocol $rule.Protocol -LocalPort $rule.Port -Action Allow -Profile Private -Program $ExePath -ErrorAction Stop | Out-Null
@@ -98,7 +108,7 @@ function Repair-BeamerGameInput {
 }
 
 function Update-BeamerGameInputRecovery([switch]$Remove) {
-    $taskName = 'Beamer-GameInputRecovery'
+    $taskName = 'WindowsOS-GameInputRecovery'
     if ($Remove) {
         if (Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue) {
             Unregister-ScheduledTask -TaskName $taskName -TaskPath '\' -Confirm:$false -ErrorAction Stop
@@ -139,8 +149,8 @@ if ($MyInvocation.InvocationName -ne '.') {
         if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
             throw 'Installer maintenance requires administrator permission.'
         }
-        if (-not [IO.Path]::IsPathRooted($ExePath) -or [IO.Path]::GetFileName($ExePath) -ine 'Beamer.exe' -or -not (Test-Path -LiteralPath $ExePath -PathType Leaf)) {
-            throw 'Installer maintenance requires the installed Beamer.exe path.'
+        if (-not [IO.Path]::IsPathRooted($ExePath) -or [IO.Path]::GetFileName($ExePath) -notin @('BackOS.exe', 'WindowsOS.exe') -or -not (Test-Path -LiteralPath $ExePath -PathType Leaf)) {
+            throw 'Installer maintenance requires the installed BackOS.exe path.'
         }
         $ExePath = [IO.Path]::GetFullPath($ExePath)
         $UserSid = ([Security.Principal.SecurityIdentifier]$UserSid).Value

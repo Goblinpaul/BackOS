@@ -432,7 +432,7 @@ class Row(AppKit.NSView):
         self.status_text = tr("{platform} · {status}").format(platform=platform, status=status)
         self.old_peer = self.peer in caps and "layout" not in caps[self.peer]
         if self.old_peer:
-            self.status_text = tr("Beamer {version} · only sees which side").format(version=entry.get("app") or "1.5.2")
+            self.status_text = tr("BackOS {version} · only sees which side").format(version=entry.get("app") or "1.5.2")
         self.name.set(name, ink="ink_2" if self.dimmed else "ink")
         self.name.view.setToolTip_(name)
         self.name.view.setLineBreakMode_(AppKit.NSLineBreakByTruncatingTail)

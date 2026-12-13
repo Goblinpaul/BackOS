@@ -11,7 +11,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 import capture_win
 from core.capture_types import DeadKey, TextInput
-from core import protocol
+from core import home_key, protocol
 from capture_win import Trigger
 from links_rig import B, Rig, make_config
 from core.tests.app_methods import load_methods
@@ -20,7 +20,7 @@ Application = load_methods("win_app/kvm_bridge_win.py", "WindowsApplication", ["
 
 
 def dispatch(trigger, link_sender, name, down, vk=None, us=None):
-    return Application._on_hook_key(SimpleNamespace(_trigger=trigger, sender=link_sender), name, down, vk, us)
+    return Application._on_hook_key(SimpleNamespace(_trigger=trigger, _home_key=home_key.TripleTap(), sender=link_sender), name, down, vk, us)
 
 
 class HeldTriggerRepeatTests(unittest.TestCase):

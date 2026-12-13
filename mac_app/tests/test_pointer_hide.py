@@ -10,6 +10,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
+import pointer_hide
 from bridge import KVMController
 from pointer_hide import PointerHider
 from bridge_fakes import PAIRED_TOKEN, FakeClipboard, FakeClock, FakeQuartz, make_config, quiet_logger
@@ -59,11 +60,17 @@ class PointerHiderTests(unittest.TestCase):
         self.hider.show()
         self.assertEqual(CountingQuartz.show_calls, [])
 
-    def test_the_background_permission_is_asked_for_once_before_the_first_hide(self):
+    def test_the_background_permission_is_asked_for_before_every_hide_and_show(self):
+        # From the background a show only takes while the connection has the property, and the
+        # window server does not promise to keep it: asked again each time (as Deskflow does).
         self.hider.hide()
         self.hider.show()
         self.hider.hide()
-        self.assertEqual(self.background, [True])
+        self.assertEqual(self.background, [True, True, True])
+
+    def test_a_show_with_nothing_hidden_asks_for_nothing(self):
+        self.hider.show()
+        self.assertEqual(self.background, [])
 
     def test_a_hide_the_system_refused_is_not_counted_as_hidden(self):
         CountingQuartz.hide_status = 1001
@@ -79,6 +86,130 @@ class PointerHiderTests(unittest.TestCase):
         hider.hide()
         hider.show()
         self.assertEqual((len(CountingQuartz.hide_calls), len(CountingQuartz.show_calls)), (1, 1))
+
+    def test_many_hides_and_shows_from_several_threads_stay_balanced(self):
+        def churn():
+            for _ in range(200):
+                self.hider.hide()
+                self.hider.show()
+
+        threads = [threading.Thread(target=churn) for _ in range(4)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(10)
+        self.hider.show()
+        self.assertFalse(self.hider.hidden)
+        self.assertEqual(len(CountingQuartz.hide_calls), len(CountingQuartz.show_calls))
+
+
+class RevealQuartz(CountingQuartz):
+    """CountingQuartz that also answers CGCursorIsVisible, as the real window server does."""
+    visible = True
+
+    @classmethod
+    def CGCursorIsVisible(cls):
+        return cls.visible
+
+
+class RevealTests(unittest.TestCase):
+    """A peer moves this Mac's pointer while the front app has it obscured (typing does that).
+    The obscure is cleared by this connection's own obscure-then-reveal, after the background
+    property; the hide counts are never touched (measured on the Mac, see pointer_hide)."""
+
+    def setUp(self):
+        RevealQuartz.reset_cursor_spies()
+        RevealQuartz.visible = True
+        pointer_hide._reveal_state.update(checked=-1e9, logged=-1e9, count=0)
+        self.addCleanup(pointer_hide._reveal_state.update, checked=0.0, logged=0.0, count=0)
+        self.events = []
+        self.clock = [100.0]
+
+    def calls(self):
+        return (lambda: self.events.append("connection") or 77,
+                lambda cid: self.events.append(("obscure", cid)) or 0,
+                lambda cid: self.events.append(("reveal", cid)) or 0)
+
+    def reveal(self, background=None):
+        pointer_hide.reveal_if_hidden(
+            RevealQuartz, quiet_logger(), now=lambda: self.clock[0], calls=self.calls,
+            background=background or (lambda: self.events.append("background")))
+
+    def test_an_obscured_pointer_is_obscured_and_revealed_by_this_connection_after_the_property(self):
+        RevealQuartz.visible = False
+        self.reveal()
+        self.assertEqual(self.events, ["background", "connection", ("obscure", 77), ("reveal", 77)])
+
+    def test_it_never_touches_the_hide_count(self):
+        # A show here would undo a hide made on purpose (or go below none): never.
+        RevealQuartz.visible = False
+        self.reveal()
+        self.assertEqual((RevealQuartz.hide_calls, RevealQuartz.show_calls), ([], []))
+
+    def test_a_visible_pointer_is_left_alone(self):
+        self.reveal()
+        self.assertEqual(self.events, [])
+
+    def test_a_fake_quartz_that_cannot_say_is_left_alone(self):
+        pointer_hide.reveal_if_hidden(CountingQuartz, quiet_logger(), now=lambda: 100.0, calls=self.calls,
+                                      background=lambda: self.events.append("background"))
+        self.assertEqual(self.events, [])
+
+    def test_checked_a_few_times_a_second_not_on_every_move(self):
+        RevealQuartz.visible = False
+        self.reveal()
+        self.clock[0] += pointer_hide.REVEAL_CHECK_SECONDS / 2
+        self.reveal()
+        self.assertEqual(self.events.count(("reveal", 77)), 1)
+        self.clock[0] += pointer_hide.REVEAL_CHECK_SECONDS
+        self.reveal()
+        self.assertEqual(self.events.count(("reveal", 77)), 2)
+
+    def test_a_failing_property_still_tries_and_never_raises(self):
+        def broken():
+            raise OSError("no such symbol")
+
+        RevealQuartz.visible = False
+        self.reveal(background=broken)
+        self.assertEqual(self.events[-2:], [("obscure", 77), ("reveal", 77)])
+
+    def test_missing_private_calls_never_raise(self):
+        def missing():
+            raise OSError("no CoreGraphics")
+
+        RevealQuartz.visible = False
+        pointer_hide.reveal_if_hidden(RevealQuartz, quiet_logger(), now=lambda: 100.0, calls=missing,
+                                      background=lambda: None)
+
+    def test_an_idle_hide_with_a_reveal_in_between_still_balances(self):
+        hider = PointerHider(RevealQuartz, background=lambda: None, logger=quiet_logger(), name="idle")
+        hider.hide()
+        RevealQuartz.visible = False
+        self.reveal()
+        hider.show()
+        self.assertEqual((len(RevealQuartz.hide_calls), len(RevealQuartz.show_calls)), (1, 1))
+
+    def test_the_unobscure_order_matters_reveal_alone_is_not_enough(self):
+        # The model behind it: an obscure made by another connection only goes with obscure+reveal here.
+        class Server:
+            obscured_by = "front-app"
+
+            def obscure(self, cid):
+                self.obscured_by = cid
+                return 0
+
+            def reveal(self, cid):
+                if self.obscured_by == cid:
+                    self.obscured_by = None
+                return 0
+
+        alone = Server()
+        alone.reveal(77)
+        self.assertEqual(alone.obscured_by, "front-app")
+        server = Server()
+        done = pointer_hide.unobscure(lambda: (lambda: 77, server.obscure, server.reveal), lambda: None)
+        self.assertIsNone(server.obscured_by)
+        self.assertIn("obscure 0 reveal 0", done)
 
 
 class ControllerPointerTests(unittest.TestCase):

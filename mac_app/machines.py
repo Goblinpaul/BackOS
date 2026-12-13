@@ -61,7 +61,7 @@ def _state(entry, label, live, kind, status, here, driving, inbound, has_link) -
     if not protocol.linkable(entry):
         return LinkState(
             "pair_again", AMBER, N_("Pair again"), N_("Pair again"),
-            tr("{name} was paired on Beamer 1.4. Pair the two again to link them on 1.5.0.").format(name=label), AMBER,
+            tr("{name} was paired on BackOS 1.4. Pair the two again to link them on 1.5.0.").format(name=label), AMBER,
         )
     if driving:
         return LinkState(
@@ -89,5 +89,5 @@ def _state(entry, label, live, kind, status, here, driving, inbound, has_link) -
     if kind == "blocked":
         return LinkState("blocked", FAULT, N_("Blocked"), N_("Tunnel"), status, FAULT)
     if kind in ("stopped", "closed", "failed") and status:
-        return LinkState("dropped", FAULT, N_("Dropped"), N_("Dropped"), tr("{status}. Beamer keeps trying to reconnect.").format(status=status.rstrip(".")), FAULT)
-    return LinkState("waiting", AMBER, N_("Waiting"), N_("Looking"), tr("Looking for {name}. It connects on its own once Beamer is open there.").format(name=label), AMBER, True)
+        return LinkState("dropped", FAULT, N_("Dropped"), N_("Dropped"), tr("{status}. BackOS keeps trying to reconnect.").format(status=status.rstrip(".")), FAULT)
+    return LinkState("waiting", AMBER, N_("Waiting"), N_("Looking"), tr("Looking for {name}. It connects on its own once BackOS is open there.").format(name=label), AMBER, True)

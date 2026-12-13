@@ -3,13 +3,14 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_SOURCE="$SCRIPT_DIR/dist/Beamer.app"
-DEST_APP="/Applications/Beamer.app"
+APP_SOURCE="$SCRIPT_DIR/dist/BackOS.app"
+DEST_APP="/Applications/BackOS.app"
 
 trap 'status=$?; echo "Installation failed."; read -r -p "Press Return to close"; exit $status' ERR
 
 "$SCRIPT_DIR/build_dmg.sh"
-killall Beamer 2>/dev/null || true
+killall BackOS 2>/dev/null || true
+killall WindowsOS 2>/dev/null || true
 
 rm -rf "$DEST_APP"
 ditto "$APP_SOURCE" "$DEST_APP"
@@ -45,7 +46,7 @@ fi
 # clears these.
 rm -rf "$SCRIPT_DIR/build" "$SCRIPT_DIR/dist"
 
-echo "Beamer is installed at $DEST_APP"
+echo "BackOS is installed at $DEST_APP"
 if [ "$REVOKED" -eq 1 ]; then
     echo "This build is ad-hoc signed, so its privacy permissions were revoked on install. Grant Accessibility and Input Monitoring again, one at a time, inside the app."
 else

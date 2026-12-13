@@ -732,7 +732,7 @@ class WordsTests(unittest.TestCase):
         self.assertIn("previous separate values are not restored", settings_sync.switch_note("Studio", False, False))
         self.assertIn("compatible paired machines", settings_sync.switch_note("every paired machine", True, False))
         self.assertIn("catch up when they reconnect", settings_sync.switch_detail())
-        self.assertIn("Studio's Beamer is too old", settings_sync.switch_note("Studio", True, True))
+        self.assertIn("Studio's BackOS is too old", settings_sync.switch_note("Studio", True, True))
 
 
 class RealIdTests(unittest.TestCase):

@@ -210,12 +210,25 @@ class TrayWindowTest(unittest.TestCase):
         client = subprocess.Popen([sys.executable, "-c", code, str(Path(self.config.parent) / "sig")],
                                   cwd=Path(__file__).resolve().parent.parent)
         self.addCleanup(client.wait)
+        # Since cbcaeb4 the new window is the default (BEAMER_UI=antigo brings the old one back), so
+        # the second launch raises whichever window that default opens.
+        from nativo import app_bridge
+
+        def shown():
+            if app_bridge.wants_native():
+                native = getattr(self.window, "_nativo_window", None)
+                return native is not None and native.isVisible()
+            return self.window.isVisible()
+
         deadline = time.monotonic() + 30
-        while not self.window.isVisible() and time.monotonic() < deadline:
+        while not shown() and time.monotonic() < deadline:
             self.app.processEvents()
             time.sleep(0.01)
-        self.assertTrue(self.window.isVisible())
+        self.assertTrue(shown())
         self.assertEqual(client.wait(timeout=10), 0)
+        native = getattr(self.window, "_nativo_window", None)
+        if native is not None:
+            self.addCleanup(native.close)
 
     def test_a_hidden_start_has_no_tray_to_stay_in_when_it_is_off(self):
         # main() shows the window of a hidden start whenever tray_shown() is false.

@@ -32,6 +32,7 @@ from win_app.tests.test_settings_layout_acceptance import SyntheticWindow
 ALLOWED_TEXT = {
     "Beamer",
     "English", "Italiano",
+    *i18n.LANGUAGES.values(),  # WindowsOS: every self-named language, "Português (Brasil)" included
     "Synthetic workstation",
     socket.gethostname(), socket.gethostname().split(".", 1)[0],
     "Right Ctrl",

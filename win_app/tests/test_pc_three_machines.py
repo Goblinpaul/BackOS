@@ -22,6 +22,7 @@ from core import ways
 from core.tests import responder_harness as harness
 
 try:
+    from PySide6.QtCore import QCoreApplication, QEvent
     from PySide6.QtWidgets import QApplication, QLabel
 
     import diagram
@@ -442,8 +443,18 @@ class WindowTests(unittest.TestCase):
         self.window._refresh_window()
 
     def tearDown(self):
+        # A test that edits the machines (_remove_peer) restarts sending: the real input hooks
+        # and the sender's link threads. Stop them and really destroy the window (deleteLater
+        # alone never runs without an event loop), or they outlive the module and every later
+        # app-wide setStyleSheet repolishes the leftover windows.
+        from shiboken6 import Shiboken
+
+        if not Shiboken.isValid(self.window):
+            return
         self.window.server.stop()
+        self.window._stop_sending()
         self.window.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
     def saved(self):
         return json.loads(self.path.read_text(encoding="utf-8"))
@@ -579,6 +590,29 @@ class CrossingPageTests(WindowTests):
         compiled = crossing_state.migrate(saved, "pc", capable=self.window._layout_capable())["settings"]
         self.assertEqual(saved["zones"], compiled["zones"])
         self.assertNotIn(CT, {zone["peer"] for zone in saved["zones"]})
+
+    def test_tear_down_leaves_no_hooks_or_link_threads_behind(self):
+        import threading
+        import time
+        from shiboken6 import Shiboken
+
+        def beamer_threads():
+            return {t for t in threading.enumerate()
+                    if t.name.startswith(("Beamer-hooks", "Beamer-links")) and t.is_alive()}
+
+        before = beamer_threads()
+        self.window._remove_peer(harness.TOKENS[C])  # editing the machines restarts sending
+        started = beamer_threads() - before
+        # positive control: the ruler sees the hooks and the sender's link threads running
+        self.assertTrue({t.name for t in started} >= {"Beamer-hooks", "Beamer-links-out", "Beamer-links-tick"},
+                        sorted(t.name for t in started))
+        window = self.window
+        self.tearDown()
+        deadline = time.monotonic() + 5
+        while any(t.is_alive() for t in started) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertEqual(sorted(t.name for t in started if t.is_alive()), [])
+        self.assertFalse(Shiboken.isValid(window))
 
     def test_dropping_tiles_on_separate_thirds_saves_and_tells_the_new_way_back(self):
         window = self.sharing_side()
@@ -999,6 +1033,17 @@ class TrayRouteTests(unittest.TestCase):
     def test_crossing_route_shows_the_whole_chain_in_order(self):
         self.assertEqual(kvm_bridge_win.WindowsApplication._current_chain_sentence(self.app),
                          "Current chain: Mac → PC → Linux")
+
+
+def setUpModule():
+    # The PC's real monitors stay out of the crossing math (display_map_fixture.pin_one_display).
+    import display_map_fixture
+    global _unpin_display
+    _unpin_display = display_map_fixture.pin_one_display()
+
+
+def tearDownModule():
+    _unpin_display()
 
 
 if __name__ == "__main__":

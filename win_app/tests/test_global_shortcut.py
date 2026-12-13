@@ -7,7 +7,7 @@ from unittest.mock import patch
 import app_config
 import capture_win
 import kvm_bridge_win as kvm
-from core import settings_sync, ways
+from core import home_key, settings_sync, ways
 from links_rig import Rig
 import test_crossing_page_parity as parity
 
@@ -26,7 +26,8 @@ class GlobalShortcutTests(unittest.TestCase):
         self.assertTrue(tile.isChecked())
         before = app_config.load_settings(self.path)
         rig = Rig(machine_id=window._config.machine_id)
-        shell = SimpleNamespace(sender=rig.sender, _trigger=capture_win.Trigger("ctrl_r", "hold", 300))
+        shell = SimpleNamespace(sender=rig.sender, _trigger=capture_win.Trigger("ctrl_r", "hold", 300),
+                                _home_key=home_key.TripleTap())
         for on in (False, True, False):
             tile.click()
             saved = app_config.load_settings(self.path)

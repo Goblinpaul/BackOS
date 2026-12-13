@@ -47,7 +47,7 @@ class StateTests(unittest.TestCase):
         self.assertEqual(row(here=True).state.detail,
                          "This Mac's keyboard and pointer are on STUDIO-PC. Do the same again to bring them home.")
         self.assertEqual(row(live=True).state.detail, "Connected to STUDIO-PC.")
-        self.assertEqual(row(kind="none").state.detail, "Looking for STUDIO-PC. It connects on its own once Beamer is open there.")
+        self.assertEqual(row(kind="none").state.detail, "Looking for STUDIO-PC. It connects on its own once BackOS is open there.")
         self.assertEqual(row(has_link=False, entry=entry(send=False)).state.detail, "Waiting for STUDIO-PC to connect.")
 
     def test_any_1_4_pairing_is_asked_to_be_paired_again(self):
@@ -58,7 +58,7 @@ class StateTests(unittest.TestCase):
             with self.subTest(entry=migrated):
                 state = row(entry=migrated, kind="failed").state
                 self.assertEqual((state.key, state.tone, state.word), ("pair_again", "amber", "Pair again"))
-                self.assertEqual(state.detail, "STUDIO-PC was paired on Beamer 1.4. Pair the two again to link them on 1.5.0.")
+                self.assertEqual(state.detail, "STUDIO-PC was paired on BackOS 1.4. Pair the two again to link them on 1.5.0.")
 
     def test_a_machine_linked_in_but_not_dialled_is_linked_too(self):
         state = row(has_link=False, inbound=True, entry=entry(send=False)).state
@@ -76,17 +76,17 @@ class StateTests(unittest.TestCase):
                           ("blocked", "blocked"), ("stopped", "dropped")):
             state = row(kind=kind, status=f"said {kind}").state
             self.assertEqual((state.key, state.tone), (key, "fault"), kind)
-            self.assertEqual(state.detail, f"said {kind}" if key != "dropped" else "said stopped. Beamer keeps trying to reconnect.", kind)
+            self.assertEqual(state.detail, f"said {kind}" if key != "dropped" else "said stopped. BackOS keeps trying to reconnect.", kind)
 
     def test_a_v5_machine_that_closed_on_a_first_link_is_a_version_fault_in_the_links_words(self):
-        said = "Update Beamer on STUDIO-PC to 1.5.0; if it is up to date, pair the two again"
+        said = "Update BackOS on STUDIO-PC to 1.5.0; if it is up to date, pair the two again"
         state = row(entry=entry(linked=False), kind="closed", status=said).state
         self.assertEqual((state.key, state.tone, state.detail), ("version", "fault", said))
 
     def test_a_machine_that_closed_after_linking_once_is_only_dropped(self):
         state = row(kind="closed", status="STUDIO-PC closed the connection: it may have removed this machine").state
         self.assertEqual((state.key, state.tone), ("dropped", "fault"))
-        self.assertTrue(state.detail.endswith(". Beamer keeps trying to reconnect."))
+        self.assertTrue(state.detail.endswith(". BackOS keeps trying to reconnect."))
 
     def test_a_link_that_failed_in_some_way_is_dropped_and_one_with_nothing_to_say_is_waiting(self):
         self.assertEqual(row(kind="failed", status="The link to STUDIO-PC failed: broken pipe").state.key, "dropped")

@@ -33,6 +33,15 @@ class ChosenAddressTests(unittest.TestCase):
         self.assertEqual(saved["name"], "New name")
         self.assertEqual(changes["host"], "198.51.100.10")
 
+    def test_rehome_moves_a_pinned_address_and_keeps_it_pinned(self):
+        side = Side()
+        side.peer().update(host="192.0.2.10", host_pinned=True)
+        key = protocol.key_id(side.peer()["token"])
+        _, saved = side.book.admit(key, side.own, HERE, {"host": "198.51.100.10", "port": 24821})
+        self.assertEqual((saved["host"], saved["port"]), ("192.0.2.10", 24820))
+        _, saved = side.book.admit(key, side.own, HERE, {"host": "198.51.100.10", "port": 24821}, rehome=True)
+        self.assertEqual((saved["host"], saved["port"], saved["host_pinned"]), ("198.51.100.10", 24821, True))
+
     def test_an_empty_address_can_be_learnt_and_followed(self):
         side = Side()
         side.peer()["host"] = ""

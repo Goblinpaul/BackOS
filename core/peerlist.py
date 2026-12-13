@@ -237,19 +237,19 @@ def pairing_error_text(error: Exception, name: str) -> str:
         return tr("{name} is already paired with this machine. Remove it from the list first to pair again.").format(name=label)
     reason = str(error)
     if reason == pairing.ERROR_NOT_PAIRING:
-        return tr("{name} is not showing a code. Show one in Beamer on it, then try again.").format(name=name)
+        return tr("{name} is not showing a code. Show one in BackOS on it, then try again.").format(name=name)
     if reason == pairing.ERROR_REFUSED:
         return tr("That code was not accepted, and {name} has cancelled it. Show a new one there to try again.").format(name=name)
     if reason == pairing.ERROR_VERSION:
-        return tr("{name} runs an older Beamer. Update Beamer on it to 1.5.0, then pair again.").format(name=name)
+        return tr("{name} runs an older BackOS. Update BackOS on it to 1.5.0, then pair again.").format(name=name)
     if reason == "no_answer":
         return tr("{name} did not answer. Check both machines are on the same network, then try again.").format(name=name)
     if reason == pairing.ERROR_FULL:
-        return tr("Either this machine or {name} already has {n} machines paired, the most Beamer keeps. Remove one, then try again.").format(name=name, n=pairing.MAX_PEERS)
+        return tr("Either this machine or {name} already has {n} machines paired, the most BackOS keeps. Remove one, then try again.").format(name=name, n=pairing.MAX_PEERS)
     if reason == pairing.ERROR_KNOWN:
         return tr("{name} already has this machine paired. Remove this machine from its list there, then pair again.").format(name=name)
     if reason == "not_saved":
-        return tr("Pairing finished, but Beamer could not save it on this machine. Try again in a moment.")
+        return tr("Pairing finished, but BackOS could not save it on this machine. Try again in a moment.")
     if reason == "busy":
         return tr("Another pairing is still finishing. Try again in a moment.")
     return tr("Pairing failed: {reason}.").format(reason=reason)
@@ -276,7 +276,7 @@ def host_outcome_text(outcome: Optional[str], entry: Optional[dict]) -> str:
     if outcome == "refused":
         return tr("A wrong code was tried, so this code was cancelled. Show a new one to try again.")
     if outcome == "version":
-        return tr("A machine on an older Beamer tried to pair. Update Beamer on it to 1.5.0, then show a new code.")
+        return tr("A machine on an older BackOS tried to pair. Update BackOS on it to 1.5.0, then show a new code.")
     if outcome == "expired":
         return tr("The code expired. Show a new one.")
     if outcome == "known":
@@ -288,7 +288,7 @@ def host_outcome_text(outcome: Optional[str], entry: Optional[dict]) -> str:
     if outcome == "known_there":
         return tr("That machine may already be paired here, or the code was wrong. Show a new code to try again.")
     if outcome == "full":
-        return tr("This machine already has {n} machines paired, the most Beamer keeps. Remove one, then show a new code.").format(n=pairing.MAX_PEERS)
+        return tr("This machine already has {n} machines paired, the most BackOS keeps. Remove one, then show a new code.").format(n=pairing.MAX_PEERS)
     if outcome == "not_saved":
-        return tr("Beamer could not save the pairing on this machine, so it did not complete. Show a new code to try again.")
+        return tr("BackOS could not save the pairing on this machine, so it did not complete. Show a new code to try again.")
     return ""

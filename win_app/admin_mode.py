@@ -92,10 +92,10 @@ def unavailable_reason() -> str:
     if sys.platform != "win32":
         return tr("This setting is only available on Windows.")
     if autostart_win.installed_exe() is None:
-        return tr("Install Beamer to control administrator windows. This setting is unavailable in portable mode.")
+        return tr("Install BackOS to control administrator windows. This setting is unavailable in portable mode.")
     try:
         if not autostart_win.can_run_for_current_user():
-            return tr("This setting needs Beamer to run as the signed-in account.")
+            return tr("This setting needs BackOS to run as the signed-in account.")
         if not _administrator_account():
             return tr("This setting needs a Windows administrator account.")
         import win32security
@@ -111,7 +111,8 @@ def _run_elevated_helper(value: bool, config_path=None, *, startup_only=False, h
     import win32api
     import win32event
     from win32com.shell import shell
-    arguments = ["--set-admin-startup" if startup_only else "--set-admin-mode", "on" if value else "off"]
+    word = value if isinstance(value, str) else ("on" if value else "off")
+    arguments = ["--set-admin-startup" if startup_only else "--set-admin-mode", word]
     if config_path is not None:
         arguments.extend(["--config", os.path.abspath(str(config_path))])
     if not hidden and not startup_only:
@@ -158,7 +159,8 @@ def change(value: bool, config_path=None) -> bool:
     return True
 
 
-def change_startup(value: bool) -> None:
+def change_startup(value) -> None:
+    """`value` is True/False (Windows mode on, task removed) or "mac" / "manual"."""
     reason = unavailable_reason()
     if reason:
         raise OSError(reason)
@@ -316,7 +318,7 @@ def run_helper(argv: list[str]) -> int:
     if not hidden:
         argv = argv[:-1]
     if (len(argv) not in (2, 4) or argv[0] not in ("--set-admin-mode", "--set-admin-startup")
-            or argv[1] not in ("on", "off")
+            or argv[1] not in (("on", "off", "mac", "manual") if argv[0] == "--set-admin-startup" else ("on", "off"))
             or (not hidden and argv[0] == "--set-admin-startup")
             or (len(argv) == 4 and (argv[0] == "--set-admin-startup" or argv[2] != "--config" or not os.path.isabs(argv[3])))):
         return 1
@@ -330,7 +332,12 @@ def run_helper(argv: list[str]) -> int:
         exe = autostart_win.installed_exe()
         autostart_win.migrate_legacy_task()
         if argv[0] == "--set-admin-startup":
-            autostart_win.set_enabled(argv[1] == "on", exe, autostart_win.current_user())
+            if argv[1] in ("mac", "manual"):
+                autostart_win.set_mode(argv[1], exe, autostart_win.current_user())
+            else:
+                autostart_win.set_enabled(argv[1] == "on", exe, autostart_win.current_user(), legacy=False)
+            # The old `Beamer` task is only disabled here, never deleted.
+            autostart_win.disable_legacy_task()
             return 0
         config_path = argv[3] if len(argv) == 4 else None
         if hidden:

@@ -19,6 +19,23 @@ from app_config import ConfigError, config_from_dict, config_to_dict, default_co
 BASE = {"host": "192.168.1.3", "port": 51820, "auth_token": "shared-token"}
 
 
+class OwnMachineFlagsConfigTests(unittest.TestCase):
+    def test_lock_all_and_keep_awake_default_true_and_round_trip(self):
+        config = config_from_dict(BASE)
+        self.assertIs(config.lock_all, True)
+        self.assertIs(config.keep_awake, True)
+        config = config_from_dict({**BASE, "lock_all": False, "keep_awake": False})
+        again = config_from_dict(config_to_dict(config))
+        self.assertIs(again.lock_all, False)
+        self.assertIs(again.keep_awake, False)
+
+    def test_non_bool_is_refused(self):
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASE, "lock_all": "no"})
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASE, "keep_awake": 0})
+
+
 class PeerAddressConfigTests(unittest.TestCase):
     def test_explicitly_saving_the_same_learnt_host_pins_it(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -60,6 +77,22 @@ class EdgeGlowConfigTests(unittest.TestCase):
     def test_rejects_a_non_boolean(self):
         with self.assertRaises(ConfigError):
             config_from_dict({**BASE, "edge_glow": "yes"})
+
+
+class ClipboardHistoryConfigTests(unittest.TestCase):
+    def test_defaults_on_and_round_trips_off(self):
+        self.assertTrue(config_from_dict(dict(BASE)).clipboard_history)
+        config = config_from_dict({**BASE, "clipboard_history": False})
+        self.assertFalse(config.clipboard_history)
+        self.assertIs(config_to_dict(config)["clipboard_history"], False)
+
+    def test_rejects_a_non_boolean(self):
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASE, "clipboard_history": "yes"})
+
+    def test_is_never_a_shared_setting(self):
+        from core import settings_sync
+        self.assertNotIn("clipboard_history", repr(settings_sync.__dict__))
 
 
 class HomeShortcutConfigTests(unittest.TestCase):

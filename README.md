@@ -1,13 +1,91 @@
-<p align="center"><img src="Beamer.svg" width="96" height="96" alt=""></p>
-<h1 align="center">Beamer</h1>
-<p align="center">One keyboard and one mouse or trackpad for Macs, Windows PCs and Linux machines on the same network, in either direction.</p>
+<h1 align="center">BackOS</h1>
+<p align="center">One keyboard and one mouse for your Mac and your Windows PC, plus a shared clipboard, files and window switching between them.</p>
 <p align="center">
-  <a href="https://github.com/kalkman-code/beamer/releases/latest"><img src="https://img.shields.io/github/v/release/kalkman-code/beamer" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/kalkman-code/beamer" alt="Licence"></a>
-  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="Platforms: macOS, Windows and Linux">
-  <a href="https://github.com/kalkman-code/beamer/releases"><img src="https://img.shields.io/github/downloads/kalkman-code/beamer/total" alt="Downloads"></a>
+  <a href="https://github.com/Goblinpaul/BackOS/releases/latest"><img src="https://img.shields.io/github/v/release/Goblinpaul/BackOS" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows">
 </p>
-<p align="center">Made by Toby George Read Kalkman, <a href="https://kalkmancode.co.uk">Kalkman Code</a>.</p>
+<p align="center">BackOS © 2026 GoblinPaul. A fork of <a href="https://github.com/kalkman-code/beamer">Beamer</a> by Toby George Read Kalkman (<a href="https://kalkmancode.co.uk">Kalkman Code</a>), GPL-3.0. Upstream copyright notices are kept.</p>
+
+**English** · [Português](#português)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png">
+    <img src="docs/screenshots/overview-light.png" width="760" alt="BackOS on Windows: the Overview page, with a Mac connected to the right of the PC">
+  </picture>
+</p>
+
+## How it works
+
+Put the Mac and the PC side by side. Move the mouse off the edge of one screen and the pointer
+appears on the other computer. The keyboard follows the pointer, and copy and paste works across both.
+
+## Get started in 3 steps
+
+1. **Download** BackOS for each computer from the [releases page](https://github.com/Goblinpaul/BackOS/releases/latest) (details below).
+2. **Open it on both machines.** They must be on the same local network.
+3. **Pair them.** On the PC, click **Pair Nearby…** (or **Enter Code…**) and confirm the code shown on both screens. Done: move the mouse across.
+
+## What BackOS adds to Beamer
+
+- **Alt-Tab across machines:** press Alt+Tab on the PC to pick a Mac window, with optional thumbnails.
+- **Files:** copy in Explorer, move across, paste in Finder (and back), with progress and cancel.
+- **Clipboard history** on both sides; copies from password managers are marked sensitive and never stored.
+- **Screen capture with annotation** and a colour picker that copies the hex value.
+- **Smarter reconnects:** a watcher that finds the other machine again after its IP changes.
+- **Interface in English, Portuguese (Brazil) and the other Beamer languages**, picked from your system language.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/alt-tab-dark.png">
+    <img src="docs/screenshots/alt-tab-light.png" width="760" alt="Alt-Tab across machines: windows from the PC and the Mac in one grid, with recent captures below">
+  </picture>
+  <br><sub>Alt+Tab shows the windows of both computers in one grid, plus your recent screen captures.</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/appearance-dark.png">
+    <img src="docs/screenshots/appearance-light.png" width="760" alt="Appearance and Language settings: light, dark or system theme, and the app language">
+  </picture>
+  <br><sub>Light or dark theme following Windows, and the language of your choice, applied without restarting.</sub>
+</p>
+
+## Download BackOS
+
+Get the latest build from the [releases page](https://github.com/Goblinpaul/BackOS/releases/latest).
+
+| Platform | File | Notes |
+|---|---|---|
+| Windows 10 and 11 | `BackOS-Setup.exe` | Not code-signed: SmartScreen shows a warning. Choose **More info → Run anyway**. |
+| macOS 13 or later | `BackOS.dmg` | Not notarised: the first time, right-click the app and choose **Open**. Then grant Accessibility, Input Monitoring and Screen Recording when asked. |
+
+Install BackOS on both machines, open it on both, and pair them with the code shown on screen.
+Both machines must be on the same local network. BackOS uses the same ports as Beamer (TCP 24820 and
+UDP 24821), so quit Beamer before running BackOS.
+
+Building from source, bug reports and pull requests are welcome, in English or Portuguese.
+
+## Português
+
+BackOS é um fork do Beamer: um teclado e um mouse para o Mac e o PC Windows, com clipboard,
+arquivos e Alt-Tab entre os dois.
+
+1. **Baixe** na [página de releases](https://github.com/Goblinpaul/BackOS/releases/latest) a versão de cada computador.
+2. **Abra nos dois**, na mesma rede local.
+3. **Pareie:** no PC, clique em **Parear por Perto…** (ou **Digitar Código…**) e confirme o código nas duas telas.
+
+O instalador do Windows não
+é assinado (no aviso do SmartScreen: «Mais informações → Executar assim mesmo»); no Mac, na primeira
+vez, clique com o botão direito no app e escolha «Abrir». Issues e pull requests em português ou inglês.
+
+---
+
+# Upstream Beamer documentation
+
+The rest of this file is Beamer's own README, kept for reference. Where it says Beamer, the same
+applies to BackOS unless noted above; its download links point at upstream Beamer, not at BackOS.
 
 ![The pointer is pushed against the right-hand edge of a Mac's screen, the edge lights up as the push builds, and the pointer carries on onto the Windows PC beside it at the same height](assets/beamer-crossing.gif)
 

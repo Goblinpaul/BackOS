@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-BackOS-Status: fragment, win_app/nativo strings only (front 02)\n"
+
+#: core/effects.py mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Light"
+msgstr "Claro"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "About BackOS"
+msgstr "Sobre o BackOS"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Quit BackOS"
+msgstr "Sair do BackOS"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines.py mac_app/machines_panel.py mac_app/widgets.py win_app/crossing_ledger.py win_app/peers_view.py win_app/nativo/timeline_view.py
+msgid "Mac"
+msgstr "Mac"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Pause crossing"
+msgstr "Pausar travessia"
+
+#: mac_app/kvm_bridge_app.py mac_app/machines_panel.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Appearance"
+msgstr "Aparência"
+
+#: mac_app/kvm_bridge_app.py mac_app/ledger.py mac_app/machines_panel.py win_app/crossing_ledger.py win_app/kvm_bridge_win.py win_app/machines_win.py win_app/nativo/dialogs.py
+msgid "Rename"
+msgstr "Renomear"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "System"
+msgstr "Sistema"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Dark"
+msgstr "Escuro"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "On"
+msgstr "Ligado"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Settings…"
+msgstr "Ajustes…"
+
+#: mac_app/kvm_bridge_app.py win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+#, python-brace-format
+msgid "BackOS {version}"
+msgstr "BackOS {version}"
+
+#: mac_app/link_state.py win_app/nativo/settings_window.py
+msgid "Disconnected"
+msgstr "Desconectado"
+
+#: mac_app/link_state.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "On {name}"
+msgstr "Em {name}"
+
+#: mac_app/pages.py win_app/pages_win.py win_app/nativo/settings_window.py
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: win_app/diagram.py win_app/kvm_bridge_win.py win_app/nativo/settings_window.py win_app/nativo/timeline_view.py
+msgid "This PC"
+msgstr "Este PC"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/settings_window.py
+msgid "Connected"
+msgstr "Conectado"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Send input across"
+msgstr "Enviar entrada para o outro lado"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "This PC drives machines"
+msgstr "Este PC controla máquinas"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/tray_menu.py
+msgid "Machines drive this PC"
+msgstr "Máquinas controlam este PC"
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Portable — settings and pairing keys stay in this folder, protected by your passphrase. Administrator apps cannot be controlled."
+msgstr "Portátil — os ajustes e as chaves de pareamento ficam nesta pasta, protegidos pela sua senha. Apps de administrador não podem ser controlados."
+
+#: win_app/kvm_bridge_win.py win_app/nativo/dialogs.py
+msgid "Save failed"
+msgstr "Falha ao salvar"
+
+#: win_app/nativo/settings_window.py
+msgid "Off the network"
+msgstr "Fora da rede"
+
+#: win_app/nativo/settings_window.py
+#, python-brace-format
+msgid "last seen at {time}"
+msgstr "visto pela última vez às {time}"
+
+#: win_app/nativo/timeline_view.py
+msgid "Today"
+msgstr "Hoje"
+
+#: win_app/nativo/timeline_view.py
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: win_app/nativo/timeline_view.py
+#, python-brace-format
+msgid "{n} on {name}"
+msgstr "{n} no {name}"
+
+#: win_app/nativo/settings_window.py
+msgid "Find a setting"
+msgstr "Localizar uma configuração"
+
+#: win_app/nativo/settings_window.py
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: win_app/nativo/settings_window.py
+msgid "Maximize"
+msgstr "Maximizar"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "On"
+msgstr "Ativado"
+
+#. Translators: state text next to an on/off switch, as Windows 11 Settings shows it.
+#: win_app/nativo/widgets.py
+msgctxt "switch state"
+msgid "Off"
+msgstr "Desativado"

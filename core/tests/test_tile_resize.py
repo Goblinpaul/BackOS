@@ -144,7 +144,9 @@ class TileResizeTests(unittest.TestCase):
 
 
 class OlderPeerResizeCompatibilityTests(unittest.TestCase):
-    revisions = ("be9661d1", "2dbe44ab")
+    # Frozen older readers: tags that travel with this repo. The short SHAs
+    # be9661d1 and 2dbe44ab are not in this history (nor on upstream).
+    revisions = ("v1.5.3", "v1.5.2")
 
     def test_old_picture_readers_and_drops_preserve_resized_dimensions(self):
         script = r'''\
@@ -184,10 +186,15 @@ print("old reader, receive_picture and drop kept resized tile at 240x150")
 '''
         for revision in self.revisions:
             with self.subTest(revision=revision), tempfile.TemporaryDirectory(dir=ROOT) as temp:
-                archive = subprocess.run(
-                    ["git", "archive", revision, "core"], cwd=ROOT, check=True,
+                packed = subprocess.run(
+                    ["git", "archive", revision, "core"], cwd=ROOT,
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                ).stdout
+                )
+                if packed.returncode != 0:
+                    err = packed.stderr.decode("utf-8", "replace").strip() or "no stderr"
+                    raise AssertionError(
+                        f"git archive {revision} failed (rc={packed.returncode}): {err}")
+                archive = packed.stdout
                 frozen = Path(temp) / "frozen"
                 frozen.mkdir()
                 with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
