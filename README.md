@@ -1,11 +1,11 @@
 <h1 align="center">BackOS</h1>
-<p align="center">One keyboard and one mouse for your Mac and your Windows PC, plus a shared clipboard, files and window switching between them.</p>
+<p align="center"><b>One keyboard and one mouse for your Mac and your Windows PC.</b><br>Glide across screens, Alt-Tab between machines, move files and share your clipboard. Free and open source.</p>
 <p align="center">
   <a href="https://github.com/Goblinpaul/BackOS/releases/latest"><img src="https://img.shields.io/github/v/release/Goblinpaul/BackOS" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-lightgrey" alt="Platforms: macOS and Windows">
 </p>
-<p align="center">BackOS © 2026 GoblinPaul. A fork of <a href="https://github.com/kalkman-code/beamer">Beamer</a> by Toby George Read Kalkman (<a href="https://kalkmancode.co.uk">Kalkman Code</a>), GPL-3.0. Upstream copyright notices are kept.</p>
+<p align="center">A community fork of <a href="https://github.com/kalkman-code/beamer">Beamer</a> by Toby George Read Kalkman (<a href="https://kalkmancode.co.uk">Kalkman Code</a>), built on his work and given back under GPL-3.0.<br>BackOS © 2026 GoblinPaul. Upstream copyright notices are kept.</p>
 
 **English** · [Português](#português)
 
@@ -65,12 +65,18 @@ Install BackOS on both machines, open it on both, and pair them with the code sh
 Both machines must be on the same local network. BackOS uses the same ports as Beamer (TCP 24820 and
 UDP 24821), so quit Beamer before running BackOS.
 
-Building from source, bug reports and pull requests are welcome, in English or Portuguese.
+## Open source
+
+BackOS is our contribution back to the community. It stands on Beamer, and everything we added is
+released under the same GPL-3.0 licence: free to use, study, change and share. No account, no
+subscription and no tracking: the only request to the internet is an optional daily update check on
+GitHub. Bug reports, ideas and pull requests are welcome, in English or Portuguese.
 
 ## Português
 
-BackOS é um fork do Beamer: um teclado e um mouse para o Mac e o PC Windows, com clipboard,
-arquivos e Alt-Tab entre os dois.
+Um teclado e um mouse para o Mac e o PC Windows, com clipboard, arquivos e Alt-Tab entre os dois.
+BackOS é um fork livre e de código aberto do Beamer, nossa contribuição de volta para a comunidade:
+gratuito, sob GPL-3.0, para usar, estudar, modificar e compartilhar.
 
 1. **Baixe** na [página de releases](https://github.com/Goblinpaul/BackOS/releases/latest) a versão de cada computador.
 2. **Abra nos dois**, na mesma rede local.
