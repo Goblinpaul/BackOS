@@ -1,4 +1,4 @@
-"""Whether a newer Beamer has been released, for both apps.
+"""Whether a newer BackOS has been released, for both apps.
 
 One HTTPS request to GitHub's public releases API at startup and once a day while automatic
 checks are on, or on an explicit check. All newer releases appear on the Updates page. Only
@@ -14,8 +14,8 @@ import sys
 import threading
 from typing import NamedTuple
 
-LATEST_URL = "https://api.github.com/repos/kalkman-code/beamer/releases/latest"
-RELEASES_PAGE = "https://github.com/kalkman-code/beamer/releases/latest"
+LATEST_URL = "https://api.github.com/repos/Goblinpaul/BackOS/releases/latest"
+RELEASES_PAGE = "https://github.com/Goblinpaul/BackOS/releases/latest"
 CHECK_EVERY_SECONDS = 24 * 60 * 60
 TIMEOUT_SECONDS = 10.0
 MAX_BYTES = 256 * 1024
@@ -61,7 +61,7 @@ def newer_release(current, payload):
     if theirs < ours or (theirs == ours and not beta):
         return None
     url = payload.get("html_url")
-    if not isinstance(url, str) or not url.startswith("https://github.com/kalkman-code/beamer/"):
+    if not isinstance(url, str) or not url.startswith("https://github.com/Goblinpaul/BackOS/"):
         url = RELEASES_PAGE
     body = payload.get("body")
     important = isinstance(body, str) and any(
@@ -80,7 +80,7 @@ def visible_notice(found, enabled, dismissed, requested=False):
 
 def _portable_download(version, payload):
     name = f"Beamer-Portable-{version}-windows-x64.zip"
-    url = f"https://github.com/kalkman-code/beamer/releases/download/v{version}/{name}"
+    url = f"https://github.com/Goblinpaul/BackOS/releases/download/v{version}/{name}"
     assets = payload.get("assets")
     if isinstance(assets, list):
         for asset in assets:

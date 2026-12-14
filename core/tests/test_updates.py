@@ -5,7 +5,7 @@ from core import updates
 
 
 def release(tag, **extra):
-    return dict({"tag_name": tag, "html_url": f"https://github.com/kalkman-code/beamer/releases/tag/{tag}",
+    return dict({"tag_name": tag, "html_url": f"https://github.com/Goblinpaul/BackOS/releases/tag/{tag}",
                  "draft": False, "prerelease": False}, **extra)
 
 
@@ -44,7 +44,7 @@ class NewerReleaseTests(unittest.TestCase):
 
     def test_a_newer_tag_is_offered_with_its_page(self):
         self.assertEqual(updates.newer_release("1.3.3", release("v1.4.0")),
-                         updates.Release("1.4.0", "https://github.com/kalkman-code/beamer/releases/tag/v1.4.0"))
+                         updates.Release("1.4.0", "https://github.com/Goblinpaul/BackOS/releases/tag/v1.4.0"))
 
     def test_the_same_or_an_older_tag_is_not(self):
         self.assertIsNone(updates.newer_release("1.4.0", release("v1.4.0")))
@@ -227,7 +227,7 @@ class CheckerTests(unittest.TestCase):
     def test_reports_a_newer_release(self):
         checker, results = self.make(release("v1.4.0"))
         checker.check_once()
-        self.assertEqual(results, [updates.Release("1.4.0", "https://github.com/kalkman-code/beamer/releases/tag/v1.4.0")])
+        self.assertEqual(results, [updates.Release("1.4.0", "https://github.com/Goblinpaul/BackOS/releases/tag/v1.4.0")])
 
     def test_reports_none_when_current(self):
         checker, results = self.make(release("v1.3.3"))
@@ -261,7 +261,7 @@ class NoticeTests(unittest.TestCase):
         self.assertIsNone(updates.visible_notice(found, True, "1.5.11"))
 
     def test_dismissal_survives_a_new_check_but_not_a_newer_version(self):
-        found = updates.Release("1.5.10", "https://github.com/kalkman-code/beamer/releases/tag/v1.5.10")
+        found = updates.Release("1.5.10", "https://github.com/Goblinpaul/BackOS/releases/tag/v1.5.10")
         self.assertEqual(updates.visible_notice(found, True, ""), found)
         self.assertIsNone(updates.visible_notice(found, True, "1.5.10"))
         newer = updates.Release("1.5.11", updates.RELEASES_PAGE)
@@ -274,7 +274,7 @@ class NoticeTests(unittest.TestCase):
 
 class PortableCheckerTests(unittest.TestCase):
     NAME = "Beamer-Portable-1.5.10-windows-x64.zip"
-    URL = "https://github.com/kalkman-code/beamer/releases/download/v1.5.10/" + NAME
+    URL = "https://github.com/Goblinpaul/BackOS/releases/download/v1.5.10/" + NAME
 
     def make(self, assets, portable=True):
         payload = release("v1.5.10", assets=assets)
@@ -286,7 +286,7 @@ class PortableCheckerTests(unittest.TestCase):
 
     def test_portable_download_keeps_the_release_page_for_whats_new(self):
         checker, results = self.make([{"name": self.NAME, "browser_download_url": self.URL}])
-        page = "https://github.com/kalkman-code/beamer/releases/tag/v1.5.10"
+        page = "https://github.com/Goblinpaul/BackOS/releases/tag/v1.5.10"
         self.assertEqual(checker.download_url, self.URL)
         self.assertEqual(checker.latest, updates.Release("1.5.10", page, False))
         self.assertEqual(results, [checker.latest])
@@ -303,7 +303,7 @@ class PortableCheckerTests(unittest.TestCase):
     def test_untrusted_or_wrong_release_assets_are_rejected(self):
         for url in (self.URL.replace("github.com", "github.com.evil.invalid"),
                     self.URL.replace("https:", "http:"),
-                    self.URL.replace("/beamer/", "/another-project/"),
+                    self.URL.replace("/BackOS/", "/another-project/"),
                     self.URL.replace("/v1.5.10/", "/v1.5.9/"),
                     self.URL + "?source=untrusted", self.URL + "#fragment",
                     self.URL.replace(self.NAME, "Beamer-Setup-1.5.10.exe"),
@@ -336,6 +336,19 @@ class PortableCheckerTests(unittest.TestCase):
         checker.check_once()
         self.assertEqual(checker.latest, previous)
         self.assertEqual(checker.download_url, self.URL)
+
+
+class BackOSRepoTests(unittest.TestCase):
+    """BackOS offers its own releases, never upstream Beamer's (v1 asked kalkman-code/beamer)."""
+
+    def test_checks_the_backos_repo(self):
+        self.assertEqual(updates.LATEST_URL, "https://api.github.com/repos/Goblinpaul/BackOS/releases/latest")
+        self.assertEqual(updates.RELEASES_PAGE, "https://github.com/Goblinpaul/BackOS/releases/latest")
+
+    def test_an_upstream_beamer_page_is_not_trusted(self):
+        found = updates.newer_release("1.5.21", {
+            "tag_name": "v1.5.30", "html_url": "https://github.com/kalkman-code/beamer/releases/tag/v1.5.30"})
+        self.assertEqual(found.url, updates.RELEASES_PAGE)
 
 
 if __name__ == "__main__":
