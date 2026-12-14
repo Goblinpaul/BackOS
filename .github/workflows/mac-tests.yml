@@ -49,6 +49,10 @@ jobs:
           ifconfig | grep -E '^[a-z]|inet ' || true
           /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate || true
           system_profiler SPDisplaysDataType 2>/dev/null | grep -E 'Resolution|Display Type|Main' || true
+          hostname; scutil --get LocalHostName || true
+          # Pairing discovery reads these at start; a slow name lookup delays the first beacon.
+          PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import time; from core import pairing as p; t=time.monotonic(); a=p._local_ipv4_addresses(); print('local', a, round(time.monotonic()-t, 2), 's'); t=time.monotonic(); print('pairing_address', p.pairing_address(), round(time.monotonic()-t, 2), 's')" || true
+          PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import socket; from core import pairing as p; a=p._udp_socket(0); b=p._udp_socket(0); a.sendto(b'x', ('127.0.0.1', b.getsockname()[1])); print('loopback udp', b.recvfrom(9))" || true
 
       - name: Tests
         continue-on-error: true

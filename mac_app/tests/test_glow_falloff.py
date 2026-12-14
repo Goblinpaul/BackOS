@@ -2,14 +2,23 @@
 
 import sys
 import math
+import itertools
+import unittest
 from pathlib import Path
 from unittest import mock
 
-try:
+# pytest collects the functions below; `python3 -m unittest` (the Mac venv has no pytest) runs
+# the same cases as subTests of GlowFalloffTests, built at the end of this file.
+_UNDER_PYTEST = "pytest" in sys.modules
+if _UNDER_PYTEST:
     import pytest
-except ImportError:  # the Mac venv has no pytest; this file is pytest-style
-    import unittest
-    raise unittest.SkipTest("needs pytest: python3 -m pytest mac_app/tests/test_glow_falloff.py")
+    parametrize = pytest.mark.parametrize
+else:
+    def parametrize(name, values):
+        def mark(test):
+            test.__dict__.setdefault("cases", []).append((name, list(values)))
+            return test
+        return mark
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from beam_live_offscreen import live_glow, layer_profile, profile
@@ -27,24 +36,24 @@ def assert_soft_end(values):
     assert values[-1] <= tolerance
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
-@pytest.mark.parametrize("edge", ["left", "right", "top", "bottom"])
-@pytest.mark.parametrize("scale", [1, 2])
-@pytest.mark.parametrize("size", ["small", "medium", "large"])
+@parametrize("style", ["glow", "beam"])
+@parametrize("edge", ["left", "right", "top", "bottom"])
+@parametrize("scale", [1, 2])
+@parametrize("size", ["small", "medium", "large"])
 def test_edges_fade_without_a_step_at_the_panel_boundary(style, edge, scale, size):
     assert_soft_end(profile(live_glow(edge, size, style=style), edge, scale))
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
-@pytest.mark.parametrize("corner", ["top_left", "top_right", "bottom_left", "bottom_right"])
-@pytest.mark.parametrize("scale", [1, 2])
+@parametrize("style", ["glow", "beam"])
+@parametrize("corner", ["top_left", "top_right", "bottom_left", "bottom_right"])
+@parametrize("scale", [1, 2])
 def test_corner_walls_fade_without_a_step_at_the_layer_boundary(style, corner, scale):
     glow = live_glow("left", "medium", style=style, corner=corner)
     for wall, layer in zip(corner.split("_"), (glow.fill, glow.side)):
         assert_soft_end(layer_profile(layer, wall, scale))
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
+@parametrize("style", ["glow", "beam"])
 def test_thirds_keep_the_inward_fade(style):
     assert_soft_end(profile(live_glow("left", "medium", style=style, third=True), "left", 2))
 
@@ -60,7 +69,7 @@ def test_style_changes_refresh_the_existing_inward_mask():
         assert_soft_end(profile(glow, "left", 2))
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
+@parametrize("style", ["glow", "beam"])
 def test_design_preview_uses_the_same_inward_fade(style):
     import AppKit
     import kvm_bridge_app
@@ -77,8 +86,8 @@ def test_design_preview_uses_the_same_inward_fade(style):
     assert_soft_end(layer_profile(glow.fill, "right", 2))
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
-@pytest.mark.parametrize("colour", list(tokens.PALETTES) + list(effects.PACK_IDS))
+@parametrize("style", ["glow", "beam"])
+@parametrize("colour", list(tokens.PALETTES) + list(effects.PACK_IDS))
 def test_every_palette_keeps_the_inward_alpha_profile(style, colour):
     import kvm_bridge_app
 
@@ -92,8 +101,8 @@ def test_every_palette_keeps_the_inward_alpha_profile(style, colour):
     assert_soft_end(values)
 
 
-@pytest.mark.parametrize("style", ["glow", "beam"])
-@pytest.mark.parametrize("pressure", [.1, .5, 1.0])
+@parametrize("style", ["glow", "beam"])
+@parametrize("pressure", [.1, .5, 1.0])
 def test_pressure_and_menu_bar_depth_do_not_clip_the_fade(style, pressure):
     import kvm_bridge_app
 
@@ -111,3 +120,20 @@ def test_screen_colour_space_does_not_change_the_alpha():
     screen = profile(glow, "left", 2)
     srgb = profile(glow, "left", 2, Quartz.CGColorSpaceCreateWithName(Quartz.kCGColorSpaceSRGB))
     assert max(abs(a - b) for a, b in zip(screen, srgb)) <= 2
+
+
+if not _UNDER_PYTEST:
+    class GlowFalloffTests(unittest.TestCase):
+        pass
+
+    def _as_method(test):
+        def run(self):
+            names = [name for name, _values in getattr(test, "cases", [])]
+            for combo in itertools.product(*(values for _name, values in getattr(test, "cases", []))):
+                with self.subTest(**dict(zip(names, combo))):
+                    test(**dict(zip(names, combo)))
+        return run
+
+    for _name, _test in list(globals().items()):
+        if _name.startswith("test_") and callable(_test):
+            setattr(GlowFalloffTests, _name, _as_method(_test))
