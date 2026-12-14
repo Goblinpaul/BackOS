@@ -24,9 +24,9 @@ jobs:
           sudo installer -pkg "$RUNNER_TEMP/python.pkg" -target /
           /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c 'import sys, platform; print(sys.version, platform.machine())'
 
-      # The build refuses any file that names $HOME. The runner's home is /Users/runner, which the
-      # PyPI cffi wheel carries too (it was built on a GitHub runner: /Users/runner/work/cffi/...),
-      # so the build runs with a home of its own outside /Users.
+      # The build refuses any file that names $HOME. The PyPI cffi wheel was itself built on a
+      # GitHub runner and carries that runner's home path in its debug strings, so the build runs
+      # with a home of its own outside the runner's.
       - name: Build BackOS.dmg
         run: |
           mkdir -p /private/tmp/backos-home
