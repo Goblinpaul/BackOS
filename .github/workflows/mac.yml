@@ -24,8 +24,13 @@ jobs:
           sudo installer -pkg "$RUNNER_TEMP/python.pkg" -target /
           /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c 'import sys, platform; print(sys.version, platform.machine())'
 
+      # The build refuses any file that names $HOME. The runner's home is /Users/runner, which the
+      # PyPI cffi wheel carries too (it was built on a GitHub runner: /Users/runner/work/cffi/...),
+      # so the build runs with a home of its own outside /Users.
       - name: Build BackOS.dmg
-        run: bash mac_app/build_dmg.sh
+        run: |
+          mkdir -p /private/tmp/backos-home
+          HOME=/private/tmp/backos-home bash mac_app/build_dmg.sh
 
       - name: Hash
         run: shasum -a 256 mac_app/dist/BackOS.dmg | tee mac_app/dist/BackOS.dmg.sha256
