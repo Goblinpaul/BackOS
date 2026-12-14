@@ -60,6 +60,8 @@ jobs:
           BATERIA_SO: ${{ inputs.files }}
           LIMITE: ${{ inputs.limit || '90' }}
         run: |
+          # Keyboard navigation on, as test_click_focus needs for Tab to reach a slider.
+          defaults write -g AppleKeyboardUIMode -int 2
           bash tools/bateria_mac.sh "$LIMITE" "$RUNNER_TEMP/bateria-mac"
           cat "$RUNNER_TEMP/bateria-mac/resumo.txt"
 

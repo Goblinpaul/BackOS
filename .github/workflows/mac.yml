@@ -66,6 +66,8 @@ jobs:
       - name: Mac test battery (one file at a time)
         continue-on-error: true
         run: |
+          # Keyboard navigation on, as test_click_focus needs for Tab to reach a slider.
+          defaults write -g AppleKeyboardUIMode -int 2
           bash tools/bateria_mac.sh 90 "$RUNNER_TEMP/bateria-mac"
           cat "$RUNNER_TEMP/bateria-mac/resumo.txt"
 

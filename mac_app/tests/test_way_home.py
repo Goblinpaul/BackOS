@@ -225,16 +225,18 @@ class ChangesReachTheArmedZonesTests(unittest.TestCase):
         return self.driver.expect(protocol.MSG_SWITCH, timeout=0.5) is not None
 
     def test_two_pushes_that_add_up_to_the_resistance_cross(self):
-        self.push_right(80)
-        self.push_right(80)
+        # Pressure decays at 300 px/s: 2 x 100 against 120 leaves the second push 0.26 s to land,
+        # where 2 x 80 left 0.13 s and a busy CI runner missed it.
+        self.push_right(100)
+        self.push_right(100)
         self.assertTrue(self.sent_home())
 
     def test_a_sync_between_two_pushes_does_not_lose_the_first(self):
         # The status tick calls sync every 0.4 s: a rebuilt model starts with no pressure, so a
         # push in progress would lose its travel at each tick.
-        self.push_right(80)
+        self.push_right(100)
         self.wire.sync(self.cfg)
-        self.push_right(80)
+        self.push_right(100)
         self.assertTrue(self.sent_home())
 
 if __name__ == "__main__":

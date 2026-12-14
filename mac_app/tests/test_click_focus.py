@@ -178,6 +178,9 @@ class ClickFocusTests(unittest.TestCase):
         self.assertFalse(ring_shown(slider))
 
     def test_tab_shows_a_ring_and_the_next_click_clears_it(self):
+        if not AppKit.NSApp().isFullKeyboardAccessEnabled():
+            # As on the system's own controls, Tab reaches a slider only with Keyboard navigation on.
+            self.skipTest("Keyboard navigation is off: defaults write -g AppleKeyboardUIMode -int 2")
         self.show('design')
         slider = self.control.length_select.slider
         self.click(slider)
