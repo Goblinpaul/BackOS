@@ -7,7 +7,7 @@
 </p>
 <p align="center">A community fork of <a href="https://github.com/kalkman-code/beamer">Beamer</a> by Toby George Read Kalkman (<a href="https://kalkmancode.co.uk">Kalkman Code</a>), built on his work and given back under GPL-3.0.<br>BackOS © 2026 GoblinPaul. Upstream copyright notices are kept.</p>
 
-**English** · [Português](#português)
+**English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md)
 
 <p align="center">
   <picture>
