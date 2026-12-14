@@ -1015,6 +1015,11 @@ def broadcast_targets(port: int, interfaces=None) -> list:
 
 def _local_ipv4_addresses() -> list:
     found = [address for address, _netmask in _interfaces()]
+    if found:
+        # The interfaces are the answer; the hostname lookup is only the fallback for a platform
+        # that will not list them. A name that does not resolve blocks it: 35 s on a CI Mac
+        # (14-12-2026), and the pairing loop sent no beacon for that long after starting.
+        return found
     try:
         for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
             address = info[4][0]

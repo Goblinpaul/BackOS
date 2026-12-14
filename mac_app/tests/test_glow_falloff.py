@@ -92,6 +92,10 @@ def test_every_palette_keeps_the_inward_alpha_profile(style, colour):
     import kvm_bridge_app
 
     glow = live_glow("left", "medium", style=style)
+    # The baseline is a redraw too: on a CI Mac (14-12-2026) even the default "signal" differed by
+    # more than 2 between the first draw and the next, so only the palette may change below.
+    with mock.patch.object(kvm_bridge_app.time, "monotonic", return_value=100):
+        glow._draw()
     expected = profile(glow, "left", 2)
     glow.controller.cfg.crossing["glow_colour"] = colour
     with mock.patch.object(kvm_bridge_app.time, "monotonic", return_value=100):

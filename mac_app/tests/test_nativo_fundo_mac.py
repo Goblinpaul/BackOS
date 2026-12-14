@@ -80,6 +80,11 @@ class FundoDoConteudo(unittest.TestCase):
         name = str(rep.colorSpace().localizedName()) if rep.colorSpace() else ""
         if "sRGB" in name:
             self.skipTest(f"bitmap já em sRGB ({name})")
+        # Perfil que leva o #1c1c1c nele mesmo (o monitor virtual do runner da CI) também não desvia.
+        planted = AppKit.NSColor.colorWithSRGBRed_green_blue_alpha_(*(v / 255 for v in self.PROBE), 1.0)
+        mapped = planted.colorUsingColorSpace_(rep.colorSpace()) if rep.colorSpace() else None
+        if mapped is not None and _hex(mapped) == self.PROBE:
+            self.skipTest(f"perfil {name!r} leva o #1c1c1c nele mesmo: não há desvio a provar")
         self.assertNotEqual(at(rep, 305, 640 - 305), self.PROBE)
 
 
