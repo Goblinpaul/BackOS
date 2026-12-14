@@ -9,6 +9,7 @@ import os
 import re
 import socket
 import unittest
+from unittest import mock
 
 from core.i18n import install
 from core.i18n import LANGUAGES  # WindowsOS: every self-named language, "Português (Brasil)" included
@@ -28,6 +29,10 @@ class _Localised(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # A CI runner's hostname is a 63-character id; the layout is measured with a usual Mac name.
+        cls._hostname = mock.patch("socket.gethostname", return_value="Studio-MacBook-Pro")
+        cls._hostname.start()
+        cls.addClassCleanup(cls._hostname.stop)
         os.environ["BEAMER_LANGUAGE"] = cls.LANGUAGE
         install("auto")
         from mac_app.tests.design_offscreen import AppKit, offscreen_control_window

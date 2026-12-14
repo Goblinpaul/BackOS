@@ -215,6 +215,9 @@ class DowngradeCompatibilityTests(unittest.TestCase):
     def _frozen_153(self, folder, revision="v1.5.3"):
         # Use the 1.5.3 tag that ships with this repo. The short SHA be9661d1 is
         # not in this history (nor on upstream) and made git archive exit 128.
+        if subprocess.run(["git", "rev-parse", "-q", "--verify", f"{revision}^{{commit}}"], cwd=ROOT,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+            self.skipTest(f"{revision} is not in this clone; fetch it with: git fetch https://github.com/kalkman-code/beamer.git tag {revision}")
         archive = subprocess.run(
             ["git", "archive", revision, "core", "win_app", "mac_app"],
             cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

@@ -5,7 +5,11 @@ import math
 from pathlib import Path
 from unittest import mock
 
-import pytest
+try:
+    import pytest
+except ImportError:  # the Mac venv has no pytest; this file is pytest-style
+    import unittest
+    raise unittest.SkipTest("needs pytest: python3 -m pytest mac_app/tests/test_glow_falloff.py")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from beam_live_offscreen import live_glow, layer_profile, profile

@@ -3,8 +3,9 @@
 import base64
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
-from core import settings_sync
+from core import locale, settings_sync
 
 KEYS = {"alt_r", "cmd_r", "f13"}
 NOW = 1790000000
@@ -712,6 +713,12 @@ class RelayTests(unittest.TestCase):
 
 
 class WordsTests(unittest.TestCase):
+    def setUp(self):
+        # The expected words are the authored (British) ones; a US-region machine shows American spelling.
+        patcher = mock.patch.object(locale, "is_us_region", return_value=False)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_a_shared_page_says_so_only_while_on(self):
         own = "For this Mac only; the other machine keeps its own."
         everyone = settings_sync.who(["Studio", "Laptop"])

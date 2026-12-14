@@ -186,6 +186,9 @@ print("old reader, receive_picture and drop kept resized tile at 240x150")
 '''
         for revision in self.revisions:
             with self.subTest(revision=revision), tempfile.TemporaryDirectory(dir=ROOT) as temp:
+                if subprocess.run(["git", "rev-parse", "-q", "--verify", f"{revision}^{{commit}}"], cwd=ROOT,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+                    self.skipTest(f"{revision} is not in this clone; fetch it with: git fetch https://github.com/kalkman-code/beamer.git tag {revision}")
                 packed = subprocess.run(
                     ["git", "archive", revision, "core"], cwd=ROOT,
                     stdout=subprocess.PIPE, stderr=subprocess.PIPE,

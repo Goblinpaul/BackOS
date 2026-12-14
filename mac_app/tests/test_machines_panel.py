@@ -554,6 +554,11 @@ class ShowingACodeTests(Base):
 class EnteringACodeTests(Base):
     def setUp(self):
         super().setUp()
+        # The expected words are the authored (British) ones; a US-region Mac shows American spelling.
+        from core import locale
+        patcher = mock.patch.object(locale, "is_us_region", return_value=False)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.panel._toggle_sheet()
         self.service.heard = [heard()]
         self.panel.refresh()

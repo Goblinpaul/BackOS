@@ -22,6 +22,10 @@ jobs:
         with:
           fetch-depth: 0   # the build number is the commit count
 
+      # The downgrade tests run upstream Beamer 1.5.2/1.5.3 code, which this repo's history lacks.
+      - name: Upstream tags for the downgrade tests
+        run: git fetch --no-tags https://github.com/kalkman-code/beamer.git tag v1.5.3 tag v1.5.2
+
       # The OCR translator targets macOS 26, so the build needs an Xcode 26 SDK. The script uses
       # /Applications/Xcode.app, which is pointed at the newest Xcode 26 the image has.
       - name: Xcode 26
