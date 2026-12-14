@@ -2,6 +2,7 @@
 # Bateria do Mac, um arquivo de teste por vez com limite de tempo (a discover inteira não termina).
 # Roda no Mac, na raiz do clone:  bash tools/bateria_mac.sh [segundos_por_arquivo] [saida]
 # Pula os lentos de tools/testes_lentos.txt (BATERIA_LENTOS=1 roda so eles; ver tools/bateria_lentos.sh).
+# BATERIA_SO="core/tests/test_x.py mac_app/tests/test_y.py" roda so esses arquivos (lentos inclusive).
 # Resumo em <saida>/resumo.txt (OK / FALHA / TEMPO / PULADO por arquivo); log de cada um em <saida>/<arquivo>.log.
 LIMITE="${1:-90}"
 SAIDA="${2:-/tmp/bateria-mac-$(date +%Y%m%d-%H%M)}"
@@ -34,10 +35,13 @@ for pasta in core/tests mac_app/tests; do
     for f in "$RAIZ/$pasta"/test_*.py; do
         base=$(basename "$f" .py)
         rel="$pasta/$(basename "$f")"
+        if [ -n "${BATERIA_SO:-}" ]; then
+            case " $BATERIA_SO " in *" $rel "*) ;; *) continue ;; esac
+        fi
         if grep -v '^#' "$RAIZ/tools/testes_lentos.txt" | tr -d '' | grep -qxF "$rel"; then lento=1; else lento=0; fi
         if [ "${BATERIA_LENTOS:-0}" = 1 ]; then
             [ "$lento" = 1 ] || continue
-        elif [ "$lento" = 1 ]; then
+        elif [ "$lento" = 1 ] && [ -z "${BATERIA_SO:-}" ]; then
             printf 'PULADO %s (lento: tools/bateria_lentos.sh)
 ' "$rel" >> "$SAIDA/resumo.txt"; continue
         fi
