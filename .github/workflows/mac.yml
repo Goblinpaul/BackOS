@@ -5,18 +5,34 @@ name: mac
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner image (macos-26, macos-15, macos-15-intel...)
+        default: macos-26
 
 permissions:
   contents: read
 
 jobs:
   dmg:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # the build number is the commit count
+
+      # The OCR translator targets macOS 26, so the build needs an Xcode 26 SDK. The script uses
+      # /Applications/Xcode.app, which is pointed at the newest Xcode 26 the image has.
+      - name: Xcode 26
+        run: |
+          xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$xcode" ] || { echo "no Xcode 26 on this image" >&2; ls -d /Applications/Xcode*.app; exit 1; }
+          if [ -L /Applications/Xcode.app ] || [ ! -e /Applications/Xcode.app ]; then
+            sudo ln -sfn "$xcode" /Applications/Xcode.app
+          fi
+          sudo xcode-select -s "$xcode"
+          xcrun --show-sdk-version; swiftc --version; uname -m
 
       - name: Python.org 3.14 universal2 framework
         run: |
