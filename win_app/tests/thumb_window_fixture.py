@@ -15,7 +15,8 @@ import sys
 import threading
 
 os.environ["QT_QPA_PLATFORM"] = "windows"
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_WIN_APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [_WIN_APP, os.path.dirname(_WIN_APP)]  # win_app, and the repo root for core
 
 from PySide6.QtCore import QTimer, Qt  # noqa: E402
 from PySide6.QtGui import QColor, QPainter  # noqa: E402

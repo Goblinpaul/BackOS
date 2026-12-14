@@ -68,6 +68,15 @@ class CompactWindowTest(unittest.TestCase):
 
         cls.W, cls.Link, cls.Peer = NativeSettingsWindow, LinkState, Peer
 
+    def setUp(self):
+        # Other suites in the same process leave the app font at theme.TYPE["body"] (13 px); the
+        # native window inherits it, so each test starts from the system font and puts the old one back.
+        from PySide6.QtGui import QFontDatabase
+
+        previous = self.app.font()
+        self.app.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont))
+        self.addCleanup(self.app.setFont, previous)
+
     def make(self):
         link = self.Link(peers=[self.Peer("Meu Mac", "macOS", "right", True)], cursor_on="Meu Mac")
         w = self.W(link, theme="light", system_dark=lambda: False)
