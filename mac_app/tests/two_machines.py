@@ -232,15 +232,15 @@ class Duo:
                 return True
         return False
 
-    def mac_lean(self, dx, dy=0, times=6, pace=0.02):
-        """The Mac's forwarded pointer pushing on the PC's edge, one delta at a time with a breath
-        between, until the input is home. The location is nothing the PC sees: a redirected
+    def mac_lean(self, dx, dy=0, times=6):
+        """The Mac's forwarded pointer pushing on the PC's edge until the input is home. The moves
+        go out back to back, as in `pc_leans`: a breath between them lets the push decay by however
+        long a loaded machine stretches it. The location is nothing the PC sees: a redirected
         pointer is pinned and only its deltas travel."""
         for _ in range(times):
             self.mac_move(1727.0, 558.0, dx, dy)
             if not self.mac.redirecting:
                 return True
-            wait_for(lambda: not self.mac.redirecting, pace)
         return wait_for(lambda: not self.mac.redirecting, 0.5)
 
     # -- the PC driving the Mac ---------------------------------------------------

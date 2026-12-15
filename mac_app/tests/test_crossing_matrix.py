@@ -366,6 +366,15 @@ class MacToPcTests(unittest.TestCase):
         self.assertFalse(duo.mac_lean(-30, times=6), "400 px of resistance gave to 180 px of push")
         self.assertTrue(duo.mac.redirecting)
 
+    def test_a_push_leads_home_however_slowly_this_machine_runs_the_test(self):
+        # 120 px against 50 px of resistance. Every look at the result takes 0.2 s, in which the
+        # PC's edge lets go of 60 px: a push that looked between its moves would never add up.
+        duo = self.duo(crossing={"resistance_px": 50})
+        duo.link_mac_to_pc()
+        self.cross(duo, "right")
+        with mock.patch("two_machines.wait_for", lambda *args: (time.sleep(0.2), wait_for(*args))[1]):
+            self.assertTrue(duo.mac_lean(-30, times=4), "a brisk push did not lead home on a slow machine")
+
     def test_home_through_any_third_of_an_edge_zone(self):
         for third in THIRDS:
             with self.subTest(third=third):
