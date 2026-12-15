@@ -6,6 +6,7 @@ differences are named where a test pins one."""
 import itertools
 import os
 import sys
+import time
 import types
 import unittest
 from unittest import mock
@@ -489,6 +490,20 @@ class MacDrivenTests(unittest.TestCase):
                 duo.pc.let_go()
                 self.assertTrue(wait_for(lambda: not duo.mac.receiving))
                 duo.close()
+
+    def test_a_push_leads_home_however_slowly_the_mac_answers_and_a_slow_lean_never_does(self):
+        # The same 120 px both times, against 40 px of resistance: only the time between the moves
+        # differs. 30 px is gone in 0.1 s, so moves 0.2 s apart never add up.
+        duo = self.duo(crossing={"edge": "right"})
+        self.drive(duo, "right")
+        for _ in range(4):
+            duo.pc_leans(MAC_EDGE_POINT["right"], 30)
+            time.sleep(0.2)
+        self.assertIsNone(duo.pc_switch(0.2), "a slow lean led home")
+        answered = duo.pc.acked
+        duo.pc.acked = lambda seq: (time.sleep(0.2), answered(seq))[1]
+        duo.pc_leans(MAC_EDGE_POINT["right"], 30, times=4)
+        self.assertIsNotNone(duo.pc_switch(), "a brisk push did not lead home on a slow machine")
 
     def test_the_way_home_uses_the_resistance_the_pc_sends_with_the_take(self):
         # 50 against this Mac's own 400, and the 120 assumed when none is sent.

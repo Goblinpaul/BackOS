@@ -262,12 +262,14 @@ class Duo:
         return route
 
     def pc_leans(self, cursor, dx, dy=0, times=1):
-        """The PC's pointer, arriving as input, pushing at the Mac's edge from `cursor`. Each move
-        is waited for, so what the Mac's zones did with it has been done when this returns."""
+        """The PC's pointer, arriving as input, pushing at the Mac's edge from `cursor`. The
+        moves go out back to back, as a hand's do, and the last is waited for, so what the Mac's
+        zones did with them has been done when this returns. Waiting for each one instead lets the
+        push decay (300 px a second) by however long a loaded machine takes to answer."""
         self.mac_desktop.cursor = cursor
         for _ in range(times):
             seq = self.pc.move(dx, dy)
-            assert self.pc.acked(seq) is not None, "the Mac never acknowledged the move"
+        assert self.pc.acked(seq) is not None, "the Mac never acknowledged the move"
 
     def pc_switch(self, timeout=2.0):
         """The `switch` the Mac's responder sent the PC, or None."""
