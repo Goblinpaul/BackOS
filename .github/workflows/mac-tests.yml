@@ -14,6 +14,11 @@ on:
       limit:
         description: seconds per file
         default: "90"
+      appearance:
+        description: system appearance the tests see (light is what the runner comes with)
+        type: choice
+        options: [light, dark]
+        default: light
 
 permissions:
   contents: read
@@ -42,6 +47,10 @@ jobs:
           /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -B -m venv .venv
           .venv/bin/python3 -m pip install -q -r requirements-mac.txt
 
+      - name: Dark appearance
+        if: inputs.appearance == 'dark'
+        run: defaults write -g AppleInterfaceStyle Dark
+
       - name: Runner facts
         run: |
           sw_vers; uname -m
@@ -53,6 +62,7 @@ jobs:
           defaults read -g AppleInterfaceStyle 2>/dev/null || echo "AppleInterfaceStyle: light"
           defaults read -g AppleAccentColor 2>/dev/null || echo "AppleAccentColor: unset (multicolour)"
           mac_app/.venv/bin/python3 -B -c "import AppKit; c=AppKit.NSColor.controlAccentColor().colorUsingColorSpace_(AppKit.NSColorSpace.sRGBColorSpace()); print('controlAccentColor', [round(v*255) for v in (c.redComponent(), c.greenComponent(), c.blueComponent())]); print('main screen space', AppKit.NSScreen.mainScreen().colorSpace().localizedName() if AppKit.NSScreen.mainScreen() else None)" || true
+          PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import theme; print('app sees dark:', theme.system_dark())" || true
           # Pairing discovery reads these at start; a slow name lookup delays the first beacon.
           PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import time; from core import pairing as p; t=time.monotonic(); a=p._local_ipv4_addresses(); print('local', a, round(time.monotonic()-t, 2), 's'); t=time.monotonic(); print('pairing_address', p.pairing_address(), round(time.monotonic()-t, 2), 's')" || true
           PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import socket; from core import pairing as p; a=p._udp_socket(0); b=p._udp_socket(0); a.sendto(b'x', ('127.0.0.1', b.getsockname()[1])); print('loopback udp', b.recvfrom(9))" || true
