@@ -18,6 +18,12 @@ def run(seconds=0.1):
     NSRunLoop.currentRunLoop().runUntilDate_(NSDate.dateWithTimeIntervalSinceNow_(seconds))
 
 
+def walk(view):
+    yield view
+    for child in view.subviews():
+        yield from walk(child)
+
+
 class TabOrderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -73,6 +79,8 @@ class TabOrderTests(unittest.TestCase):
                 with self.subTest(page=name, backwards=backwards):
                     self.control._select_page(name)
                     run()
+                    if name == "permissions" and not any(view.canBecomeKeyView() for view in walk(page)):
+                        continue  # everything is granted: the page only has text
                     self.window.makeFirstResponder_(None)
                     found = self.stops(page, backwards)
                     print(f"Tab order: {name} backwards={backwards} {len(found)} stops", flush=True)

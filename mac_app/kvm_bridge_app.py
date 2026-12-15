@@ -1095,7 +1095,26 @@ class SettingsWindow(AppKit.NSWindow):
                 if self.firstResponder() not in sidebar_rows:
                     break
                 advance(sender)
+        self.reveal_focus()
         self.refresh_input_focus()
+
+    @objc.python_method
+    def reveal_focus(self):
+        """Scroll the page to the control Tab reached, with room for its ring."""
+        view = self.firstResponder()
+        if isinstance(view, AppKit.NSTextView) and view.isFieldEditor():
+            view = view.delegate()
+        if isinstance(view, AppKit.NSView):
+            view.scrollRectToVisible_(AppKit.NSInsetRect(view.bounds(), -12, -12))
+
+    # A field being edited leaves through these two, not through selectNextKeyView.
+    def selectKeyViewFollowingView_(self, view):
+        objc.super(SettingsWindow, self).selectKeyViewFollowingView_(view)
+        self.reveal_focus()
+
+    def selectKeyViewPrecedingView_(self, view):
+        objc.super(SettingsWindow, self).selectKeyViewPrecedingView_(view)
+        self.reveal_focus()
 
     def selectNextKeyView_(self, sender):
         self.navigate_key_view(False, sender)
