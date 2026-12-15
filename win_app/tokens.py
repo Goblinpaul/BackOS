@@ -59,6 +59,11 @@ PALETTE_LIGHT = {
     "off": "#aeada3",
 }
 
+# Opacity of the `ink` border a hovered design tile takes, by dark. One value for both left the light
+# border at 1.09:1 against the resting `rule` one, so a hover hardly showed on paper. Measured WCAG
+# ratios against the resting border: dark 1.48, light 1.59; against the ground: dark 1.99, light 1.94.
+TILE_HOVER_EDGE = {True: .18, False: .34}
+
 # The `appearance` setting on both apps: follow the system, or keep one palette.
 APPEARANCES = ("system", "light", "dark")
 

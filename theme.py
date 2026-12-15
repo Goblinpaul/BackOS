@@ -17,6 +17,7 @@ import tokens
 T: dict[str, str] = tokens.tokens()
 PALETTE = tokens.PALETTE
 PALETTE_LIGHT = tokens.PALETTE_LIGHT
+TILE_HOVER_EDGE = tokens.TILE_HOVER_EDGE
 APPEARANCES = tokens.APPEARANCES
 PALETTES = tokens.PALETTES
 TYPE = tokens.TYPE

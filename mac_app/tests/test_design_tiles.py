@@ -129,7 +129,7 @@ class DesignTileMeasurements(unittest.TestCase):
                 border = theme.AppKit.NSColor.colorWithCGColor_(tile.layer().borderColor())
                 with self.subTest(switched_to_dark=not dark):
                     self.assertGreater(luminance(switched), luminance(theme.colour("ground")))
-                    self.assertAlmostEqual(border.alphaComponent(), .18)
+                    self.assertAlmostEqual(border.alphaComponent(), theme.TILE_HOVER_EDGE[not dark])
         finally:
             theme.set_dark(previous)
 

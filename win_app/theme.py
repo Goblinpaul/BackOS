@@ -186,7 +186,7 @@ def stylesheet() -> str:
     values = dict(P)
     ink = tuple(int(P["ink"][index:index + 2], 16) for index in (1, 3, 5))
     values.update(
-        tile_hover_border=f"rgba({ink[0]}, {ink[1]}, {ink[2]}, 46)",
+        tile_hover_border=f"rgba({ink[0]}, {ink[1]}, {ink[2]}, {round(tokens.TILE_HOVER_EDGE[_dark] * 255)})",
         tile_hover_background=P["well"] if _dark else P["panel"],
         sans=_sans,
         mono=_mono,

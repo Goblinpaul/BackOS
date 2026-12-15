@@ -560,8 +560,9 @@ class Pressable(AppKit.NSView):
             return
         layer = self.layer()
         hover_background = "well" if theme.is_dark() else "panel"
+        hover_edge = ("ink", theme.TILE_HOVER_EDGE[theme.is_dark()])
         theme.tint(layer, background=hover_background if self.tile_hovered else "ground",
-                   border="signal" if self.tile_selected else ("ink", .18) if self.tile_hovered else "rule")
+                   border="signal" if self.tile_selected else hover_edge if self.tile_hovered else "rule")
         layer.setBorderWidth_(2 if self.tile_selected else 1)
 
     @objc.python_method
