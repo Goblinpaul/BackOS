@@ -634,7 +634,7 @@ def _tag(view, ident):
 
 if AppKit is not None:  # pragma: no cover - só roda no Mac
 
-    # Nomes ObjC únicos: kvm_bridge_app já registra `FlippedView` (NSTableRowView) e o PyObjC não
+    # Nomes ObjC únicos: kvm_bridge_app já registra `FlippedView` e o PyObjC não
     # aceita duas classes com o mesmo nome no processo. Os nomes Python curtos ficam como apelido.
     class NativoFlippedView(AppKit.NSView):
         def isFlipped(self):

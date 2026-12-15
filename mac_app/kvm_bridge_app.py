@@ -968,11 +968,15 @@ def install_main_menu(control_window):
     AppKit.NSApp.setMainMenu_(main_menu)
 
 
-class FlippedView(AppKit.NSTableRowView):
-    """A native flipped container avoids Python callbacks for every descendant's frame change.
+class FlippedView(AppKit.NSView):
+    """The page's container, with top-left coordinates.
 
-    The row supplies native top-left coordinates; the settings column owns its layout.
+    It must stay a plain view. As an NSTableRowView, which is flipped without a Python callback,
+    AppKit left everything inside it out of the Tab order, so Tab never moved inside the page.
     """
+
+    def isFlipped(self):
+        return True
 
 
 def window_fill_frame(window):
@@ -1081,9 +1085,12 @@ class SettingsWindow(AppKit.NSWindow):
                    else objc.super(SettingsWindow, self).selectNextKeyView_)
         advance(sender)
         current = self.firstResponder()
-        if previous == self or (current in sidebar_rows and previous not in sidebar_rows):
-            self.makeFirstResponder_(sidebar.rows[sidebar.selected][1])
-        elif previous in sidebar_rows:
+        entering = previous == self or (current in sidebar_rows and previous not in sidebar_rows)
+        # Pages opened from the menu (Design, Permissions) have no row: the sidebar has no stop then.
+        selected = sidebar.rows.get(sidebar.selected)
+        if entering and selected is not None:
+            self.makeFirstResponder_(selected[1])
+        elif entering or previous in sidebar_rows:
             for _ in sidebar_rows:
                 if self.firstResponder() not in sidebar_rows:
                     break
@@ -1282,6 +1289,8 @@ class ControlWindow(AppKit.NSObject):
             AppKit.NSBackingStoreBuffered,
             False,
         )
+        # The pages are built and swapped after the window's first Tab order is made.
+        self.window.setAutorecalculatesKeyViewLoop_(True)
         self.nativo = nativo_mac.enabled()
         # Janelas: a mesma flag do Nativo escolhe a TimelineSwitcherUI (timeline_mac.switcher_class),
         # que tem o modo clique; sem o Nativo a lateral antiga nem tem itens de tela cheia.
@@ -2794,8 +2803,6 @@ class ControlWindow(AppKit.NSObject):
         scroll.setAutohidesScrollers_(False)
         scroll.setScrollerStyle_(AppKit.NSScrollerStyleLegacy)
         page = FlippedView.alloc().init()
-        page.setBackgroundColor_(AppKit.NSColor.clearColor())
-        page.setSelectionHighlightStyle_(AppKit.NSTableViewSelectionHighlightStyleNone)
         page.setAccessibilityRole_(AppKit.NSAccessibilityGroupRole)
         page.setAccessibilityLabel_(title)
         page.setTranslatesAutoresizingMaskIntoConstraints_(False)
