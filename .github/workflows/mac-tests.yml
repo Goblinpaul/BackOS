@@ -49,7 +49,12 @@ jobs:
 
       - name: Dark appearance
         if: inputs.appearance == 'dark'
-        run: defaults write -g AppleInterfaceStyle Dark
+        timeout-minutes: 2
+        run: |
+          # Writing AppleInterfaceStyle alone leaves effectiveAppearance light; System Events switches it.
+          osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true'
+          sleep 3
+          PYTHONPATH=. mac_app/.venv/bin/python3 -B -c "import sys, theme; sys.exit(0 if theme.system_dark() else 'the app still sees the light appearance')"
 
       - name: Runner facts
         run: |
