@@ -34,19 +34,13 @@ from bridge_fakes import PAIRED_TOKEN, FakeClock, FakeQuartz, crossing_config, q
 from core import protocol
 from core.return_edge import OPPOSITE
 from core.return_edge import Rect
-from core.tests.responder_harness import HERE, FakeDesktop, FakeInjector, Initiator, Machine, entry
+from core.tests.responder_harness import HERE, FakeDesktop, FakeInjector, Initiator, Machine, entry, free_port
 from settings_store import SettingsStore, config_to_raw
 
 MAC_BOUNDS = (0, 0, 1728, 1117)
 PC_MONITORS = [Rect(0, 0, 1920, 1080)]
 OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 PC_TEXT = protocol.id_text(HERE)
-
-
-def free_port():
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        return probe.getsockname()[1]
 
 
 def wait_for(predicate, timeout=5.0):

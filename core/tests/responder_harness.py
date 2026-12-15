@@ -6,6 +6,7 @@ clipboard and the settings the peer book reads."""
 import base64
 import copy
 import queue
+import random
 import socket
 import threading
 import time
@@ -169,10 +170,19 @@ CAPS = ["clipboard", "clipboard_image", "gestures", "media_keys", "text", "setti
 def free_port():
     """A port nothing listens on now. A test's own settings use it, never Beamer's 24820, which the
     installed app on the same machine holds whenever it runs: a suite run while it was closed
-    once took that port from it (01-10-2026)."""
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        return probe.getsockname()[1]
+    once took that port from it (01-10-2026).
+
+    It is let go before the test listens on it, so it comes from below the range the system hands
+    out by itself (49152 up on macOS and Windows, 32768 up on Linux): a connection opened in
+    between would otherwise be given that very port now and then. Bound as the responder binds."""
+    while True:
+        port = random.randrange(25000, 32768)
+        with socket.socket() as probe:
+            try:
+                probe.bind(("0.0.0.0", port))
+            except OSError:
+                continue
+        return port
 
 
 def wait_for(predicate, timeout=3.0):

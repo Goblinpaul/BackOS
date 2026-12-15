@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from bridge_fakes import FakeQuartz
 from core import protocol, return_edge
-from two_machines import PC_TEXT, Duo, wait_for
+from two_machines import PC_TEXT, Duo, free_port, wait_for
 
 A_KEYCODE, COMMAND_KEYCODE = 0x00, 0x37
 
@@ -23,6 +23,14 @@ def setUpModule():
     grace = mock.patch.object(return_edge, "ARRIVAL_GRACE_SECONDS", 0.0)
     grace.start()
     unittest.addModuleCleanup(grace.stop)
+
+
+class FreePortTests(unittest.TestCase):
+    def test_a_free_port_is_never_one_the_system_hands_out_by_itself(self):
+        # The port is let go before the Mac's responder takes it. From the system's own range, any
+        # connection opened in between could be given that very port. Linux's starts lowest, at 32768.
+        for _ in range(50):
+            self.assertLess(free_port(), 32768)
 
 
 def key_event(down, keycode, character=None):
