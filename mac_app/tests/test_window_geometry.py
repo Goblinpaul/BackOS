@@ -14,7 +14,7 @@ import settings_store
 from core import profiles
 
 
-def offscreen_control_window():
+def offscreen_control_window(appearance="system"):
     AppKit = kvm_bridge_app.AppKit
     AppKit.NSApplication.sharedApplication()
     token = "synthetic-render-only"
@@ -23,13 +23,14 @@ def offscreen_control_window():
     cfg.port = 24820
     cfg.auth_token = token
     cfg.pc_name = "Windows PC"
+    cfg.appearance = appearance
     store = object.__new__(settings_store.SettingsStore)
     store.lock = threading.RLock()
     store._handed_token = token
     store.profile_load_notes = set()
     store._profile_load_notes_seen = set()
     # The profile state a real read adds (SettingsStore._read), which the Crossing page needs.
-    settings, _notes = profiles.before_load({**store._fresh(), "peers": []})
+    settings, _notes = profiles.before_load({**store._fresh(), "peers": [], "appearance": appearance})
     store._cache, _changes = profiles.after_load(
         store._complete(settings), platform="mac", capable=(), now=time.time(), app=settings_store.PROFILE_APP_VERSION)
     store.save = mock.Mock(return_value=cfg)

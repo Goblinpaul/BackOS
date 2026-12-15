@@ -49,7 +49,8 @@ class DesignOffscreenTests(unittest.TestCase):
         self.assertEqual(control.style_preview_hint.view.stringValue(), "Hover to preview")
 
     def test_selection_marker_is_on_tile_pixels(self):
-        control = offscreen_control_window()
+        # The thresholds below are for the dark palette; the Mac running this may be in light.
+        control = offscreen_control_window(appearance="dark")
         control._select_page("design")
         settle(control.window)
         control.glow_style_select.value = "beam"
@@ -58,7 +59,8 @@ class DesignOffscreenTests(unittest.TestCase):
                            "the selected tile's own raster has no accent marker")
 
     def test_hover_state_changes_the_tile_raster(self):
-        control = offscreen_control_window()
+        # The thresholds below are for the dark palette; the Mac running this may be in light.
+        control = offscreen_control_window(appearance="dark")
         control._select_page("design")
         settle(control.window)
         tile = control.glow_style_select.rows[0].tiles[1][1]

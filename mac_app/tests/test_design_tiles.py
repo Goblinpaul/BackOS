@@ -134,7 +134,8 @@ class DesignTileMeasurements(unittest.TestCase):
             theme.set_dark(previous)
 
     def test_hover_has_no_accent_and_selection_has_thicker_ring(self):
-        control = offscreen_control_window()
+        # The thresholds below are for the dark palette; the Mac running this may be in light.
+        control = offscreen_control_window(appearance="dark")
         control._select_page("design")
         settle(control.window)
         control.glow_style_select.value = "glow"
