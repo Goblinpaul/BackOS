@@ -803,7 +803,10 @@ class AckStallTests(unittest.TestCase):
         link.start()
         self.assertTrue(wait_for(lambda: side.ups))
         self.assertTrue(link.send_input(protocol.key_msg("keydown", "a")))
-        self.assertTrue(wait_for(lambda: link._last_ack_seq == 1, 6.0), side.states)
+        # The trickle alone takes about 4 s and a loaded runner stretches every sleep, so the wait is
+        # generous; what proves there was no stall is the ack arriving on the first connection.
+        self.assertTrue(wait_for(lambda: link._last_ack_seq == 1, 20.0), side.states)
+        self.assertEqual(len(side.ups), 1, side.states)
         self.assertTrue(link.live())
 
     def test_a_live_heartbeat_cannot_keep_unacknowledged_input_away(self):

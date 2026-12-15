@@ -36,7 +36,8 @@ class DirectionalLatencyTests(unittest.TestCase):
             for _ in range(24):
                 self.assertTrue(forward.send_input(protocol.key_msg("keydown", "a")))
             self.assertTrue(backward.send_input(protocol.key_msg("keydown", "a")))
-            self.assertTrue(wait_for(lambda: forward._last_ack_seq == 24 and backward._last_ack_seq == 1))
+            # 24 injections of 20 ms; a loaded runner sleeps 70 to 100 ms for each.
+            self.assertTrue(wait_for(lambda: forward._last_ack_seq == 24 and backward._last_ack_seq == 1, 10.0))
             self.assertGreater(forward.round_trips()[-1], 0.35)
             self.assertGreater(forward.round_trips()[-1] - forward.round_trips()[0], 0.2)
             self.assertLess(backward.round_trips()[-1], 0.2)

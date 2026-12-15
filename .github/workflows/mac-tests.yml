@@ -13,7 +13,7 @@ on:
         default: ""
       limit:
         description: seconds per file
-        default: "90"
+        default: "300"
       appearance:
         description: system appearance the tests see (light is what the runner comes with)
         type: choice
@@ -76,7 +76,7 @@ jobs:
         continue-on-error: true
         env:
           BATERIA_SO: ${{ inputs.files }}
-          LIMITE: ${{ inputs.limit || '90' }}
+          LIMITE: ${{ inputs.limit || '300' }}
         run: |
           # Keyboard navigation on, as test_click_focus needs for Tab to reach a slider.
           defaults write -g AppleKeyboardUIMode -int 2

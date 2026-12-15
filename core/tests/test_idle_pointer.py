@@ -9,6 +9,7 @@ class Pointer:
     def __init__(self):
         self.at = (100, 100)
         self.calls = []
+        self.reads = 0
         self.shown = threading.Event()
 
     def hide(self):
@@ -19,7 +20,9 @@ class Pointer:
         self.shown.set()
 
     def position(self):
-        return self.at
+        at = self.at
+        self.reads += 1
+        return at
 
 
 def wait_for(predicate, seconds=1.0):
@@ -38,10 +41,15 @@ class IdlePointerTests(unittest.TestCase):
             self.pointer.hide, self.pointer.show, self.pointer.position, poll_seconds=0.01, settle_seconds=0.05
         )
 
+    def wait_until_watched(self):
+        """The baseline and one poll are read. A fixed sleep is not enough on a loaded machine: a watcher
+        that wakes late takes the moved position as its baseline and never sees a move."""
+        self.assertTrue(wait_for(lambda: self.pointer.reads >= 2, 5.0))
+
     def test_hidden_until_the_pointer_moves(self):
         self.idle.driver_left()
         self.assertEqual(self.pointer.calls, ["hide"])
-        time.sleep(0.1)
+        self.wait_until_watched()
         self.assertEqual(self.pointer.calls, ["hide"])
         self.pointer.at = (101, 100)
         self.assertTrue(self.pointer.shown.wait(1))
@@ -73,7 +81,7 @@ class IdlePointerTests(unittest.TestCase):
         self.idle.driver_left()
         self.idle.cancel()
         self.idle.driver_left()
-        time.sleep(0.1)
+        self.wait_until_watched()
         self.pointer.at = (0, 0)
         self.assertTrue(wait_for(lambda: self.pointer.calls == ["hide", "show", "hide", "show"]))
 
