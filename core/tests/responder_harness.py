@@ -174,14 +174,16 @@ def free_port():
 
     It is let go before the test listens on it, so it comes from below the range the system hands
     out by itself (49152 up on macOS and Windows, 32768 up on Linux): a connection opened in
-    between would otherwise be given that very port now and then. Bound as the responder binds."""
+    between would otherwise be given that very port now and then. Bound as the responder binds, and
+    on the loopback too: Windows lets the first pass while another program holds only the second."""
     while True:
         port = random.randrange(25000, 32768)
-        with socket.socket() as probe:
-            try:
-                probe.bind(("0.0.0.0", port))
-            except OSError:
-                continue
+        try:
+            for host in ("0.0.0.0", "127.0.0.1"):
+                with socket.socket() as probe:
+                    probe.bind((host, port))
+        except OSError:
+            continue
         return port
 
 
